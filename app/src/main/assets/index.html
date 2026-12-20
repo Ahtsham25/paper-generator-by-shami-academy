@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>APlusPaperGen by Shami Academy — Class 9–12 Paper Generator</title>
 <meta name="description" content="APlusPaperGen by Shami Academy: chapter-wise Urdu, English and bilingual test papers for Classes 9–12, board pattern papers, past papers, model papers and E-Sheets for teachers.">
+<link rel="canonical" href="https://apluspapergen.online/"><meta property="og:url" content="https://apluspapergen.online/"><meta property="og:title" content="APlusPaperGen by Shami Academy">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#071c3a">
 <style>
@@ -478,7 +479,7 @@ const MANIFEST={"version": "e98d697dc606", "total": 63685, "classes": {"10": {"t
 // purchase hints nahi, sirf Premium login + ads. Website par purchase.
 const PLAY_MODE=!!(window.AndroidAds||window.AndroidDevice);
 const BRAND=PLAY_MODE?'Paper Generator by Shami Academy':'APlusPaperGen by Shami Academy';
-const ACADEMY_SITE='https://ahtsham25.github.io/paper-generator/';
+const ACADEMY_SITE='https://apluspapergen.online/';
 function playClean(t){return String(t)
  .replace(/WhatsApp par rabta karen/g,'مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں')
  .replace(/Package upgrade ke liye WhatsApp[^.]*\./g,'مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں۔')
@@ -495,7 +496,7 @@ function applyPlayMode(){
   ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','webNav'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
   const t=document.getElementById('premTitle');if(t)t.textContent='👑 Premium Login';
   const i=document.getElementById('premIntro');if(i)i.innerHTML='';
-  const n=document.getElementById('premNote');if(n)n.innerHTML='<span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><br><a href="'+ACADEMY_SITE+'" target="_blank" style="color:#f3d98a;font-weight:700">Paper Generator by Shami Academy</a>';
+  const n=document.getElementById('premNote');if(n)n.innerHTML='<span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><br><a href="'+ACADEMY_SITE+'" target="_blank" style="color:#f3d98a;font-weight:700">apluspapergen.online</a>';
   const g=document.getElementById('esPremiumGate');if(g){g.style.display='none';g.innerHTML=''}
   const setT=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
   setT('esCardSub','Bubble Sheet');
@@ -1398,7 +1399,7 @@ contact:`<div class="legal"><p class="legalBrand">APlusPaperGen <span>by Shami A
 <p>Please include your Gmail address and package details for Premium support. Do not send your password.</p>
 <p><a href="privacy.html">Privacy Policy</a> • <a href="terms.html">Terms and Conditions</a> • <a href="disclaimer.html">Disclaimer</a></p></div>`};
 if(PLAY_MODE){Object.keys(PAGES).forEach(k=>{PAGES[k]=PAGES[k]
- .replace(/<a href="https:\/\/wa\.me\/[^"]*" target="_blank">[^<]*<\/a>/g,'<a href="'+ACADEMY_SITE+'" target="_blank">Paper Generator by Shami Academy</a>')
+ .replace(/<a href="https:\/\/wa\.me\/[^"]*" target="_blank">[^<]*<\/a>/g,'<a href="'+ACADEMY_SITE+'" target="_blank">apluspapergen.online</a>')
  .replace(/03087179003/g,'')
  .replace(/are bought by contacting us on WhatsApp[^.]*\./g,'are activated on your Gmail address; log in with that Gmail and password.')
  .replace(/\(currently Rs [^)]*\)/g,'')
