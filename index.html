@@ -19,7 +19,7 @@ window.AndroidAds={
  }
 };
 </script>
-<title>Paper Generator by Shami Academy — Play Store App Preview</title>
+<title>APlusPaperGen by Shami Academy — Play Store App Preview</title>
 <meta name="description" content="APlusPaperGen by Shami Academy: chapter-wise Urdu, English and bilingual test papers for Classes 9–12, board pattern papers, past papers, model papers and E-Sheets for teachers.">
 <link rel="canonical" href="https://apluspapergen.online/"><meta property="og:url" content="https://apluspapergen.online/"><meta property="og:title" content="APlusPaperGen by Shami Academy">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
@@ -278,9 +278,9 @@ body.playMode #siteFooter{display:none!important}
 </style><!-- KaTeX + html2pdf lazy-load hote hain, sirf zaroorat par -->
 </head><body>
 <div id="splash"><img src="logo.png" alt="PG">
-<h1 id="splashTitle">PAPER GENERATOR</h1><p>Question • Create • Print</p><p id="splashBrand" style="color:#d4af37;font-family:Georgia,serif;letter-spacing:1px;margin-top:8px">A Project by Shami Academy</p><div class="bar"><i></i></div></div>
+<h1 id="splashTitle">APlusPaperGen</h1><p>Question • Create • Print</p><p id="splashBrand" style="color:#d4af37;font-family:Georgia,serif;letter-spacing:1px;margin-top:8px">by Shami Academy</p><div class="bar"><i></i></div></div>
 <header><img src="logo.png" alt="PG">
-<div><h1 id="headerTitle">Paper Generator</h1><small id="count"></small></div>
+<div><h1 id="headerTitle">APlusPaperGen</h1><small id="count"></small></div>
 <nav id="webNav"><a onclick="navGo(document.querySelectorAll('#bottomNav a')[0],'home')">Home</a><a onclick="navGo(document.querySelectorAll('#bottomNav a')[1],'past')">Past Papers</a><a onclick="navGo(document.querySelectorAll('#bottomNav a')[2],'saved')">Saved Papers</a><a onclick="navGo(document.querySelectorAll('#bottomNav a')[3],'premium')">Premium</a><a onclick="showPage('contact')">Contact</a></nav>
 <button id="menuBtn" onclick="toggleMenu(true)">☰</button></header>
 <div id="announce"></div>
@@ -289,8 +289,8 @@ body.playMode #siteFooter{display:none!important}
 <div id="overlay" onclick="toggleMenu(false)"></div>
 <nav id="drawer">
 <img src="logo.png" alt="PG">
-<h2 id="drawerTitle" style="font-family:Georgia,serif;color:#f3d98a;margin:12px 0 4px">Paper Generator</h2>
-<div id="drawerSub" style="color:#bcd;margin-bottom:12px">Classes 9–12 • Urdu + English</div>
+<h2 id="drawerTitle" style="font-family:Georgia,serif;color:#f3d98a;margin:12px 0 4px">APlusPaperGen</h2>
+<div id="drawerSub" style="color:#bcd;margin-bottom:12px">by Shami Academy</div>
 <a onclick="toggleMenu(false,true);navGo(document.querySelectorAll('#bottomNav a')[0],'home')">🏠 Home</a>
 <a onclick="showPage('about')">ℹ️ About Us</a>
 <a onclick="showPage('how')">📖 How to Use</a>
@@ -475,10 +475,10 @@ body.playMode #siteFooter{display:none!important}
 <button onclick="sharePaperWhatsApp()" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">💬 WhatsApp PDF</button>
 <div id="paperWrap"><div id="paper" class="a4"></div></div>
 </div>
-<footer id="siteFooter"><div class="fBrand" id="footerBrand">Paper Generator by Shami Academy</div>
+<footer id="siteFooter"><div class="fBrand" id="footerBrand">APlusPaperGen by Shami Academy</div>
 <div id="footerTag">Classes 9–12</div>
 <div><a onclick="showPage('about')">About Us</a>•<a onclick="showPage('privacy')">Privacy Policy</a>•<a onclick="showPage('terms')">Terms and Conditions</a>•<a onclick="showPage('disclaimer')">Disclaimer</a>•<a onclick="showPage('contact')">Contact Us</a></div>
-<div><small>© 2026 <span id="footerCopy">Paper Generator by Shami Academy</span>.</small></div></footer>
+<div><small>© 2026 <span id="footerCopy">APlusPaperGen by Shami Academy</span>.</small></div></footer>
 <nav id="bottomNav">
 <a class="sel" onclick="navGo(this,'home')"><span>🏠</span>Home</a>
 <a onclick="navGo(this,'past')"><span>📄</span>Past Papers</a>
@@ -497,7 +497,7 @@ const MANIFEST={"version": "e98d697dc606", "total": 63685, "classes": {"10": {"t
 // APK mein native bridge hota hai = Play Mode: qeematein/Buy/WhatsApp
 // purchase hints nahi, sirf Premium login + ads. Website par purchase.
 const PLAY_MODE=!!(window.AndroidAds||window.AndroidDevice);
-const BRAND=PLAY_MODE?'Paper Generator by Shami Academy':'APlusPaperGen by Shami Academy';
+const BRAND='APlusPaperGen by Shami Academy';
 const ACADEMY_SITE='https://apluspapergen.online/';
 function playClean(t){return String(t)
  .replace(/WhatsApp par rabta karen/g,'مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں')
@@ -1292,7 +1292,7 @@ function toggleMenu(open,forNav){
   trayVis(trayShouldShow())}
 const PAGES={
 about:`<h2>About Us</h2>
-<p><b>Paper Generator</b> is an educational app for teachers, students, schools and academies in Pakistan. It helps you create chapter-wise test papers for Classes 9, 10, 11 and 12 in Urdu medium, English medium, or bilingual format.</p>
+<p><b>APlusPaperGen by Shami Academy</b> is an educational app for teachers, students, schools and academies in Pakistan. It helps you create chapter-wise test papers for Classes 9, 10, 11 and 12 in Urdu medium, English medium, or bilingual format.</p>
 <p>Features: named chapters for every subject, Pick &amp; Drop question selection, separate MCQ / Short / Long / Quick Check sections, live marks counter, institute name on the paper, A4 paper in Standard, Table, Spacious, Landscape Double and Board Style versions, adjustable font size, print / save as PDF, free Past Papers, Pairing Scheme, Smart Syllabus and Model Papers, and an E-Sheet Maker for institute bubble (OMR) answer sheets.</p>
 <p><b>WhatsApp:</b> <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p>
 <p>For questions, suggestions, or to unlock all chapters, contact us on WhatsApp.</p>`,
@@ -1304,7 +1304,7 @@ how:`<h2>How to Use</h2>
 <li>Write your institute name, choose the paper version and font size, then <b>Generate A4 Paper</b> and Print / Save PDF.</li><li><b>Board Pattern Paper</b> is made from the full book, so it needs Premium, or a rewarded ad to unlock it for that subject in the current session.</li></ol>`,
 privacy:`<h2>Privacy Policy</h2>
 <p><i>Last updated: 19 December 2026</i></p>
-<p><b>Paper Generator</b> (A Project by Shami Academy) is an educational app made for <b>teachers and adult users</b> (schools, academies and tutors) to create chapter-wise test papers for Classes 9 to 12. It is <b>not directed at children</b>.</p>
+<p><b>APlusPaperGen</b> (by Shami Academy) is an educational app made for <b>teachers and adult users</b> (schools, academies and tutors) to create chapter-wise test papers for Classes 9 to 12. It is <b>not directed at children</b>.</p>
 <p><b>Data we collect:</b> The free version can be used without an account. If you buy Premium, we collect your <b>Gmail address</b> and create a login (email and password) through <b>Google Firebase Authentication</b>, and store your package, expiry date and device binding in <b>Google Firestore</b> so your subscription works on one device and can be verified. If you contact us on WhatsApp to buy Premium, you may voluntarily share your name, Gmail address and payment proof; we use these only to activate your package, provide support and keep a purchase record. We do not sell your personal information.</p>
 <p><b>Advertising (Google AdMob):</b> The free version shows ads provided by Google AdMob (banner, interstitial, rewarded and app-open ads). To show and measure ads, Google may collect your device advertising ID, IP address, device information and ad interactions, under Google's privacy policy (policies.google.com/privacy). You can reset or limit your advertising ID in your Android settings. <b>Premium users see no ads.</b></p>
 <p><b>Data stored on your device:</b> Institute name/logo, paper settings, saved papers and app preferences are stored on your device. Question data may be downloaded and cached on your device for offline use.</p>
@@ -1315,7 +1315,7 @@ privacy:`<h2>Privacy Policy</h2>
 <p><b>Contact:</b> WhatsApp <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p>`,
 terms:`<h2>Terms of Use</h2>
 <p><i>Last updated: 19 December 2026</i></p>
-<p>By using <b>Paper Generator</b> (A Project by Shami Academy), you agree to these terms. The app is made for <b>teachers and adult users</b>; it is not directed at children.</p>
+<p>By using <b>APlusPaperGen</b> (by Shami Academy), you agree to these terms. The app is made for <b>teachers and adult users</b>; it is not directed at children.</p>
 <p><b>Educational use:</b> Papers generated with this app are for educational purposes — class tests, revision and exam preparation. Please verify questions against your board syllabus before use in official examinations; boards may change syllabus, pairing schemes and patterns.</p>
 <p><b>Free version and ads:</b> The first chapter of each subject is free. Other chapters can be unlocked for a session by watching a rewarded ad, and the free version shows Google AdMob ads. Unlocked chapters re-lock when the app restarts. The <b>Board Pattern Paper</b> is generated from the full book, so it requires Premium or a rewarded-ad unlock for that subject in the current session. Board Pattern Tests can be made for a Quarter Book (25% chapters), Half Book (50%), 75% Book or Full Book (100%), with the same Premium or rewarded-ad gating. In the app, each <b>E-Sheet</b> is generated after watching one rewarded ad (there are no free e-sheets); Premium users can generate unlimited e-sheets with no ads.</p>
 <p><b>Premium subscription:</b> Premium packages (Matric Classes 9+10 and Inter Classes 11+12) are bought by contacting us on WhatsApp <a href="https://wa.me/923087179003" target="_blank">03087179003</a> and paying the stated price (currently Rs 500/month, Rs 1,000/3 months or Rs 4,000/year per package; prices may change and any discount offer is limited as stated in the app). After payment, Premium is activated on your Gmail address; you log in with that Gmail and password. Premium works on <b>one device</b> at a time, unlocks the chapters of your package classes, and removes all ads until expiry. Do not share your login; sharing may cause the account to be blocked. Premium is not transferable and fees are generally non-refundable once activated, except where we cannot provide the service.</p>
@@ -1326,7 +1326,7 @@ terms:`<h2>Terms of Use</h2>
 <p><b>Contact:</b> WhatsApp <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p>`,
 disclaimer:`<div class="legal"><h2>Disclaimer</h2>
 <p><i>Last updated: 20 December 2026</i></p>
-<p><b>Paper Generator by Shami Academy</b> is an independent educational app for teachers and adult users. It is <b>not affiliated with, authorised by, sponsored by or endorsed by</b> PECTAA, the Punjab Curriculum and Textbook Board, any Board of Intermediate and Secondary Education (BISE), a government department, or any textbook publisher. Board, authority, book and subject names are used only to identify the relevant class, syllabus or examination pattern.</p>
+<p><b>APlusPaperGen by Shami Academy</b> is an independent educational app for teachers and adult users. It is <b>not affiliated with, authorised by, sponsored by or endorsed by</b> PECTAA, the Punjab Curriculum and Textbook Board, any Board of Intermediate and Secondary Education (BISE), a government department, or any textbook publisher. Board, authority, book and subject names are used only to identify the relevant class, syllabus or examination pattern.</p>
 <p>Syllabus, pairing schemes, smart syllabus deletions and paper patterns can change through official notifications. Please verify current information from the relevant board or authority and prescribed textbook before official examination use.</p>
 <p>We try to keep questions and documents accurate, but do not guarantee that all content is complete, current or error-free. Teachers should review generated papers and E-Sheets before printing or giving them to students. Using the app does not guarantee examination marks or results.</p>
 <p>To the extent permitted by law, the developer is not responsible for losses arising from reliance on app content, syllabus or pattern changes, printing mistakes, or service interruptions.</p></div>`,
