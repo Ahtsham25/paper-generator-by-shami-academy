@@ -950,21 +950,40 @@ function togglePick(id){
   updateTray();renderList();
 }
 function dropPick(ev,id){ev.preventDefault();const dragId=ev.dataTransfer.getData('text');if(dragId&&!picked.has(dragId))togglePick(dragId)}
-// Exercise ratio: MCQ 80% exercise, baaki 60% exercise, Long sirf exercise
-// (exercise kam hon to pehle doosre book sawal, Conceptual/Definitions sab se aakhir mein)
+// Paper logic: Long sirf exercise/book, Short zyada tar exercise + 1-2 Definitions,
+// Conceptual kam se kam (Short mein zyada se zyada 1, woh bhi jab exercise kam hon), MCQ 80% exercise
+function isDefinitionQ(q){return /definition|تعریف/.test((q.section||'').toLowerCase())&&!/important/.test((q.section||'').toLowerCase())}
+function isConceptualQ(q){return /conceptual/.test((q.section||'').toLowerCase())}
 function isExerciseQ(q){const s=(q.section||'').toLowerCase();
-  if(/conceptual|definition|additional|content|important|notes|conversion|تعریف/.test(s))return false;
-  return /exercise|مشق|constructed response|review|textbook|درسی/.test(s)}
-function isConceptualQ(q){return /conceptual|definition|تعریف/.test((q.section||'').toLowerCase())}
-function exerciseRatio(type){return type=='long'?1:type=='mcq'?0.8:0.6}
+  if(isConceptualQ(q)||isDefinitionQ(q))return false;
+  if(/additional|content|important|notes|conversion|past paper|model paper|اضافی|متن|مواد/.test(s))return false;
+  if(q.type=='mcq'&&/multiple choice|^mcqs|chapter mcqs|معروضی سوالات$|کثیر الانتخابی/.test(s))return true;
+  return /exercise|مشق|constructed response|review|textbook|درسی|descriptive|numerical|long questions|short questions|short answer|comprehensive|question & answers|quick check|مختصر|تفصیلی/.test(s)}
+function exerciseRatio(type){return type=='long'?1:type=='mcq'?0.8:0.85}
 function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pickByExerciseRatio(pool,n,type){
   const ex=shuffleArr(pool.filter(isExerciseQ));
-  const other=shuffleArr(pool.filter(q=>!isExerciseQ(q)&&!isConceptualQ(q)));
-  const last=shuffleArr(pool.filter(q=>!isExerciseQ(q)&&isConceptualQ(q)));
-  const wantEx=Math.min(ex.length,Math.round(n*exerciseRatio(type)));
-  const out=ex.slice(0,wantEx);
-  for(const q of [...other,...last,...ex.slice(wantEx)]){if(out.length>=n)break;out.push(q)}
+  const defs=shuffleArr(pool.filter(isDefinitionQ));
+  const other=shuffleArr(pool.filter(q=>!isExerciseQ(q)&&!isConceptualQ(q)&&!isDefinitionQ(q)));
+  const conc=shuffleArr(pool.filter(isConceptualQ));
+  let out=[];
+  if(type=='long'){
+    out=ex.slice(0,n);
+    // exercise long kam hon to bhi conceptual/content nahi; pehle doosre book, aakhir mein conceptual
+    for(const q of [...other,...conc]){if(out.length>=n)break;out.push(q)}
+  }else if(type=='short'){
+    const wantDef=n>=5?Math.min(2,defs.length):0;
+    const wantEx=Math.min(ex.length,Math.max(0,n-wantDef));
+    out=[...ex.slice(0,wantEx),...defs.slice(0,wantDef)];
+    for(const q of other){if(out.length>=n)break;out.push(q)}
+    // conceptual zyada se zyada 1, sirf jab exercise+definitions+book kam par jayen
+    if(out.length<n&&conc.length)out.push(conc[0]);
+    for(const q of [...ex.slice(wantEx),...defs.slice(wantDef),...conc.slice(1)]){if(out.length>=n)break;out.push(q)}
+  }else{
+    const wantEx=Math.min(ex.length,Math.round(n*exerciseRatio(type)));
+    out=ex.slice(0,wantEx);
+    for(const q of [...other,...defs,...conc,...ex.slice(wantEx)]){if(out.length>=n)break;out.push(q)}
+  }
   return shuffleArr(out.slice(0,n));
 }
 function autoPick(){
@@ -2144,12 +2163,31 @@ function boardPattern(){
     for(let ti=0;ti<tiers.length;ti++){
       const pool=shuffle(p.filter(q=>!used.has(q.id)&&!seenText.has(q.question.trim().toLowerCase())&&tiers[ti](q)));
       if(pool.length){
-        const st=exStats[type]||(exStats[type]={total:0,ex:0});
-        const wantEx=type=='long'||(st.ex+1)/(st.total+1)<=exerciseRatio(type)+0.001;
-        let sub=wantEx?pool.filter(isExerciseQ):pool.filter(q=>!isExerciseQ(q)&&!isConceptualQ(q));
-        if(!sub.length&&!wantEx)sub=pool.filter(q=>!isExerciseQ(q));
-        const q=(sub.length?sub:pool)[0];
-        st.total++;if(isExerciseQ(q))st.ex++;
+        const st=exStats[type]||(exStats[type]={total:0,ex:0,def:0,conc:0});
+        const exP=pool.filter(isExerciseQ),defP=pool.filter(isDefinitionQ),
+          otherP=pool.filter(q=>!isExerciseQ(q)&&!isConceptualQ(q)&&!isDefinitionQ(q)),concP=pool.filter(isConceptualQ);
+        let sub=[];
+        if(type=='long'){
+          sub=exP;
+          // is chapter/tier mein exercise long na ho to agle tier (doosra chapter) dekho,
+          // content/conceptual long tab hi jab kahin bhi exercise na mile (aakhri tier)
+          if(!sub.length&&ti<tiers.length-1)continue;
+          if(!sub.length)sub=otherP.length?otherP:concP;
+        }else if(type=='short'){
+          // poore paper mein 1-2 Definitions: 4th aur 12th short par definition ki koshish
+          if(st.def<2&&(st.total==3||st.total==11)&&defP.length)sub=defP;
+          else if(exP.length)sub=exP;
+          else if(st.def<2&&defP.length)sub=defP;
+          else if(otherP.length)sub=otherP;
+          else if(st.conc<1&&concP.length)sub=concP;
+          else sub=pool;
+        }else{
+          const wantEx=(st.ex+1)/(st.total+1)<=exerciseRatio(type)+0.001;
+          sub=wantEx?(exP.length?exP:otherP):(otherP.length?otherP:exP);
+          if(!sub.length)sub=pool;
+        }
+        const q=sub[0];
+        st.total++;if(isExerciseQ(q))st.ex++;if(isDefinitionQ(q))st.def++;if(isConceptualQ(q))st.conc++;
         used.add(q.id);seenText.add(q.question.trim().toLowerCase());if(ti>0)fallbacks++;return q}
     }
     return null;
