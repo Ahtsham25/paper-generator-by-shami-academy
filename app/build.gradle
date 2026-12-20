@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+def keystoreFile = System.getenv("KEYSTORE_FILE")
+def hasSigning = keystoreFile != null && file(keystoreFile).exists()
+
+android {
+    namespace 'com.papergenerator.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.papergenerator.app'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0.0"
+    }
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile file(keystoreFile)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (hasSigning) signingConfig signingConfigs.release
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:23.2.0'
+}

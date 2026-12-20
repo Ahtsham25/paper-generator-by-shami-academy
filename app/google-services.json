@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "554110522553",
+    "project_id": "paper-generator-c5975",
+    "storage_bucket": "paper-generator-c5975.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:554110522553:android:63aaca1f277f7874c8b768",
+        "android_client_info": {
+          "package_name": "com.papergenerator.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPwJL1g4LDm2lINYUooTQ_HX7PlJ1Ytl8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
