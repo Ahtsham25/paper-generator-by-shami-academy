@@ -986,9 +986,42 @@ function pickByExerciseRatio(pool,n,type){
   }
   return shuffleArr(out.slice(0,n));
 }
+// Class 9/11: har generated paper mein Past Paper Questions se 4 Short
+// lazmi (jitne available hon). Board Pattern aur Auto/Random Pick dono mein.
+function pastShortPool(){
+  if(!['9','11'].includes(String(selClass)))return [];
+  const seen=new Set([...picked.values()].map(q=>(q.question||'').trim().toLowerCase()));
+  return shuffleArr(mediumPool().filter(q=>q.section=='Past Paper Questions'&&q.type=='short'
+    &&!picked.has(q.id)&&questionUnlocked(q)&&!seen.has((q.question||'').trim().toLowerCase())));
+}
+function isPastShortSection(label){
+  return /short questions/i.test(label||'')
+    &&!/idiom|pair of words|narration|voice|comprehension|word meanings|correction|proverb|play/i.test(label||'');
+}
 function autoPick(){
+  const n=Math.max(0,+$('autoN').value||0);
   const p=chapterPool().filter(q=>q.type==selType&&!picked.has(q.id)&&questionUnlocked(q));
-  (patternMode=='past'?shuffleArr(p).slice(0,+$('autoN').value):pickByExerciseRatio(p,+$('autoN').value,selType)).forEach(q=>picked.set(q.id,q));
+  let chosen=[];
+  if(selType=='short'&&['9','11'].includes(String(selClass))){
+    const already=[...picked.values()].filter(q=>q.section=='Past Paper Questions'&&q.type=='short').length;
+    const needPast=Math.max(0,Math.min(4-already,n));
+    const past=pastShortPool().slice(0,needPast);
+    const pastIds=new Set(past.map(q=>q.id));
+    const restPool=p.filter(q=>!pastIds.has(q.id));
+    const rest=patternMode=='past'
+      ? shuffleArr(restPool).slice(0,Math.max(0,n-past.length))
+      : pickByExerciseRatio(restPool,Math.max(0,n-past.length),selType);
+    chosen=[...past,...rest];
+    // Past kam hon to baqi normal pool se poora karo
+    if(chosen.length<n){
+      const have=new Set(chosen.map(q=>q.id));
+      for(const q of shuffleArr(p.filter(q=>!have.has(q.id)))){if(chosen.length>=n)break;chosen.push(q)}
+    }
+    chosen=shuffleArr(chosen);
+  }else{
+    chosen=patternMode=='past'?shuffleArr(p).slice(0,n):pickByExerciseRatio(p,n,selType);
+  }
+  chosen.forEach(q=>picked.set(q.id,q));
   boardSections=null;
   updateTray();renderList();
 }
@@ -2140,11 +2173,34 @@ function boardPattern(){
   const p=pAll.filter(q=>allowedSet.has(q.chapter_no));
   if(!p.length){alert('In chapters mein sawal nahi mile.');return}
   const pat=patternFor(); if(!pat)return;
+  const pastPool=pastShortPool();
+  const eligibleShortTotal=pat[2].reduce((sum,sec)=>{
+    if(sec[1]!='short'||!isPastShortSection(sec[0]))return sum;
+    return sum+(sec[4]?Object.values(distObj(sec[4])).reduce((a,b)=>a+b,0):(sec[5]||Math.ceil(sec[2]*1.5)));
+  },0);
+  const pastShortTarget=['9','11'].includes(String(selClass))
+    ? Math.min(4,eligibleShortTotal,pastPool.length):0;
+  const pastShortPositions=new Set();
+  for(let i=0;i<pastShortTarget;i++)
+    pastShortPositions.add(Math.floor((i+0.5)*eligibleShortTotal/pastShortTarget));
+  let eligibleShortSlot=0,pastShortTaken=0;
   const ownKeep=[...picked.values()].filter(q=>q.own); picked.clear(); boardSections=[]; ownKeep.forEach(q=>picked.set(q.id,q));
   const used=new Set(),seenText=new Set(); let fallbacks=0;
   const exStats={};
   const shuffle=a=>a.sort(()=>Math.random()-.5);
-  function take(type,chapters,excludeCh,prefer){
+  function take(type,chapters,excludeCh,prefer,label){
+    if(type=='short'&&isPastShortSection(label)){
+      const slot=eligibleShortSlot++;
+      if(pastShortPositions.has(slot)){
+        const cand=pastPool.filter(q=>!used.has(q.id)&&!seenText.has(q.question.trim().toLowerCase()));
+        if(cand.length){
+          const q=cand[0];
+          const st=exStats[type]||(exStats[type]={total:0,ex:0,def:0,conc:0});
+          st.total++;pastShortTaken++;
+          used.add(q.id);seenText.add(q.question.trim().toLowerCase());return q;
+        }
+      }
+    }
     // exact type+chapter first, then type any chapter, then short/quick from chapter, then any short
     const tiers=[
       q=>q.type==type&&chapters.includes(q.chapter_no)&&q.chapter_no!=excludeCh,
@@ -2204,7 +2260,7 @@ function boardPattern(){
         let aCh=null;
         parts.forEach((part,partIdx)=>{
           const chapters=rng(part);
-          const q=take('long',chapters,partIdx>0?aCh:null);
+          const q=take('long',chapters,partIdx>0?aCh:null,null,label);
           if(q){ids.push(q.id);
             prefixes.push(parts.length>1
               ?'Q.'+(qStart+pi)+' ('+(partIdx==0?'a':'b')+') [Ch '+q.chapter_no+'] ('+sp[partIdx]+' marks)'
@@ -2215,14 +2271,14 @@ function boardPattern(){
     }else if(dist){
       const d=distObj(dist);
       Object.keys(d).map(Number).sort((a,b)=>a-b).forEach(ch=>{
-        for(let i=0;i<d[ch];i++){const q=take(type,[ch],null,Object.keys(d).map(Number));if(q){ids.push(q.id);prefixes.push(null)}}
+        for(let i=0;i<d[ch];i++){const q=take(type,[ch],null,Object.keys(d).map(Number),label);if(q){ids.push(q.id);prefixes.push(null)}}
       });
     }else{
       const given=sec[5]||(type=='mcq'?attempt:Math.ceil(attempt*1.5));
       const chapters=[...new Set(p.map(q=>q.chapter_no))];
-      for(let i=0;i<given;i++){const q=take(type,chapters);if(q){ids.push(q.id);prefixes.push(null)}}
+      for(let i=0;i<given;i++){const q=take(type,chapters,null,null,label);if(q){ids.push(q.id);prefixes.push(null)}}
     }
-    ids.forEach(id=>{const q=p.find(x=>x.id==id);if(q)picked.set(q.id,q)});
+    ids.forEach(id=>{const q=p.find(x=>x.id==id)||pastPool.find(x=>x.id==id);if(q)picked.set(q.id,q)});
     boardSections.push({label,type,attempt,each,ids,prefixes,paired,partA:sp?sp[0]:null,partB:sp?sp[1]:null});
   });
   $('time').value=pat[1];
