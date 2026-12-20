@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PG Admin Panel</title>
+<style>body{margin:0;font-family:Georgia,serif;background:#06162e;color:#fff}
+header{padding:18px;background:#04122a;border-bottom:2px solid #d4af37}
+h1{margin:0;color:#f2d98c}main{padding:18px;max-width:700px;margin:auto}
+.card{background:#0b2a52;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:14px 0}
+input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #d4af37;font-size:16px;box-sizing:border-box}
+button{background:linear-gradient(180deg,#f2d98c,#c9962e);font-weight:700;cursor:pointer}
+small{color:#bcd}
+.status{display:block;margin:10px 0;padding:12px;border-radius:10px;border:2px solid #d4af37;background:#04122a;color:#fff;font-size:17px;line-height:1.5;white-space:pre-line}
+.status.ok{border-color:#2ecc71;background:#06351f}
+.status.err{border-color:#e74c3c;background:#4a0f0f}
+.status.warn{border-color:#f39c12;background:#4a3205}
+button:disabled{opacity:.55}</style></head><body>
+<header><h1>🛠 PG Admin Panel</h1><small>صرف مالک کے لیے — Paper Generator • Premium، Ads اور پوری ایپ یہیں سے کنٹرول کریں</small></header>
+<main>
+<div class="card"><h2>🔐 Owner Login (Firebase)</h2>
+<label>Owner Gmail</label><input id="ogmail" placeholder="owner@gmail.com">
+<label>Password</label><input id="opass" type="password" placeholder="Password">
+<button id="loginBtn" onclick="ownerLogin()">Login</button>
+<button onclick="ownerForgot()" style="background:#0b2a52;color:#f2d98c">🔑 Password Bhool Gaye? (Forgot Password)</button>
+<div id="ostatus" class="status">Buyer register karne se pehle apne Firebase wale Gmail se login karen. Pehli dafa account ban jayega, verification email aayegi — link daba kar dobara login karen.</div></div>
+<div class="card"><h2>👑 Premium Buyer Register</h2>
+<label>Buyer Gmail</label><input id="gmail" placeholder="buyer@gmail.com">
+<label>Package</label><select id="pkg"><option>Matric (9+10)</option><option>Inter (11+12)</option><option>Both</option></select>
+<label>Plan</label><select id="plan"><option>1 Month — Rs 500</option><option>3 Months — Rs 1,000</option><option>1 Year — Rs 4,000</option></select>
+<button onclick="save()">Register Buyer</button>
+<div id="regStatus" class="status">Register دبانے سے buyer کا Premium Firebase پر فوراً فعال ہو جائے گا۔</div></div>
+
+<div class="card"><h2>📢 Ad Manager (AdMob IDs)</h2>
+<p><small>ابھی Google کے <b>TEST IDs</b> لگے ہیں۔ اپنی AdMob IDs یہاں paste کر کے Save کریں — مین ایپ خود یہی IDs استعمال کرے گی، کوڈ میں جانے کی ضرورت نہیں۔</small></p>
+<label>Banner Ad Unit ID</label><input id="adBanner">
+<label>Interstitial Ad Unit ID</label><input id="adInterstitial">
+<label>Rewarded Ad Unit ID</label><input id="adRewarded">
+<label>App Open Ad Unit ID</label><input id="adAppOpen">
+<label>AdMob App ID (صرف معلومات کے لیے)</label>
+<input id="adAppId" value="ca-app-pub-3940256099942544~3347511713" readonly>
+<small>⚠️ App ID ایپ کے اندر (AndroidManifest) ہوتی ہے — یہ یہاں سے نہیں بدلتی۔ اپنی App ID لگانے کے لیے نئی APK بنانی پڑے گی۔ اوپر والی چار Unit IDs یہاں سے بدل جاتی ہیں۔</small>
+<button onclick="saveConfig('ads')">💾 Save Ad IDs</button>
+<button onclick="resetTestAds()" style="background:#0b2a52;color:#f2d98c">↩ Test IDs واپس لگائیں</button>
+<div id="adStatus" class="status"></div></div>
+
+<div class="card"><h2>🎛 App Control (مین ایپ کنٹرول)</h2>
+<label>Announcement (ایپ میں اوپر نظر آئے گا)</label>
+<textarea id="announcement" rows="2" placeholder="مثلاً: نئے Past Papers شامل ہو گئے ہیں!"></textarea>
+<label><input type="checkbox" id="announcementOn" style="width:auto"> Announcement دکھائیں</label>
+<label><input type="checkbox" id="maintenance" style="width:auto"> Maintenance Mode (ایپ عارضی بند)</label>
+<label>Maintenance پیغام</label>
+<textarea id="maintenanceMsg" rows="2" placeholder="App ki behtari ke liye kuch dair band hai..."></textarea>
+<label>Premium قیمت — 1 Month (Rs)</label><input id="price1" type="number">
+<label>اصل قیمت — 1 Month (Rs، لکیر والی)</label><input id="oldPrice1" type="number">
+<label>Premium قیمت — 3 Months (Rs)</label><input id="price3" type="number">
+<label>اصل قیمت — 3 Months (Rs)</label><input id="oldPrice3" type="number">
+<label>Premium قیمت — 1 Year (Rs)</label><input id="price12" type="number">
+<label>اصل قیمت — 1 Year (Rs)</label><input id="oldPrice12" type="number">
+<label>Discount Banner — اردو لائن</label><input id="discountUr">
+<label>Discount Banner — English line</label><input id="discountEn">
+<label>WhatsApp نمبر (ملکی کوڈ کے ساتھ، جیسے 923087179003)</label><input id="whatsapp">
+<label>Free Chapters فی مضمون (باقی ad/Premium سے کھلیں گے)</label><input id="freeChapters" type="number" min="0" max="30">
+<button onclick="saveConfig('app')">💾 Save App Control</button>
+<div id="cfgStatus" class="status"></div></div>
+<div class="card"><h2>📜 Legal Pages (Play App)</h2>
+<p><small>Play Store wali app ki <b>Privacy Policy, Terms aur Disclaimer</b> yahan se edit karen. Save karne par app dobara khulne/wapas aane par naya text le legi — nayi APK ki zaroorat nahi. Naya paragraph banane ke liye khaali line chhoren. Kisi box ko bilkul khaali karke Save karne se app ki built-in policy wapas aa jayegi. Note: ye sirf app ke andar wale pages hain; Play Console listing ke liye privacy policy ka alag web link phir bhi chahiye hoga.</small></p>
+<label>Privacy Policy</label><textarea id="privacyPolicy" rows="12"></textarea>
+<label>Terms and Conditions</label><textarea id="terms" rows="12"></textarea>
+<label>Disclaimer</label><textarea id="disclaimer" rows="10"></textarea>
+<button onclick="saveConfig('legal')">💾 Save Legal Pages</button>
+<button onclick="resetLegal()" style="background:#0b2a52;color:#f2d98c">↩ Default text wapas bharen</button>
+<div id="legalStatus" class="status"></div></div>
+<div class="card"><h2>📋 Registered Buyers</h2><div id="list"></div></div>
+<div class="card"><h2>📊 App Status</h2><div id="status">Loading…</div></div>
+</main>
+<script>
+const FB_KEY='AIzaSyDPwJL1g4LDm2lINYUooTQ_HX7PlJ1Ytl8',FB_PROJ='paper-generator-c5975';
+let oToken=localStorage.getItem('pgOwnerToken')||'';
+const $=id=>document.getElementById(id);
+async function fbAuth(email,pass,signup){
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+(signup?'signUp':'signInWithPassword')+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass,returnSecureToken:true})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error&&d.error.message||'Auth error');return d;
+}
+function oMsg(msg,type){const el=$('ostatus');el.textContent=msg;el.className='status '+(type||'');el.scrollIntoView({block:'center',behavior:'smooth'})}
+function regMsg(msg,type){const el=$('regStatus');el.textContent=msg;el.className='status '+(type||'');el.scrollIntoView({block:'center',behavior:'smooth'})}
+function rulesHint(){const em=(localStorage.getItem('pgOwnerGmail')||$('ogmail').value||'').trim().toLowerCase();
+  return '\n⚠️ Login ho raha hai lekin Firestore Rules ijazat nahi de rahe (403) — matlab Rules mein owner Gmail is login Gmail se match nahi karta.\nFirebase Console > Firestore > Rules mein isOwner wali line mein bilkul yehi Gmail likha hona chahiye (chhote haroof mein):\n'+em+'\nAgar wahan OWNER_GMAIL_YAHAN_LIKHEN ya koi aur Gmail / bara harf likha hai to use badal kar Publish karen, phir dobara Owner Login karke Save karen.'}
+function errText(m){
+  m=String(m||'');
+  if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_EXISTS/.test(m))return 'Password ghalat hai. Sahi password likhen, ya neeche "Password Bhool Gaye?" daba kar naya password banayen.';
+  if(/EMAIL_NOT_FOUND|USER_NOT_FOUND/.test(m))return 'Is Gmail par Firebase account nahi mila.';
+  if(/INVALID_EMAIL/.test(m))return 'Gmail ka format ghalat hai, sahi Gmail likhen.';
+  if(/USER_DISABLED/.test(m))return 'Ye account band (disabled) hai. Firebase Console > Authentication mein check karen.';
+  if(/TOO_MANY_ATTEMPTS/.test(m))return 'Bohat zyada ghalat koshishen ho gayi hain. Kuch dair ruk kar dobara try karen.';
+  if(/Failed to fetch|NetworkError|network/i.test(m))return 'Internet nahi chal raha ya Firebase tak rasai nahi ho rahi. Internet check karke dobara Login dabayen.';
+  return m;
+}
+async function ownerForgot(){
+  const email=$('ogmail').value.trim().toLowerCase();
+  if(!email.includes('@')){oMsg('❌ Pehle oopar apna Owner Gmail likhen, phir Forgot Password dabayen.','err');$('ogmail').focus();return}
+  oMsg('⏳ Password reset email bheji ja rahi hai: '+email+' …','warn');
+  try{
+    const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestType:'PASSWORD_RESET',email})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error&&d.error.message||'Reset email nahi bheji ja saki');
+    oMsg('✅ Password reset email bhej di gayi hai: '+email+'\nApne Gmail inbox (aur Spam folder) mein link khol kar naya password banayen, phir yahan Login karen.','ok');
+  }catch(e){oMsg('❌ '+errText(e.message),'err')}
+}
+async function ownerLogin(){
+  const email=$('ogmail').value.trim().toLowerCase(),pass=$('opass').value,btn=$('loginBtn');
+  if(!email.includes('@')||pass.length<6){oMsg('❌ Owner Gmail aur kam az kam 6 haroof ka password likhen.','err');return}
+  btn.disabled=true;btn.textContent='⏳ Login ho raha hai…';
+  oMsg('⏳ Login ho raha hai: '+email+' …','warn');
+  try{
+    let auth;
+    try{auth=await fbAuth(email,pass,false)}
+    catch(e){
+      // Account maujood hi nahi to pehli dafa bana do; maujood hai to password ghalat hai
+      try{auth=await fbAuth(email,pass,true)}
+      catch(e2){throw new Error(/EMAIL_EXISTS/.test(e2.message)?'INVALID_PASSWORD':e2.message)}
+    }
+    oMsg('⏳ Password sahi hai. Email verification check ho rahi hai…','warn');
+    const lr=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:auth.idToken})});
+    const ld=await lr.json().catch(()=>({}));
+    if(!lr.ok)throw new Error(ld.error&&ld.error.message||'Verification check nahi ho saka');
+    if(!(ld.users&&ld.users[0]&&ld.users[0].emailVerified)){
+      await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestType:'VERIFY_EMAIL',idToken:auth.idToken})});
+      oMsg('⚠️ Login ho gaya, lekin ye Gmail Firebase mein abhi VERIFY nahi hai.\nVerification email bhej di hai: '+email+'\nGmail inbox (aur Spam) mein link dabayen, phir yahan dobara Login karen.\nNote: Gmail account ka apna verified hona alag hai — Firebase wali verification email ka link dabana zaroori hai, warna naye Firestore Rules owner ko ijazat nahi denge.','warn');
+      return;
+    }
+    oToken=auth.idToken;localStorage.setItem('pgOwnerToken',oToken);localStorage.setItem('pgOwnerGmail',email);
+    oMsg('✅ Login ho gaya: '+email+'\n⏳ Ab Firestore ijazat (Rules) check ho rahi hai…','ok');
+    const code=await loadBuyers();loadConfig();
+    if(code==403){
+      oMsg('⚠️ Login ho gaya: '+email+' — lekin Firestore Rules ne ijazat NAHI di (403).\nFirebase Console > Firestore > Rules mein owner Gmail bilkul yehi likha hona chahiye (chhote haroof mein):\n'+email+'\nAgar wahan OWNER_GMAIL_YAHAN_LIKHEN ya koi aur Gmail likha hai to use badal kar Publish karen, phir dobara Login karen.','err');
+    }else if(code==401){
+      oMsg('⚠️ Login ho gaya: '+email+' — lekin Firestore ne token qabool nahi kiya (401). Dobara Login karen.','err');
+    }else{
+      oMsg('✅ Login ho gaya: '+email+'\n✅ Firestore Rules ki ijazat bhi mil gayi — ab buyer register, device reset aur settings save kar sakte hain.','ok');
+    }
+  }catch(e){oMsg('❌ Login nahi hua: '+errText(e.message),'err')}
+  finally{btn.disabled=false;btn.textContent='Login'}
+}
+function fsUrl(g){return 'https://firestore.googleapis.com/v1/projects/'+FB_PROJ+'/databases/(default)/documents/users'+(g?'/'+encodeURIComponent(g):'')}
+async function save(){
+  const g=$('gmail').value.trim().toLowerCase();
+  if(!g.includes('@'))return regMsg('❌ Buyer ka Gmail likhen','err');
+  if(!oToken)return regMsg('❌ Pehle oopar Owner Login karen, phir Register dabayen.','err');
+  const plan=$('plan').value,months=plan.startsWith('1 Month')?1:plan.startsWith('3 Months')?3:12;
+  const exp=new Date();exp.setMonth(exp.getMonth()+months);
+  const expiry=exp.toISOString().slice(0,10);
+  const r=await fetch(fsUrl(g),{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+oToken},
+    body:JSON.stringify({fields:{package:{stringValue:$('pkg').value},plan:{stringValue:plan},expiry:{stringValue:expiry},device:{stringValue:''}}})});
+  if(!r.ok){const d=await r.json().catch(()=>({}));return regMsg('❌ Register nahi hua ('+r.status+'): '+((d.error&&d.error.message)||'')+'\n'+(r.status==403?rulesHint():'Dobara Owner Login karke try karen.'),'err')}
+  regMsg('✅ Premium active ho gaya: '+g+'\nExpiry: '+expiry,'ok');
+  loadBuyers();
+}
+async function loadBuyers(){
+  if(!oToken){$('list').innerHTML='<small>Owner login ke baad buyers ki list aayegi</small>';return 0}
+  let r;
+  try{r=await fetch(fsUrl('')+'?pageSize=200',{headers:{Authorization:'Bearer '+oToken}})}
+  catch(e){$('list').innerHTML='<small>List nahi aayi — Internet check karen</small>';return -1}
+  if(!r.ok){
+    if(r.status==401){oToken='';localStorage.removeItem('pgOwnerToken')}
+    $('list').innerHTML='<small>List nahi aayi ('+r.status+') — '+(r.status==403?'Firestore Rules mein owner Gmail check karen (oopar Login wala message parhen)':'dobara Owner Login karen')+'</small>';
+    return r.status;
+  }
+  const d=await r.json(),docs=d.documents||[];
+  $('list').innerHTML=docs.length?docs.map(doc=>{
+    const g=decodeURIComponent(doc.name.split('/').pop()),f=doc.fields||{};
+    const v=k=>f[k]&&f[k].stringValue||'';
+    return `<p><b>${g}</b><br>${v('package')} • ${v('plan')}<br><small>Expiry: ${v('expiry')} • Device: ${v('device')?'bandha hua':'abhi nahi'}</small> <button style="width:auto;padding:4px 12px" onclick="del('${g}')">Delete</button> <button style="width:auto;padding:4px 12px" onclick="resetDevice('${g}')">Device Reset</button></p>`;
+  }).join(''):'<small>ابھی کوئی buyer register نہیں</small>';
+  return 200;
+}
+async function del(g){if(!confirm(g+' ka premium band kar dun?'))return;
+  const r=await fetch(fsUrl(g),{method:'DELETE',headers:{Authorization:'Bearer '+oToken}});
+  regMsg(r.ok?'✅ Delete ho gaya: '+g:'❌ Delete nahi hua ('+r.status+') — dobara Owner Login karen.',r.ok?'ok':'err');loadBuyers();}
+async function resetDevice(g){
+  if(!confirm(g+' ki device reset kar dun? Phir buyer naye mobile par login kar sakega.'))return;
+  const r=await fetch(fsUrl(g)+'?updateMask.fieldPaths=device',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+oToken},
+    body:JSON.stringify({fields:{device:{stringValue:''}}})});
+  if(!r.ok){const d=await r.json().catch(()=>({}));regMsg('❌ Device reset nahi hua ('+r.status+'): '+((d.error&&d.error.message)||''),'err');return}
+  regMsg('✅ Device reset ho gaya: '+g+' — Ab buyer apne mobile par login kare, device usi mobile se bandh jayegi.','ok');loadBuyers();}
+
+// ===== Remote config: Ad Manager + App Control (Firestore config/app) =====
+const TEST_ADS={adBanner:'ca-app-pub-3940256099942544/6300978111',adInterstitial:'ca-app-pub-3940256099942544/1033173712',adRewarded:'ca-app-pub-3940256099942544/5224354917',adAppOpen:'ca-app-pub-3940256099942544/9257395921'};
+const CFG_DEFAULTS={...TEST_ADS,announcement:'',announcementOn:false,maintenance:false,maintenanceMsg:'',price1:500,price3:1000,price12:4000,oldPrice1:667,oldPrice3:1333,oldPrice12:5333,discountUr:'پہلے 100 اساتذہ کے لیے 25 فیصد رعایت',discountEn:'25% OFF — First 100 Teachers Only',whatsapp:'923087179003',freeChapters:1,
+privacyPolicy:'Last updated: 20 December 2026\n\nPaper Generator by Shami Academy is an educational app made for teachers and adult users (schools, academies and tutors) to create chapter-wise test papers for Classes 9 to 12. It is not directed at children.\n\nData we collect: The free version can be used without an account. If you have Premium, we collect your Gmail address and create a login (email and password) through Google Firebase Authentication, and store your package, expiry date and device binding in Google Firestore so your subscription works on one device and can be verified. We do not sell your personal information.\n\nAdvertising (Google AdMob): The free version shows ads provided by Google AdMob (banner, interstitial, rewarded and app-open ads). To show and measure ads, Google may collect your device advertising ID, IP address, device information and ad interactions, under Google\'s privacy policy (policies.google.com/privacy). You can reset or limit your advertising ID in your Android settings. Premium users see no ads.\n\nData stored on your device: Institute name/logo, paper settings, saved papers and app preferences are stored on your device. Question data may be downloaded and cached on your device for offline use.\n\nPermissions: Internet is used for ads, Premium login/verification, downloading updated questions and documents, and opening links you tap. We do not ask for location, contacts, camera or microphone.\n\nChildren: This app is intended for teachers and adults. It is not directed at children under 13, and children should not create an account.\n\nData deletion: Clear the app data or uninstall to delete on-device data. To delete your Premium account/purchase record, contact us through our website and we will delete it.\n\nChanges: If this policy changes, we will update this page and the date above.',
+terms:'Last updated: 20 December 2026\n\nBy using Paper Generator by Shami Academy, you agree to these terms. The app is made for teachers and adult users; it is not directed at children.\n\nEducational use: Papers generated with this app are for educational purposes - class tests, revision and exam preparation. Please verify questions against your board syllabus before use in official examinations; boards may change syllabus, pairing schemes and patterns.\n\nFree version and ads: The first chapter of each subject is free. Other chapters can be unlocked for a session by watching a rewarded ad, and the free version shows Google AdMob ads. Unlocked chapters re-lock when the app restarts. The Board Pattern Paper is generated from the full book, so it requires Premium or a rewarded-ad unlock for that subject in the current session. In the app, each E-Sheet is generated after watching one rewarded ad; Premium users can generate unlimited e-sheets with no ads.\n\nPremium: Premium packages (Matric Classes 9+10 and Inter Classes 11+12) are activated on your Gmail address; log in with that Gmail and password. Premium works on one device at a time, unlocks the chapters of your package classes, and removes all ads until expiry. Do not share your login; sharing may cause the account to be blocked.\n\nAcceptable use: Do not copy, extract, resell or redistribute the question bank or app content, and do not attempt to bypass ads, locks or Premium checks.\n\nContent: Questions, past papers, pairing schemes, smart syllabus and model papers are provided for study and teaching. We try to keep them accurate but do not guarantee they are error-free or identical to official board papers.\n\nLiability: The app is provided as-is, without warranty. The developer is not responsible for printing errors, syllabus/pattern changes by boards, or losses from relying on generated papers.\n\nChanges: We may update these terms and features; continued use means you accept the updated terms.',
+disclaimer:'Last updated: 20 December 2026\n\nPaper Generator by Shami Academy is an independent educational app for teachers and adult users. It is not affiliated with, authorised by, sponsored by or endorsed by PECTAA, the Punjab Curriculum and Textbook Board, any Board of Intermediate and Secondary Education (BISE), a government department, or any textbook publisher. Board, authority, book and subject names are used only to identify the relevant class, syllabus or examination pattern.\n\nSyllabus, pairing schemes, smart syllabus deletions and paper patterns can change through official notifications. Please verify current information from the relevant board or authority and prescribed textbook before official examination use.\n\nWe try to keep questions and documents accurate, but do not guarantee that all content is complete, current or error-free. Teachers should review generated papers and E-Sheets before printing or giving them to students. Using the app does not guarantee examination marks or results.\n\nTo the extent permitted by law, the developer is not responsible for losses arising from reliance on app content, syllabus or pattern changes, printing mistakes, or service interruptions.'};
+let CFG={...CFG_DEFAULTS};
+const CFG_URL='https://firestore.googleapis.com/v1/projects/'+FB_PROJ+'/databases/(default)/documents/config/app';
+function fsVal(v){if(!v)return undefined;if('stringValue' in v)return v.stringValue;if('booleanValue' in v)return v.booleanValue;if('integerValue' in v)return Number(v.integerValue);if('doubleValue' in v)return Number(v.doubleValue);return undefined}
+function fillConfig(){
+  ['adBanner','adInterstitial','adRewarded','adAppOpen','announcement','maintenanceMsg','price1','price3','price12','oldPrice1','oldPrice3','oldPrice12','discountUr','discountEn','whatsapp','freeChapters'].forEach(k=>{$(k).value=CFG[k]})
+  ['privacyPolicy','terms','disclaimer'].forEach(k=>{$(k).value=CFG[k]||''});
+  $('announcementOn').checked=!!CFG.announcementOn;$('maintenance').checked=!!CFG.maintenance;
+  const test=Object.keys(TEST_ADS).every(k=>CFG[k]==TEST_ADS[k]);
+  $('adStatus').textContent=test?'ابھی Google TEST IDs لگے ہیں — ان سے کمائی نہیں ہوتی۔ اپنی IDs paste کر کے Save کریں۔':'آپ کی اپنی Ad IDs محفوظ ہیں۔';
+}
+async function loadConfig(){
+  fillConfig();
+  try{
+    const r=await fetch(CFG_URL,{cache:'no-store'});
+    if(r.ok){const d=await r.json(),f=d.fields||{};
+      Object.keys(CFG_DEFAULTS).forEach(k=>{const v=fsVal(f[k]);if(v!==undefined)CFG[k]=v});
+      fillConfig();$('cfgStatus').textContent='موجودہ settings Firebase سے آ گئیں۔';return}
+    if(r.status==404){$('cfgStatus').textContent='ابھی کوئی saved settings نہیں — اوپر defaults ہیں۔ Save کرنے سے بن جائیں گی۔';return}
+    $('cfgStatus').textContent='Settings پڑھی نہیں جا سکیں ('+r.status+') — Firestore Rules میں config کی اجازت چاہیے (نیچے نوٹ دیکھیں)۔';
+  }catch(e){$('cfgStatus').textContent='Internet نہیں ہے — defaults دکھا رہا ہوں۔'}
+}
+function readConfigForm(){
+  ['adBanner','adInterstitial','adRewarded','adAppOpen','announcement','maintenanceMsg','discountUr','discountEn','whatsapp'].forEach(k=>CFG[k]=$(k).value.trim());
+  ['price1','price3','price12','oldPrice1','oldPrice3','oldPrice12','freeChapters'].forEach(k=>CFG[k]=Number($(k).value)||CFG_DEFAULTS[k]);
+  ['privacyPolicy','terms','disclaimer'].forEach(k=>CFG[k]=$(k).value);
+  CFG.announcementOn=$('announcementOn').checked&&!!CFG.announcement;if(!CFG.announcement)$('announcementOn').checked=false;CFG.maintenance=$('maintenance').checked;
+}
+async function saveConfig(which){
+  if(!oToken){oMsg('❌ Pehle oopar Owner Login karen, phir Save dabayen.','err');return}
+  readConfigForm();
+  for(const k of Object.keys(TEST_ADS)){
+    if(CFG[k]&&!/^ca-app-pub-\d+\/\d+$/.test(CFG[k])){$('adStatus').textContent='❌ Ad ID ghalat lag rahi hai: '+k+' — Sahi shakal: ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX';$('adStatus').className='status err';return}
+  }
+  const GROUPS={ads:Object.keys(TEST_ADS),
+    app:['announcement','announcementOn','maintenance','maintenanceMsg','price1','price3','price12','oldPrice1','oldPrice3','oldPrice12','discountUr','discountEn','whatsapp','freeChapters'],
+    legal:['privacyPolicy','terms','disclaimer']};
+  const keys=GROUPS[which]||Object.keys(CFG);
+  const fields={};
+  keys.forEach(k=>{const v=CFG[k];fields[k]=typeof v=='boolean'?{booleanValue:v}:typeof v=='number'?{integerValue:String(Math.round(v))}:{stringValue:String(v)}});
+  const mask=keys.map(k=>'updateMask.fieldPaths='+k).join('&');
+  const st=$(which=='ads'?'adStatus':which=='legal'?'legalStatus':'cfgStatus');st.textContent='Save ho raha hai…';
+  const r=await fetch(CFG_URL+'?'+mask,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+oToken},body:JSON.stringify({fields})});
+  if(!r.ok){const d=await r.json().catch(()=>({}));
+    st.textContent='Save nahi hua ('+r.status+')';
+    st.className='status err';st.textContent='❌ Save nahi hua ('+r.status+'): '+((d.error&&d.error.message)||'')+' — '+(r.status==403?rulesHint():'Dobara Owner Login karke try karen.');st.scrollIntoView({block:'center'});return}
+  fillConfig();
+  st.textContent='✅ Save ho gaya — main app dobara khulne ya wapas aane par ye settings le legi. Announcement khaali karke Save karne se woh app se hat jayegi.';
+  st.className='status ok';st.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function resetLegal(){['privacyPolicy','terms','disclaimer'].forEach(k=>{CFG[k]=CFG_DEFAULTS[k]});fillConfig();$('legalStatus').textContent='Default text bhar diya hai — Save dabane se app mein lag jayega.';$('legalStatus').className='status'}
+function resetTestAds(){Object.assign(CFG,TEST_ADS);fillConfig();$('adStatus').textContent='Test IDs bhar diye hain — Save dabane se lag jayenge۔'}
+
+if(localStorage.getItem('pgOwnerGmail'))$('ogmail').value=localStorage.getItem('pgOwnerGmail');
+if(oToken)oMsg('ℹ️ Pehle se login token maujood hai ('+(localStorage.getItem('pgOwnerGmail')||'')+'). Buyers list neeche check karen — agar list na aaye to dobara Login dabayen.','warn');
+loadBuyers();
+loadConfig();
+fetch('https://raw.githubusercontent.com/Ahtsham25/paper-generator/main/question-bank.json',{cache:'no-store'})
+.then(r=>r.json()).then(b=>{document.getElementById('status').innerHTML=
+`Total Questions: <b>${b.length.toLocaleString()}</b><br>Class 9: ${b.filter(q=>q.class=='9').length.toLocaleString()}<br>Class 10: ${b.filter(q=>q.class=='10').length.toLocaleString()}<br>Class 11: ${b.filter(q=>q.class=='11').length.toLocaleString()}<br>Class 12: ${b.filter(q=>q.class=='12').length.toLocaleString()}`})
+.catch(()=>document.getElementById('status').textContent='Internet nahi hai');
+</script></body></html>
