@@ -302,7 +302,7 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 <span class="chip" id="trayCount">0 Questions</span><span class="chip" id="trayDetail">MCQ 0 • Short 0 • Long 0 • Quick 0</span>
 <button class="alt" style="width:auto;margin:0;padding:8px 16px" onclick="clearPicks()">Clear</button></div>
 <main>
-<div class="step" id="classStep"><h2 class="sec">1. Select Class</h2><div class="grid" id="classes"></div>
+<div class="step" id="classStep"><div class="tabs" style="margin-bottom:14px"><button class="tab" id="patternBoardBtn" onclick="setPatternMode('board')">📋 Board Pattern</button><button class="tab sel" id="patternOwnBtn" onclick="setPatternMode('own')">✍️ Own Pattern</button></div><h2 class="sec">1. Select Class</h2><div class="grid" id="classes"></div>
 <h2 class="sec">📚 Board Material — FREE</h2>
 <div class="docCards">
 <div class="docCard" onclick="openDocs('pairing')"><span class="dic">🔗</span><b>Pairing Scheme</b><small>Class 9–12</small><span class="freeTag">FREE Download</span></div>
@@ -341,7 +341,7 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 <button onclick="showFlowStep('setup')">✔ Continue</button>
 </div>
 <div class="step panel" id="setup" style="display:none">
-<button class="alt" style="margin-top:0" onclick="appBack('pick')">← Back</button>
+<button class="alt" style="margin-top:0" id="setupBack" onclick="appBack(patternMode=='board'?'subject':'pick')">← Back</button>
 <h2 class="sec">5. Paper Settings</h2>
 <label>Institute / School Name</label><input id="inst" placeholder="Your institute name">
 <label>Website / Address</label><input id="instWeb" placeholder="e.g. www.youracademy.com">
@@ -352,14 +352,14 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 <div id="instSaved" style="margin-top:8px;color:#bcd"></div>
 <button class="alt" onclick="clearInstitute()">🗑 Remove Institute</button>
 <label class="smartBox"><input type="checkbox" class="smartToggle" onchange="setSmartSyllabus(this.checked)"><span><b>📘 Smart Syllabus 2026-27</b><small class="smartInfo"></small></span></label>
-<label>Board Pattern Test</label><select id="boardPortion" onchange="boardPortionInfo()">
+<div id="boardControls" style="display:none"><label>Board Pattern Test</label><select id="boardPortion" onchange="boardPortionInfo()">
 <option value="25">Quarter Book (25%)</option>
 <option value="50">Half Book (50%)</option>
 <option value="75">75% Book</option>
 <option value="100" selected>Full Book (100%)</option></select>
 <div id="boardPortionInfo" style="background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:9px 12px;margin:8px 0;color:#ffe9a3;font-size:.92em"></div>
 <button class="alt" id="boardBtn" onclick="boardPattern()">📋 Board Pattern Test 🔒</button>
-<button class="alt" onclick="pairingInfo()">🔗 Pairing Scheme</button>
+<button class="alt" onclick="pairingInfo()">🔗 Pairing Scheme</button></div>
 <div class="row"><div><label>Long Part Marks</label><input id="setupLongMarks" type="number" min="0.5" step="0.5" value="4" oninput="setTypeMarksValue('long',this.value)">
 </div></div>
 <div class="row"><div><label>Paper Version</label><select id="version">
@@ -612,6 +612,14 @@ function splitFull(full){ // full long marks -> [partA, partB]
 function marksLabel(type){return type=='long'?('Long part '+fmtMarks(MARKS.long)+' marks • (a)+(b)='+fmtMarks(MARKS.long*2)):fmtMarks(MARKS[type])+' mark(s)'}
 function pickedMarks(qs){return qs.reduce((sum,q)=>sum+(MARKS[q.type]||0),0)}
 let selClass=null,selSubject=null,selChapter='',selType='mcq',unlocked=false;
+let patternMode='own';
+function setPatternMode(m){patternMode=m;
+  const b=$('patternBoardBtn'),o=$('patternOwnBtn'),bc=$('boardControls');
+  if(b)b.classList.toggle('sel',m=='board'); if(o)o.classList.toggle('sel',m=='own');
+  if(bc)bc.style.display=m=='board'?'block':'none';
+  if(m=='own'){boardSections=null;updateTray()}
+  if(m=='board'&&typeof boardPortionInfo=='function')boardPortionInfo();
+}
 const selChapters=new Set();
 const sessionUnlocked=new Set(); const boardUnlocked=new Set(); let pendingChapter=null,pendingBoardKey=null;
 const picked=new Map();
@@ -729,9 +737,10 @@ async function pickSubject(s){
   const meds=meta.mediums||uniq(BANK.filter(q=>q.class==selClass&&q.subject==s).map(q=>q.medium));
   if(meds.length==1)$('medium').value=meds[0];
   refreshChapters();syncSmartUI();
+  if(patternMode=='board'){showFlowStep('setup');boardPortionInfo();renderPremiumUI();return}
   if(currentScreen=='home'&&currentFlowStep=='chapter')showFlowStep('chapter',false);
 }
-$('medium').addEventListener('change',()=>{selChapter='';selChapters.clear();picked.clear();boardSections=null;updateTray();refreshChapters();showFlowStep('chapter',false)});
+$('medium').addEventListener('change',()=>{selChapter='';selChapters.clear();picked.clear();boardSections=null;updateTray();refreshChapters();showFlowStep(patternMode=='board'?'setup':'chapter',false);if(patternMode=='board')boardPortionInfo()});
 function refreshChapters(){
   const f=mediumPool();
   const chapters=[...new Map(f.map(q=>[q.chapter_no,q])).values()].sort((a,b)=>a.chapter_no-b.chapter_no);
@@ -935,10 +944,26 @@ function togglePick(id){
   updateTray();renderList();
 }
 function dropPick(ev,id){ev.preventDefault();const dragId=ev.dataTransfer.getData('text');if(dragId&&!picked.has(dragId))togglePick(dragId)}
+// Exercise ratio: MCQ 80% exercise, baaki 60% exercise, Long sirf exercise
+// (exercise kam hon to pehle doosre book sawal, Conceptual/Definitions sab se aakhir mein)
+function isExerciseQ(q){const s=(q.section||'').toLowerCase();
+  if(/conceptual|definition|additional|content|important|notes|conversion|تعریف/.test(s))return false;
+  return /exercise|مشق|constructed response|review|textbook|درسی/.test(s)}
+function isConceptualQ(q){return /conceptual|definition|تعریف/.test((q.section||'').toLowerCase())}
+function exerciseRatio(type){return type=='long'?1:type=='mcq'?0.8:0.6}
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickByExerciseRatio(pool,n,type){
+  const ex=shuffleArr(pool.filter(isExerciseQ));
+  const other=shuffleArr(pool.filter(q=>!isExerciseQ(q)&&!isConceptualQ(q)));
+  const last=shuffleArr(pool.filter(q=>!isExerciseQ(q)&&isConceptualQ(q)));
+  const wantEx=Math.min(ex.length,Math.round(n*exerciseRatio(type)));
+  const out=ex.slice(0,wantEx);
+  for(const q of [...other,...last,...ex.slice(wantEx)]){if(out.length>=n)break;out.push(q)}
+  return shuffleArr(out.slice(0,n));
+}
 function autoPick(){
   const p=chapterPool().filter(q=>q.type==selType&&!picked.has(q.id)&&questionUnlocked(q));
-  for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
-  p.slice(0,+$('autoN').value).forEach(q=>picked.set(q.id,q));
+  pickByExerciseRatio(p,+$('autoN').value,selType).forEach(q=>picked.set(q.id,q));
   boardSections=null;
   updateTray();renderList();
 }
@@ -2092,6 +2117,7 @@ function boardPattern(){
   const pat=patternFor(); if(!pat)return;
   const ownKeep=[...picked.values()].filter(q=>q.own); picked.clear(); boardSections=[]; ownKeep.forEach(q=>picked.set(q.id,q));
   const used=new Set(),seenText=new Set(); let fallbacks=0;
+  const exStats={};
   const shuffle=a=>a.sort(()=>Math.random()-.5);
   function take(type,chapters,excludeCh,prefer){
     // exact type+chapter first, then type any chapter, then short/quick from chapter, then any short
@@ -2111,7 +2137,14 @@ function boardPattern(){
     ];
     for(let ti=0;ti<tiers.length;ti++){
       const pool=shuffle(p.filter(q=>!used.has(q.id)&&!seenText.has(q.question.trim().toLowerCase())&&tiers[ti](q)));
-      if(pool.length){const q=pool[0];used.add(q.id);seenText.add(q.question.trim().toLowerCase());if(ti>0)fallbacks++;return q}
+      if(pool.length){
+        const st=exStats[type]||(exStats[type]={total:0,ex:0});
+        const wantEx=type=='long'||(st.ex+1)/(st.total+1)<=exerciseRatio(type)+0.001;
+        let sub=wantEx?pool.filter(isExerciseQ):pool.filter(q=>!isExerciseQ(q)&&!isConceptualQ(q));
+        if(!sub.length&&!wantEx)sub=pool.filter(q=>!isExerciseQ(q));
+        const q=(sub.length?sub:pool)[0];
+        st.total++;if(isExerciseQ(q))st.ex++;
+        used.add(q.id);seenText.add(q.question.trim().toLowerCase());if(ti>0)fallbacks++;return q}
     }
     return null;
   }
@@ -2150,7 +2183,7 @@ function boardPattern(){
   });
   $('time').value=pat[1];
   updateTray();renderList();
-  alert(portion.label+' — Board Pattern (Pairing Scheme 2027) tayyar hai:\nChapters '+portion.allowed[0]+' se '+portion.allowed[portion.allowed.length-1]+' ('+portion.allowed.length+' / '+portion.order.length+' chapters)\nTotal '+pat[0]+' marks, Time '+pat[1]+(fallbacks?'\nNote: '+fallbacks+' sawal in chapters mein us type ke na hone ki wajah se inhi chapters ke doosre sawalon se liye gaye.':'')+'\nGenerate dabayen');
+  showFlowStep('setup',false);
 }
 function enableNotifications(){
   toggleMenu(false);
