@@ -12,7 +12,7 @@ window.AndroidAds={
  showRewardedAd:function(ch){
    var ad=document.createElement('div');
    ad.style.cssText='position:fixed;inset:0;z-index:999;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:system-ui,sans-serif';
-   ad.innerHTML='<div style="background:linear-gradient(160deg,#1a73e8,#34a853);width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="background:#fbbc04;color:#000;padding:3px 10px;border-radius:4px;font-weight:700">Ad \u2022 Preview</span><div style="font-size:80px;margin:18px">\u25b6\ufe0f</div><h2 style="margin:4px">Rewarded Video Ad</h2><p>Play Store app mein yahan asal AdMob ad chalega</p><div id="pvAdCount" style="font-size:44px;font-weight:800">3</div><p>Ad khatam hone par unlock ho jayega</p></div>';
+   ad.innerHTML='<div style="background:linear-gradient(160deg,#1a73e8,#34a853);width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="background:#fbbc04;color:#000;padding:3px 10px;border-radius:4px;font-weight:700">Ad</span><div style="font-size:80px;margin:18px">\u25b6\ufe0f</div><div id="pvAdCount" style="font-size:44px;font-weight:800">3</div></div>';
    document.body.appendChild(ad);
    var t=3,iv=setInterval(function(){t--;var c=document.getElementById('pvAdCount');if(c)c.textContent=t>0?t:'\u2713';
      if(t<=0){clearInterval(iv);ad.remove();if(window.unlockChapter)unlockChapter(parseInt(ch,10))}},1000);
@@ -283,7 +283,7 @@ body{padding-bottom:128px}
 <button id="menuBtn" onclick="toggleMenu(true)">☰</button></header>
 <div id="announce"></div>
 <div id="premiumBar"></div>
-<div id="maint"><div style="font-size:64px">🛠</div><h1>Maintenance</h1><p id="maintMsg">App ki behtari ke liye kuch dair band hai. Jald wapas aayegi, In Sha Allah.</p></div>
+<div id="maint"><div style="font-size:64px">🛠</div><h1>Maintenance</h1><p id="maintMsg">Maintenance</p></div>
 <div id="overlay" onclick="toggleMenu(false)"></div>
 <nav id="drawer">
 <img src="logo.png" alt="PG">
@@ -301,10 +301,10 @@ body{padding-bottom:128px}
 <a onclick="toggleMenu(false,true);openDocs('pairing')">🔗 Pairing Scheme</a>
 <a onclick="toggleMenu(false,true);openDocs('smart')">📘 Smart Syllabus</a>
 <a onclick="toggleMenu(false,true);openDocs('model')">📝 Model Papers</a>
-<a onclick="toggleMenu(false,true);openDocs('test')">🧪 PECTAA Provided Test Series — Class 9–12</a>
+<a onclick="toggleMenu(false,true);openDocs('test')">🧪 PECTAA Provided Test Series</a>
 <a onclick="toggleMenu(false,true);openESheet()">🫧 E-Sheet Maker</a>
 <a onclick="showPage('search')">🔎 Search Questions</a>
-<a onclick="enableNotifications()">🔔 Notifications On Karen</a>
+<a onclick="enableNotifications()">🔔 Notifications</a>
 <a id="shareLink" onclick="shareApp()">↗️ Share App</a>
 </nav>
 <div id="pageModal" onclick="if(event.target==this)closePage()">
@@ -312,7 +312,7 @@ body{padding-bottom:128px}
 <button onclick="closePage()">Close</button></div></div>
 <div id="pastViewer" oncontextmenu="return false">
 <div id="pvHead"><div id="pvTitle">Past Paper</div><button onclick="downloadPast(pvIndex,this)" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">⬇ Download</button><button class="alt" onclick="closePastViewer()">✕ Close</button></div>
-<div id="pvTools"><button class="alt" onclick="pvZoom(-25)">−</button><span id="pvZoomLbl">100%</span><button class="alt" onclick="pvZoom(25)">＋</button><button class="alt" onclick="pvZoom(0)">Fit</button><span style="color:#bcd;font-size:13px">Double-tap image to zoom</span></div>
+<div id="pvTools"><button class="alt" onclick="pvZoom(-25)">−</button><span id="pvZoomLbl">100%</span><button class="alt" onclick="pvZoom(25)">＋</button><button class="alt" onclick="pvZoom(0)">Fit</button></div>
 <div id="pvBody"><div id="pvMsg">Loading paper…</div></div></div>
 <div id="tray"><b>Picked Paper:</b><span class="chip" id="trayMarks">0 Marks</span>
 <span class="chip" id="trayCount">0 Questions</span><span class="chip" id="trayDetail">MCQ 0 • Short 0 • Long 0 • Quick 0</span>
@@ -321,81 +321,81 @@ body{padding-bottom:128px}
 <div class="step" id="classStep"><h2 class="sec">1. Select Class</h2><div class="grid" id="classes"></div>
 <h2 class="sec">📚 Board Material — FREE</h2>
 <div class="docCards">
-<div class="docCard" onclick="openDocs('pairing')"><span class="dic">🔗</span><b>Pairing Scheme</b><small>Class 9–12 • Kis chapter se kitne sawal</small><span class="freeTag">FREE Download</span></div>
-<div class="docCard" onclick="openDocs('smart')"><span class="dic">📘</span><b>Smart Syllabus</b><small>Class 9–12 • 2026-27 Official</small><span class="freeTag">FREE Download</span></div>
-<div class="docCard" onclick="openDocs('model')"><span class="dic">📝</span><b>Model Papers</b><small>Board Pattern • Class 9–12</small><span class="freeTag">FREE Download</span></div>
-<div class="docCard" onclick="openDocs('test')"><span class="dic">🧪</span><b>PECTAA Provided Test Series</b><small>Class 9–12 • Chapter-wise, Half, Full Book &amp; Mock Tests</small><span class="freeTag">FREE Download</span></div>
-<div class="docCard" onclick="openESheet()"><span class="dic">🫧</span><b>E-Sheet Maker</b><small id="esCardSub">Apne institute ki bubble sheet banayen • 5 FREE, phir Premium</small><span class="freeTag" id="esCardTag">5 FREE Sheets</span></div>
+<div class="docCard" onclick="openDocs('pairing')"><span class="dic">🔗</span><b>Pairing Scheme</b><small>Class 9–12</small><span class="freeTag">FREE Download</span></div>
+<div class="docCard" onclick="openDocs('smart')"><span class="dic">📘</span><b>Smart Syllabus</b><small>Class 9–12</small><span class="freeTag">FREE Download</span></div>
+<div class="docCard" onclick="openDocs('model')"><span class="dic">📝</span><b>Model Papers</b><small>Class 9–12</small><span class="freeTag">FREE Download</span></div>
+<div class="docCard" onclick="openDocs('test')"><span class="dic">🧪</span><b>PECTAA Provided Test Series</b><small>Class 9–12</small><span class="freeTag">FREE Download</span></div>
+<div class="docCard" onclick="openESheet()"><span class="dic">🫧</span><b>E-Sheet Maker</b><small id="esCardSub">Bubble Sheet</small><span class="freeTag" id="esCardTag">5 FREE</span></div>
 </div></div>
-<div class="step" id="subjectStep" style="display:none"><button class="alt" onclick="appBack('class')">← Back — Class Badlen</button><h2 class="sec">2. Select Subject</h2><div class="grid" id="subjects"></div></div>
-<div class="step" id="chapterStep" style="display:none"><button class="alt" onclick="appBack('subject')">← Back — Subject Badlen</button><h2 class="sec">3. Select Chapter</h2>
-<label class="smartBox"><input type="checkbox" class="smartToggle" onchange="setSmartSyllabus(this.checked)"><span><b>📘 Paper According to Smart Syllabus 2026-27</b><small>ON karne par deleted topics, deleted chapters aur deleted exercise questions show nahi honge — Pick list, Auto Pick aur Board Pattern, teeno mein. Bank se koi sawal delete nahi hota.</small><small class="smartInfo"></small></span></label>
+<div class="step" id="subjectStep" style="display:none"><button class="alt" onclick="appBack('class')">← Back</button><h2 class="sec">2. Select Subject</h2><div class="grid" id="subjects"></div></div>
+<div class="step" id="chapterStep" style="display:none"><button class="alt" onclick="appBack('subject')">← Back</button><h2 class="sec">3. Select Chapter</h2>
+<label class="smartBox"><input type="checkbox" class="smartToggle" onchange="setSmartSyllabus(this.checked)"><span><b>📘 Smart Syllabus 2026-27</b><small class="smartInfo"></small></span></label>
 <div class="row"><div><label>Language / Medium</label><select id="medium">
 <option value="English">English Medium</option><option value="Urdu">Urdu Medium</option><option value="Both">Bilingual (Urdu + English)</option></select></div>
 </div>
-<button class="alt" id="unlockAllBtn" onclick="navGo(document.querySelectorAll('#bottomNav a')[3],'premium')">🔓 Unlock All Chapters — Premium</button>
+<button class="alt" id="unlockAllBtn" onclick="navGo(document.querySelectorAll('#bottomNav a')[3],'premium')">👑 Premium</button>
 <div class="grid" id="chapters" style="margin-top:16px"></div>
-<button onclick="continueChapters()">✔ Continue — Selected Chapters ke Sawal Dikhao</button></div>
+<button onclick="continueChapters()">✔ Continue</button></div>
 <div class="step panel" id="pickStep" style="display:none">
-<button class="alt" style="margin-top:0" onclick="appBack('chapter')">← Back — Chapters</button>
-<h2 class="sec">4. Pick Questions (Pick &amp; Drop)</h2>
-<label class="smartBox"><input type="checkbox" class="smartToggle" onchange="setSmartSyllabus(this.checked)"><span><b>📘 Paper According to Smart Syllabus 2026-27</b><small>ON karne par deleted topics, deleted chapters aur deleted exercise questions show nahi honge — Pick list, Auto Pick aur Board Pattern, teeno mein. Bank se koi sawal delete nahi hota.</small><small class="smartInfo"></small></span></label>
-<p style="color:#cfe0f2;margin:0">Tap <b>Pick</b> or drag a question into the picked list. Default marks: <b>MCQ 1 • Short 2 • Quick Check 2</b>. <b>Long ke marks har book mein alag hote hain</b> — neeche wale box mein apni book ke mutabiq marks likhen. Oopar total live gina jata hai.</p>
+<button class="alt" style="margin-top:0" onclick="appBack('chapter')">← Back</button>
+<h2 class="sec">4. Pick Questions</h2>
+<label class="smartBox"><input type="checkbox" class="smartToggle" onchange="setSmartSyllabus(this.checked)"><span><b>📘 Smart Syllabus 2026-27</b><small class="smartInfo"></small></span></label>
+
 <div class="tabs" id="typeTabs"></div>
-<div class="row"><div><label id="typeMarksLabel">MCQs — Har Sawal Ke Marks</label><input id="typeMarks" type="number" min="0.5" step="0.5" value="1" oninput="setTypeMarks(this.value)"><small style="color:#bcd">Jo type oopar select hai, usi ke marks yahan badlen ge. Long mein ye ek part (a ya b) ke marks hain; full long = (a)+(b).</small></div>
+<div class="row"><div><label id="typeMarksLabel">Marks</label><input id="typeMarks" type="number" min="0.5" step="0.5" value="1" oninput="setTypeMarks(this.value)"></div>
 <div><label>Auto Pick Count</label><input id="autoN" type="number" value="10" min="1"></div></div>
-<button class="alt" onclick="autoPick()">🎲 Auto Pick Random</button>
+<button class="alt" onclick="autoPick()">🎲 Auto Pick</button>
 <div class="qlist" id="qlist" style="margin-top:14px"></div>
-<h3 style="color:#f3d98a;margin:20px 0 4px">✍️ Apna Sawal Shamil Karen (Own Question)</h3>
-<label>Sawal likhen</label><textarea id="ownQ" rows="3" placeholder="Apna sawal yahan likhen..."></textarea>
-<div class="row"><div><label>Sawal ki qisam</label><select id="ownType">
+<h3 style="color:#f3d98a;margin:20px 0 4px">✍️ Own Question</h3>
+<label>Question</label><textarea id="ownQ" rows="3" placeholder="Question"></textarea>
+<div class="row"><div><label>Type</label><select id="ownType">
 <option value="mcq">MCQ</option><option value="short" selected>Short</option>
-<option value="long">Long Part ((a)+(b) = full long)</option><option value="quick_check">Quick Check</option></select></div>
-<div><label>MCQ options ( | se alag karen)</label><input id="ownOpts" placeholder="Option A | Option B | Option C | Option D"></div></div>
-<button class="alt" onclick="addOwnQuestion()">＋ Apna Sawal Paper Mein Shamil Karen</button>
+<option value="long">Long Part</option><option value="quick_check">Quick Check</option></select></div>
+<div><label>MCQ Options</label><input id="ownOpts" placeholder="Option A | Option B | Option C | Option D"></div></div>
+<button class="alt" onclick="addOwnQuestion()">＋ Add Question</button>
 <div id="ownList" style="margin-top:10px"></div>
-<button onclick="showFlowStep('setup')">✔ Continue — Paper Settings</button>
+<button onclick="showFlowStep('setup')">✔ Continue</button>
 </div>
 <div class="step panel" id="setup" style="display:none">
-<button class="alt" style="margin-top:0" onclick="appBack('pick')">← Back — Sawal Pick Karen</button>
-<h2 class="sec">5. Paper Settings &amp; Generate (A4)</h2>
+<button class="alt" style="margin-top:0" onclick="appBack('pick')">← Back</button>
+<h2 class="sec">5. Paper Settings</h2>
 <label>Institute / School Name</label><input id="inst" placeholder="Your institute name">
-<label>Institute Website / Address (Board Style paper par naam ke neeche)</label><input id="instWeb" placeholder="e.g. www.youracademy.com">
-<div class="row"><div><label>Student Name</label><input id="stuName" placeholder="Student name (optional)"></div>
+<label>Website / Address</label><input id="instWeb" placeholder="e.g. www.youracademy.com">
+<div class="row"><div><label>Student Name</label><input id="stuName" placeholder="Student name"></div>
 <div><label>Class</label><input id="stuClass" placeholder="e.g. 10th-A"></div>
 <div><label>Roll No</label><input id="stuRoll" placeholder="Roll number"></div></div>
-<label>Institute Logo (optional)</label><input id="instLogo" type="file" accept="image/*" onchange="loadLogo(this)">
+<label>Institute Logo</label><input id="instLogo" type="file" accept="image/*" onchange="loadLogo(this)">
 <div id="instSaved" style="margin-top:8px;color:#bcd"></div>
-<button class="alt" onclick="clearInstitute()">🗑 Saved Institute Name/Logo Hatayen</button>
-<label class="smartBox"><input type="checkbox" class="smartToggle" onchange="setSmartSyllabus(this.checked)"><span><b>📘 Paper According to Smart Syllabus 2026-27</b><small>ON karne par deleted topics, deleted chapters aur deleted exercise questions show nahi honge — Pick list, Auto Pick aur Board Pattern, teeno mein. Bank se koi sawal delete nahi hota.</small><small class="smartInfo"></small></span></label>
-<label>Board Pattern Test — Kitni Book?</label><select id="boardPortion" onchange="boardPortionInfo()">
-<option value="25">Quarter Book Test (25% Chapters)</option>
-<option value="50">Half Book Test (50% Chapters)</option>
-<option value="75">75% Book Test (75% Chapters)</option>
-<option value="100" selected>Full Book Test (100% Chapters)</option></select>
+<button class="alt" onclick="clearInstitute()">🗑 Remove Institute</button>
+<label class="smartBox"><input type="checkbox" class="smartToggle" onchange="setSmartSyllabus(this.checked)"><span><b>📘 Smart Syllabus 2026-27</b><small class="smartInfo"></small></span></label>
+<label>Board Pattern Test</label><select id="boardPortion" onchange="boardPortionInfo()">
+<option value="25">Quarter Book (25%)</option>
+<option value="50">Half Book (50%)</option>
+<option value="75">75% Book</option>
+<option value="100" selected>Full Book (100%)</option></select>
 <div id="boardPortionInfo" style="background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:9px 12px;margin:8px 0;color:#ffe9a3;font-size:.92em"></div>
-<button class="alt" id="boardBtn" onclick="boardPattern()">📋 Board Pattern Test Banayen (Auto) 🔒 Premium</button>
-<button class="alt" onclick="pairingInfo()">🔗 Pairing Scheme 2027 Dekhen</button>
-<div class="row"><div><label>Long Question Marks — Ek Part (a ya b) Ke Marks</label><input id="setupLongMarks" type="number" min="0.5" step="0.5" value="4" oninput="setTypeMarksValue('long',this.value)">
-<small style="color:#bcd">Long ke marks har book mein alag hote hain, is liye khud likhen. Har picked long sawal ek <b>part</b> hai; do parts (a) aur (b) mil kar full long banta hai (maslan 4 likhen to (a) 4 + (b) 4 = 8, 5 likhen to 5 + 5 = 10). Board Pattern mein marks pairing scheme ke mutabiq rehte hain.</small></div></div>
+<button class="alt" id="boardBtn" onclick="boardPattern()">📋 Board Pattern Test 🔒</button>
+<button class="alt" onclick="pairingInfo()">🔗 Pairing Scheme</button>
+<div class="row"><div><label>Long Part Marks</label><input id="setupLongMarks" type="number" min="0.5" step="0.5" value="4" oninput="setTypeMarksValue('long',this.value)">
+</div></div>
 <div class="row"><div><label>Paper Version</label><select id="version">
 <option value="standard">Standard Version</option>
-<option value="table">Table Version (compact, less space)</option>
-<option value="spacious">Spacious Version (more writing space)</option>
-<option value="landscape">Landscape Double Version (2 columns, save paper)</option>
-<option value="board">Board Style Version (Objective Part + Section I / II)</option></select></div>
+<option value="table">Table Version</option>
+<option value="spacious">Spacious Version</option>
+<option value="landscape">Landscape Double</option>
+<option value="board">Board Style</option></select></div>
 <div><label>Font Size: <span id="fsVal">14</span>px</label><input id="fontsize" type="range" min="8" max="24" value="14" oninput="$('fsVal').textContent=this.value"></div></div>
 <div class="row"><div><label>Time</label><input id="time" value="1 Hour 30 Minutes"></div>
 <div><label>Date</label><input id="pdate" type="date"></div></div>
-<button onclick="generate()">✨ Generate A4 Paper</button>
-<button class="alt" onclick="savePaperPDF(this)">⬇ Save PDF (Phone Mein Download)</button>
-<button class="alt" onclick="savePaper()">💾 Save Paper (Saved Papers Mein)</button>
-<button onclick="sharePaperWhatsApp()" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">💬 WhatsApp Par Paper PDF Bhejen</button>
+<button onclick="generate()">✨ Generate Paper</button>
+<button class="alt" onclick="savePaperPDF(this)">⬇ Save PDF</button>
+<button class="alt" onclick="savePaper()">💾 Save Paper</button>
+<button onclick="sharePaperWhatsApp()" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">💬 WhatsApp PDF</button>
 </div>
 <div class="step panel" id="pastStep" style="display:none">
-<h2 class="sec" style="margin-top:0">📄 Past Papers 2026 — Punjab Boards</h2>
-<p style="color:#cfe0f2">Class 9 aur Class 11 (1st Year) ke <b>2026 New Syllabus</b> board papers, tamam Punjab boards — <b style="color:#7CFC9A">bilkul FREE</b>, koi ad ya premium nahi. Board chunen, phir paper yahin se <b>Download</b> karen.</p>
-<input id="pastSearch" placeholder="🔍 Subject search karen (e.g. Biology, English, Math)" oninput="renderPast()" style="margin-bottom:12px">
+<h2 class="sec" style="margin-top:0">📄 Past Papers 2026</h2>
+
+<input id="pastSearch" placeholder="🔍 Search" oninput="renderPast()" style="margin-bottom:12px">
 <div class="tabs" id="pastClassTabs"></div>
 <div class="grid" id="pastBoards"></div>
 <div id="pastList" style="margin-top:16px"></div>
@@ -403,33 +403,33 @@ body{padding-bottom:128px}
 <div class="step panel" id="docsStep" style="display:none">
 <h2 class="sec" id="docsTitle" style="margin-top:0">Pairing Scheme</h2>
 <p style="color:#cfe0f2" id="docsDesc"></p>
-<input id="docsSearch" placeholder="🔍 Search karen (e.g. Chemistry, Class 10)" oninput="renderDocs()" style="margin-bottom:12px">
+<input id="docsSearch" placeholder="🔍 Search" oninput="renderDocs()" style="margin-bottom:12px">
 <div class="tabs" id="docsClassTabs"></div>
 <div id="docsList"></div>
 </div>
 <div class="step panel" id="esheetStep" style="display:none">
-<h2 class="sec" style="margin-top:0" id="esTitle">🫧 E-Sheet Maker — 5 FREE, Phir Premium</h2>
+<h2 class="sec" style="margin-top:0" id="esTitle">🫧 E-Sheet Maker</h2>
 <div id="esFreeInfo" style="background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:10px 12px;margin:8px 0;color:#ffe9a3;font-weight:700"></div>
-<div id="esPremiumGate" style="display:none;background:rgba(123,30,43,.25);border:1px solid #e0a3ad;border-radius:12px;padding:12px;margin:8px 0;color:#ffd7dc"><b>🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.</b><br>Mazeed E-Sheets banane ke liye Premium khariden — Premium mein E-Sheets unlimited hain aur koi ad nahi.<br><button class="alt" style="margin-top:10px" onclick="navGo(document.querySelectorAll('#bottomNav a')[3],'premium')">👑 Premium Dekhen / Khariden</button></div>
-<p style="color:#cfe0f2">Apne <b>institute ke naam</b> ki board-style <b>bubble (OMR) E-Sheet</b> banayen — board select karen, class/subject chunen — <b>pages khud ban jayenge</b> har subject ki sheet us ke apne paper pattern ke mutabiq alag banti hai — English, Urdu, Islamiyat, Pakistan Studies, Tarjuma, Biology, Chemistry, Physics, Maths, Computer, General Science sab ki sections, sawal number, parts aur jagah alag: title page, MCQ bubbles, har sawal ke har part ke liye alag khaali jagah, rough work aur page number. Phir <b>Print / PDF</b> karen. Ye practice sheet hai, official board document nahi.</p>
+<div id="esPremiumGate" style="display:none;background:rgba(123,30,43,.25);border:1px solid #e0a3ad;border-radius:12px;padding:12px;margin:8px 0;color:#ffd7dc"><b>🔒 Premium</b><br><button class="alt" style="margin-top:10px" onclick="navGo(document.querySelectorAll('#bottomNav a')[3],'premium')">👑 Premium</button></div>
+
 <label>Institute / School / Academy Name</label><input id="esInst" placeholder="e.g. Shami Academy">
-<div class="row"><div><label>Address (optional, har page par)</label><input id="esAddr" placeholder="e.g. Main Road, Rahim Yar Khan"></div>
-<div><label>Phone (optional, har page par)</label><input id="esPhone" placeholder="e.g. 0300-0000000"></div></div>
-<label>Board Select Karen (Punjab)</label><select id="esBoard">
+<div class="row"><div><label>Address</label><input id="esAddr" placeholder="e.g. Main Road, Rahim Yar Khan"></div>
+<div><label>Phone</label><input id="esPhone" placeholder="e.g. 0300-0000000"></div></div>
+<label>Board</label><select id="esBoard">
 <option>BISE Lahore</option><option>BISE Gujranwala</option><option>BISE Rawalpindi</option>
 <option>BISE Faisalabad</option><option>BISE Multan</option><option selected>BISE Bahawalpur</option>
 <option>BISE Sargodha</option><option>BISE D.G. Khan</option><option>BISE Sahiwal</option></select>
 <div class="row"><div><label>Class</label><select id="esClass" onchange="esFillSubjects()">
 <option value="9">Class 9</option><option value="10" selected>Class 10</option>
-<option value="11">Class 11 (1st Year)</option><option value="12">Class 12 (2nd Year)</option></select></div>
+<option value="11">Class 11</option><option value="12">Class 12</option></select></div>
 <div><label>Subject</label><select id="esSubject" onchange="esAutoMcq()"></select></div></div>
 <div id="esLayoutInfo" style="background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:10px 12px;margin:8px 0;color:#ffe9a3;font-size:.92em"></div>
-<div class="row"><div><label>MCQs Ki Tadaad</label><input id="esMcq" type="number" min="1" max="100" value="20"></div>
+<div class="row"><div><label>MCQs</label><input id="esMcq" type="number" min="1" max="100" value="20"></div>
 <div><label>Sheet Type</label><select id="esType">
-<option value="mcq">MCQ Bubble Sheet (A4)</option>
-<option value="complete" selected>Complete E-Sheet — Subject Pattern ke Mutabiq (Auto Pages)</option></select></div></div>
-<div class="row"><div><label>Exam Title (optional)</label><input id="esExam" placeholder="e.g. Send-Up Examination 2026"></div>
-<div><label>Date (optional)</label><input id="esDate" type="date"></div></div>
+<option value="mcq">MCQ Bubble Sheet</option>
+<option value="complete" selected>Complete E-Sheet</option></select></div></div>
+<div class="row"><div><label>Exam Title</label><input id="esExam" placeholder="e.g. Send-Up Examination 2026"></div>
+<div><label>Date</label><input id="esDate" type="date"></div></div>
 <div class="row"><div><label>Colour Theme</label><select id="esTheme">
 <option value="#000000">Black &amp; White</option><option value="#0b3d5c" selected>Navy Blue</option>
 <option value="#7b1e2b">Maroon</option><option value="#14532d">Green</option>
@@ -437,9 +437,9 @@ body{padding-bottom:128px}
 <option value="#7c2d12">Brown</option><option value="#1d4ed8">Royal Blue</option></select></div>
 <div><label>Group</label><select id="esGroup"><option>Group I</option><option>Group II</option></select></div></div>
 <div class="row"><div></div>
-<div><label>Shift / Session</label><select id="esShift"><option>Morning</option><option>Evening</option></select></div></div>
-<button id="esGenBtn" onclick="generateESheet()">🫧 E-Sheet Banayen (Preview)</button>
-<p style="color:#bcd"><small>Preview ke baad oopar <b>Save PDF</b> ya <b>Print</b> dabayen. Institute ka saved logo ho to woh bhi sheet par lagega.</small></p>
+<div><label>Shift</label><select id="esShift"><option>Morning</option><option>Evening</option></select></div></div>
+<button id="esGenBtn" onclick="generateESheet()">🫧 E-Sheet Banayen</button>
+
 </div>
 <div class="step panel" id="savedStep" style="display:none">
 <h2 class="sec" style="margin-top:0">💾 Saved Papers</h2>
@@ -448,10 +448,10 @@ body{padding-bottom:128px}
 <h2 class="sec" id="premTitle" style="margin-top:0">👑 Premium Plans</h2>
 <div id="premiumStatusTop" style="display:none;background:linear-gradient(135deg,#3a2a05,#0b3d5c);border:2px solid #d4af37;border-radius:14px;padding:14px;margin:10px 0;color:#ffe9a3;text-align:center;line-height:1.6"></div>
 <div class="offbanner" id="offBanner"><div class="ur" dir="rtl" lang="ur">پہلے 100 اساتذہ کے لیے 25 فیصد رعایت</div><div class="en" dir="ltr" lang="en">25% OFF — First 100 Teachers Only</div></div>
-<p id="premIntro" style="color:#cfe0f2">Har class ka plan alag hai. Premium mein us class ke <b>saare chapters unlock</b> aur <b>koi ad nahi</b> — banner, interstitial, rewarded aur app-open, chaaron ads band. Account kharidne ke liye apna Gmail bhejen — hum aapke Gmail par plan activate kar denge.</p>
+<p id="premIntro" style="color:#cfe0f2"></p>
 <label>Your Gmail</label><input id="gmail" type="email" placeholder="you@gmail.com">
-<label>Password (apna password banayen)</label><input id="gpass" type="password" placeholder="Password">
-<label id="pkgLabel">Package Select Karen (ek se zyada bhi pick kar sakte hain)</label>
+<label>Password</label><input id="gpass" type="password" placeholder="Password">
+<label id="pkgLabel">Package</label>
 <div class="grid" id="pkgGrid">
 <label class="plan" style="cursor:pointer"><input type="checkbox" class="pkg" value="Matric (Class 9+10)" checked onchange="calcTotal()" style="width:auto"> 🎓 <b>Matric</b><br><small>Class 9 + 10</small></label>
 <label class="plan" style="cursor:pointer"><input type="checkbox" class="pkg" value="Inter (Class 11+12)" onchange="calcTotal()" style="width:auto"> 🎓 <b>Inter</b><br><small>Class 11 + 12</small></label>
@@ -462,21 +462,21 @@ body{padding-bottom:128px}
 <div class="plan"><div>3 Months</div><span class="offbadge" id="off3">25% OFF</span><div class="oldprice" id="old3">Rs 1,333</div><div class="price" id="price3">Rs 1,000</div><small>per package</small><button onclick="buyPlan('3 Months')">Buy</button></div>
 <div class="plan"><div>1 Year</div><span class="offbadge" id="off12">25% OFF</span><div class="oldprice" id="old12">Rs 5,333</div><div class="price" id="price12">Rs 4,000</div><small>per package</small><button onclick="buyPlan('1 Year')">Buy</button></div>
 </div>
-<button class="alt" onclick="gmailLogin()">🔐 Login with Gmail</button><button class="alt" onclick="forgotPassword()" style="margin-top:8px">🔑 Password Bhool Gaye? (Forgot Password)</button><p id="loginStatus" style="color:#f3d98a;font-weight:700"></p>
-<p id="premNote" style="color:#bcd"><small>Login ke baad aapka premium plan aapke Gmail account se juda rahega. Payment aur activation WhatsApp par hoga.</small></p>
+<button class="alt" onclick="gmailLogin()">🔐 Login with Gmail</button><button class="alt" onclick="forgotPassword()" style="margin-top:8px">🔑 Forgot Password</button><p id="loginStatus" style="color:#f3d98a;font-weight:700"></p>
+<p id="premNote" style="color:#bcd"></p>
 </div>
 <div id="previewPage" style="display:none">
 <button class="alt" onclick="closePreview()">← Back</button>
-<button onclick="savePaperPDF(this)">⬇ Save PDF (Phone Mein Download)</button>
-<button class="alt" onclick="savePaper()">💾 Save Paper (Saved Papers Mein)</button>
-<button class="alt" onclick="printPaper()">🖨 Print Karen</button>
-<button onclick="sharePaperWhatsApp()" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">💬 WhatsApp Par Paper PDF Bhejen</button>
+<button onclick="savePaperPDF(this)">⬇ Save PDF</button>
+<button class="alt" onclick="savePaper()">💾 Save Paper</button>
+<button class="alt" onclick="printPaper()">🖨 Print</button>
+<button onclick="sharePaperWhatsApp()" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">💬 WhatsApp PDF</button>
 <div id="paperWrap"><div id="paper" class="a4"></div></div>
 </div>
 <footer id="siteFooter"><div class="fBrand" id="footerBrand">Paper Generator by Shami Academy</div>
-<div id="footerTag">Chapter-wise papers for Classes 9–12 • Urdu + English</div>
+<div id="footerTag">Classes 9–12</div>
 <div><a onclick="showPage('about')">About Us</a>•<a onclick="showPage('privacy')">Privacy Policy</a>•<a onclick="showPage('terms')">Terms and Conditions</a>•<a onclick="showPage('disclaimer')">Disclaimer</a>•<a onclick="showPage('contact')">Contact Us</a></div>
-<div><small>© 2026 <span id="footerCopy">Paper Generator by Shami Academy</span>. Independent educational service — not affiliated with any board or government authority.</small></div></footer>
+<div><small>© 2026 <span id="footerCopy">Paper Generator by Shami Academy</span>.</small></div></footer>
 <nav id="bottomNav">
 <a class="sel" onclick="navGo(this,'home')"><span>🏠</span>Home</a>
 <a onclick="navGo(this,'past')"><span>📄</span>Past Papers</a>
@@ -484,14 +484,6 @@ body{padding-bottom:128px}
 <a onclick="navGo(this,'premium')"><span>👑</span>Premium</a>
 <a onclick="toggleMenu(true)"><span>☰</span>Menu</a>
 </nav>
-<div id="adModal"><div id="adBox">
-<div style="font-size:52px">🎬</div>
-<h2 style="font-family:Georgia,serif;color:#f3d98a">Watch Ad to Unlock</h2>
-<p style="color:#cfe0f2">Is chapter ko unlock karne ke liye ad dekhen.<br>App band karne ke baad dobara ad dekhna hoga.</p>
-<div id="adTimer" style="font-size:34px;font-weight:700;color:#fff;margin:14px"></div>
-<button id="adBtn" onclick="startRewardAd()">▶ Watch Ad</button>
-<button class="alt" onclick="$('adModal').style.display='none'">Cancel</button>
-</div></div>
 </main>
 <script>
 // ===== Lazy question bank: sirf chuna hua subject load hota hai =====
@@ -520,15 +512,15 @@ function applyPlayMode(){
   if(!PLAY_MODE)return;
   ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','webNav'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
   const t=document.getElementById('premTitle');if(t)t.textContent='👑 Premium Login';
-  const i=document.getElementById('premIntro');if(i)i.innerHTML='Premium account ho to apne <b>Gmail aur password</b> se login karen — saare chapters unlock ho jayenge aur koi ad nahi aayega.';
-  const n=document.getElementById('premNote');if(n)n.innerHTML='<small>Login ke baad aapka premium plan aapke Gmail account se juda rahega.</small><br><span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><br><a href="'+ACADEMY_SITE+'" target="_blank" style="color:#f3d98a;font-weight:700">Paper Generator by Shami Academy</a>';
+  const i=document.getElementById('premIntro');if(i)i.innerHTML='';
+  const n=document.getElementById('premNote');if(n)n.innerHTML='<span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><br><a href="'+ACADEMY_SITE+'" target="_blank" style="color:#f3d98a;font-weight:700">Paper Generator by Shami Academy</a>';
   const g=document.getElementById('esPremiumGate');if(g){g.style.display='none';g.innerHTML=''}
   const setT=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
-  setT('esCardSub','Apne institute ki bubble sheet banayen • Har sheet ek rewarded ad ke baad');
-  setT('esCardTag','Rewarded Ad');
-  setT('esTitle','🫧 E-Sheet Maker — Har Sheet Rewarded Ad Ke Baad');
-  setT('esGenBtn','🫧 Ad Dekh Kar E-Sheet Banayen');
-  setT('boardBtn','📋 Board Pattern Test Banayen (Auto) 🔒 Ek Rewarded Ad Se Unlock');
+  setT('esCardSub','Bubble Sheet');
+  setT('esCardTag','E-Sheet');
+  setT('esTitle','🫧 E-Sheet Maker');
+  setT('esGenBtn','🫧 E-Sheet Banayen');
+  setT('boardBtn','📋 Board Pattern Test 🔒');
   document.querySelectorAll('a[href*="wa.me/923"]').forEach(a=>{a.href=ACADEMY_SITE;a.textContent='🌐 ہماری ویب سائٹ'});
 }
 function applyWebMode(){
@@ -539,14 +531,14 @@ function applyWebMode(){
   const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
   set('splashTitle','APlusPaperGen');set('splashBrand','by Shami Academy');
   set('headerTitle','APlusPaperGen');set('drawerTitle','APlusPaperGen');
-  set('drawerSub','by Shami Academy • Classes 9–12 • Urdu + English');
+  set('drawerSub','by Shami Academy');
   set('shareLink','↗️ Share Website');set('footerBrand','APlusPaperGen by Shami Academy');
   set('footerCopy','APlusPaperGen by Shami Academy');
-  set('footerTag','Chapter-wise Urdu, English and bilingual papers for Classes 9–12 — for teachers, schools and academies.');
-  const mm=document.getElementById('maintMsg');if(mm)mm.textContent='Website ki behtari ke liye kuch dair band hai. Jald wapas aayegi, In Sha Allah.';
-  const pi=document.getElementById('premIntro');if(pi)pi.innerHTML='Har package ki qeemat alag hai. Premium mein us package ki classes ke <b>saare chapters unlock</b> ho jayenge. <b>Is website par koi ad nahi hai.</b> Package aur plan select karke apna Gmail likhen, phir <b>Buy</b> dabayen — payment aur activation WhatsApp par hoga.';
-  const pn=document.getElementById('premNote');if(pn)pn.innerHTML='<small>Buy dabane se WhatsApp khulega. Payment verify hone ke baad Premium aapke Gmail par activate kar diya jayega; phir isi Gmail aur password se login karen. Premium ek device/browser par chalta hai. Refund aur device-reset ki tafseel Terms and Conditions mein hai.</small>';
-  const g=document.getElementById('esPremiumGate');if(g)g.innerHTML='<b>🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.</b><br>Mazeed E-Sheets ke liye Premium khariden — Premium mein E-Sheets unlimited hain.<br><button class="alt" style="margin-top:10px" onclick="navGo(document.querySelectorAll(\'#bottomNav a\')[3],\'premium\')">👑 Premium Dekhen / Khariden</button>';
+  set('footerTag','Classes 9–12');
+  const mm=document.getElementById('maintMsg');if(mm)mm.textContent='Maintenance';
+  const pi=document.getElementById('premIntro');if(pi)pi.innerHTML='';
+  const pn=document.getElementById('premNote');if(pn)pn.innerHTML='';
+  const g=document.getElementById('esPremiumGate');if(g)g.innerHTML='<b>🔒 Premium</b><br><button class="alt" style="margin-top:10px" onclick="navGo(document.querySelectorAll(\'#bottomNav a\')[3],\'premium\')">👑 Premium</button>';
 }
 function goPremium(){navGo(document.querySelectorAll('#bottomNav a')[3],'premium')}
 let BANK=[];               // sirf loaded subjects ke sawal
@@ -652,7 +644,7 @@ function classCards(){
     const upg=!prem&&typeof isPremiumActive=='function'&&isPremiumActive();
     return `<div class="card ${selClass==c?'sel':''}" onclick="pickClass('${c}')">
     ${prem?'<span class="premBadge">👑 PREMIUM</span>':(upg?'<span class="upgBadge">🔒 UPGRADE</span>':'')}
-    <div class="big">${c}</div><div>Class ${c}</div><small>${n?n.toLocaleString()+' questions':'Coming Soon'}${prem?' • 👑 Premium Unlocked':(upg?' • Premium Upgrade chahiye':'')}</small></div>`}).join('');
+    <div class="big">${c}</div><div>Class ${c}</div><small>${n?n.toLocaleString()+' questions':'Coming Soon'}</small></div>`}).join('');
 }
 function pickClass(c){
   selClass=c;selSubject=null;picked.clear();boardSections=null;updateTray();selChapter='';selChapters.clear();classCards();
@@ -696,13 +688,13 @@ function syncSmartUI(){
   document.querySelectorAll('.smartToggle').forEach(x=>x.checked=smartOn);
   let msg='';
   if(smartOn){
-    if(!SMART)msg='⏳ Smart Syllabus data load ho raha hai…';
+    if(!SMART)msg='⏳';
     else if(selSubject){
       const info=smartSubjectInfo();
-      if(!info)msg='⚠️ Class '+selClass+' '+selSubject+' ka Smart Syllabus deleted data available nahi — saare sawal show ho rahe hain.';
-      else if(info.excluded&&info.excluded.length)msg='✅ Smart Syllabus ON: is subject ke '+info.excluded.length.toLocaleString()+' deleted sawal chhupaye gaye hain'+(info.deletedChapters&&info.deletedChapters.length?' (deleted chapter/unit: '+info.deletedChapters.join(', ')+')':'')+'.';
-      else msg='✅ Smart Syllabus ON: is subject mein koi chapter/topic delete nahi hai.';
-    }else msg='✅ Smart Syllabus ON hai.';
+      if(!info)msg='⚠️ N/A';
+      else if(info.excluded&&info.excluded.length)msg='✅ '+info.excluded.length.toLocaleString()+' hidden';
+      else msg='✅';
+    }else msg='✅';
   }
   document.querySelectorAll('.smartInfo').forEach(x=>x.textContent=msg);
 }
@@ -748,7 +740,7 @@ async function pickSubject(s){
   showFlowStep('chapter');
   $('chapters').innerHTML='<p style="color:#cfe0f2">⏳ '+esc(s)+' ke sawal load ho rahe hain…</p>';
   try{await loadSubject(selClass,s)}
-  catch(e){$('chapters').innerHTML='<p style="color:#ffb3b3">Sawal load nahi hue. Internet on karke dobara subject tap karen.</p>';return}
+  catch(e){$('chapters').innerHTML='<p style="color:#ffb3b3">Load failed. Internet check karen.</p>';return}
   if(selSubject!=s)return;
   const meds=meta.mediums||uniq(BANK.filter(q=>q.class==selClass&&q.subject==s).map(q=>q.medium));
   if(meds.length==1)$('medium').value=meds[0];
@@ -762,7 +754,7 @@ function refreshChapters(){
   const premCls=premiumFor(selClass),upgCls=!premCls&&isPremiumActive();
   const allCard=`<div class="card ${selChapters.size==chapters.length&&chapters.length?'sel':''}" onclick="pickAllChapters()">
     ${premCls?'<span class="premBadge">👑 PREMIUM</span>':(upgCls?'<span class="upgBadge">🔒 UPGRADE</span>':'')}
-    <div class="big">★</div><div><b>All Chapters</b></div><small>${smartOn&&SMART?'📘 Smart Syllabus':'Full Book'} • ${f.length.toLocaleString()} questions${premCls?' • 👑 Premium Unlocked':''}</small></div>`;
+    <div class="big">★</div><div><b>All Chapters</b></div><small>${f.length.toLocaleString()} questions</small></div>`;
   $('chapters').innerHTML=allCard+chapters.map((q,idx)=>{
     const n=f.filter(x=>x.chapter_no==q.chapter_no).length;
     const name=q.chapter.replace(/^(Chapter|Ch#|باب|سبق( نمبر)?)\s*\d+[:：—-]?\s*/,'');
@@ -770,7 +762,7 @@ function refreshChapters(){
     const free=isFreeChapter(selClass,selSubject,q.chapter_no);
     const badge=premCls?'<span class="premBadge">👑 PREMIUM</span>':(free?'<span class="free">FREE</span>':(upgCls&&locked?'<span class="upgBadge">🔒 UPGRADE</span>':''));
     const icon=locked?'<span class="lock">🔒</span>':(premCls?'':(!free?'<span class="lock">🔓</span>':''));
-    const note=premCls?' • 👑 Premium Unlocked':(locked?(upgCls?' • 🔒 Premium Upgrade chahiye':' • 🔒 Locked'):'');
+    const note=locked?' • 🔒':'';
     return `<div class="card ${selChapters.has(q.chapter_no)?'sel':''}" onclick="pickChapter(${q.chapter_no},${locked})">
     ${badge}${icon}
     <div class="big">${q.chapter_no}</div><div><b>${esc(name)}</b></div><small>${n} questions${note}</small></div>`}).join('');
@@ -779,7 +771,7 @@ function pickChapter(no,locked){
   if(locked){
     // Premium buyer ko koi ad nahi — doosre package ki class ho to
     // rewarded ad ke bajaye saaf message
-    if(isPremiumActive()){alert('Ye class aapke Premium package mein shamil nahi hai. Is class ke liye Premium package upgrade karen — WhatsApp par rabta karen.');return}
+    if(isPremiumActive()){goPremium();return}
     pendingChapter=no;startRewardAd();return}
   if(selChapters.has(no))selChapters.delete(no);else selChapters.add(no);
   selChapter=no;refreshChapters();
@@ -843,28 +835,27 @@ function renderPremiumUI(){
   const info=premiumInfo();
   const bar=$('premiumBar'),top=$('premiumStatusTop');
   if(info){
-    const html='👑 <b>Premium Active Hai!</b><br>Package: <b>'+esc(info.pkg)+'</b>'
+    const html='👑 <b>Premium</b><br><b>'+esc(info.pkg)+'</b>'
       +(info.expLabel?' • Expiry: <b>'+esc(info.expLabel)+'</b>':'')
-      +(info.days!=null?'<br><span class="days">⏳ '+info.days+' din baaki hain</span>':'')
-      +'<br><small>Saare chapters unlock hain'+(PLAY_MODE?' • Koi ad nahi aayega':'')+'</small>';
+      +(info.days!=null?'<br><span class="days">⏳ '+info.days+' din</span>':'');
     if(bar){bar.innerHTML=html;bar.style.display='block'}
     if(top){top.innerHTML=html;top.style.display='block'}
     const ls=$('loginStatus');
-    if(ls&&!ls.textContent.includes('doosre mobile'))ls.textContent='👑 Premium active hai! Package: '+info.pkg+(info.expLabel?' — Expiry: '+info.expLabel:'')+(info.days!=null?' — '+info.days+' din baaki hain':'')+'. Saare chapters unlock hain'+(PLAY_MODE?', aur koi ad nahi aayega':'')+'.';
+    if(ls&&!ls.textContent.includes('doosre mobile'))ls.textContent='👑 Premium • '+info.pkg+(info.expLabel?' • '+info.expLabel:'')+(info.days!=null?' • '+info.days+' din':'');
   }else{
     if(bar)bar.style.display='none';
     if(top)top.style.display='none';
   }
   const ub=$('unlockAllBtn');
   if(ub){
-    if(selClass&&premiumFor(selClass)){ub.textContent='👑 Premium Active — Saare Chapters Unlock Hain';ub.style.display='block'}
-    else if(info){ub.textContent='🔒 Ye Class Premium Package Mein Nahi — Upgrade Karen';ub.style.display='block'}
-    else{ub.textContent='🔓 Unlock All Chapters — Premium';ub.style.display='block'}
+    if(selClass&&premiumFor(selClass)){ub.textContent='👑 Premium';ub.style.display='block'}
+    else if(info){ub.textContent='🔒 Premium Upgrade';ub.style.display='block'}
+    else{ub.textContent='👑 Premium';ub.style.display='block'}
   }
   const bb=$('boardBtn');
   if(bb)bb.textContent=(selClass&&premiumFor(selClass))
-    ?'📋 Board Pattern Test Banayen (Auto) 👑 Premium Unlocked'
-    :(PLAY_MODE?'📋 Board Pattern Test Banayen (Auto) 🔒 Ek Rewarded Ad Se Unlock':'📋 Board Pattern Test Banayen (Auto) 🔒 Premium');
+    ?'📋 Board Pattern Test 👑'
+    :'📋 Board Pattern Test 🔒';
   if(typeof classCards=='function')classCards();
   if(selSubject&&BANK.some(q=>q.class==selClass&&q.subject==selSubject))refreshChapters();
   if(typeof esUpdateFreeInfo=='function')esUpdateFreeInfo();
@@ -902,16 +893,8 @@ function boardAllowed(){
   return order.length>0&&order.every(no=>chapterUnlocked(selClass,selSubject,no));
 }
 function requestBoardUnlock(){
-  if(isPremiumActive()){
-    alert('Board Pattern Paper Premium feature hai aur ye class aapke Premium package mein shamil nahi hai. Is class ke liye Premium package upgrade karen — WhatsApp par rabta karen.');
-    return;
-  }
-  if(!PLAY_MODE){if(confirm('🔒 Board Pattern Paper poori book (saare chapters) se banta hai, is liye Premium feature hai.\n\nOK = Premium plans dekhen\nCancel = Wapas'))navGo(document.querySelectorAll('#bottomNav a')[3],'premium');return}
-  if(confirm('🔒 Board Pattern Paper (Quarter / Half / 75% / Full Book) ek rewarded ad dekhne par khul jayega. Is paper ke sawal locked chapters se bhi aa sakte hain — manual pick ke liye chapters locked hi rahenge.\n\nOK = Ek ad dekh kar Board Pattern banayen\nCancel = Premium Login')){
-    pendingChapter=-1;pendingBoardKey=selClass+'|'+selSubject;startRewardAd();
-  }else{
-    navGo(document.querySelectorAll('#bottomNav a')[3],'premium');
-  }
+  if(!PLAY_MODE||isPremiumActive()){goPremium();return}
+  pendingChapter=-1;pendingBoardKey=selClass+'|'+selSubject;startRewardAd();
 }
 function pickAllChapters(){
   const f=mediumPool();
@@ -924,11 +907,11 @@ function pickAllChapters(){
     else selChapters.add(q.chapter_no);
   });
   refreshChapters();
-  if(lockedCount)alert(lockedCount+' chapters locked hain — '+(PLAY_MODE?'ad dekh kar ya Premium se unlock karen.':'Premium se unlock karen.')+' Baaki select ho gaye hain.');
+  if(lockedCount)alert('🔒 '+lockedCount+' Locked');
 }
 function continueChapters(){
   [...selChapters].forEach(no=>{if(!chapterUnlocked(selClass,selSubject,no))selChapters.delete(no)});
-  if(!selChapters.size){alert('Pehle kam az kam ek chapter select karen — pehla chapter free hai, baaki ad ya Premium se unlock honge');refreshChapters();return}
+  if(!selChapters.size){alert('Chapter select karen');refreshChapters();return}
   renderTabs();renderList();
   showFlowStep('pick');
 }
@@ -938,7 +921,7 @@ function renderTabs(){
   const p=chapterPool();
   $('typeTabs').innerHTML=TYPES.map(([t,label])=>{
     const n=p.filter(q=>q.type==t).length;
-    return `<button class="tab ${selType==t?'sel':''}" onclick="selType='${t}';renderTabs();renderList()">${label} (${n}) • ${fmtMarks(MARKS[t])} mark(s) each</button>`}).join('');
+    return `<button class="tab ${selType==t?'sel':''}" onclick="selType='${t}';renderTabs();renderList()">${label} (${n})</button>`}).join('');
   syncMarksBox();
 }
 function renderList(){
@@ -961,7 +944,7 @@ function togglePick(id){
   if(picked.has(id))picked.delete(id);
   else{
     const q=findQ(id);
-    if(q&&!questionUnlocked(q)){alert('🔒 Ye sawal locked chapter ka hai — pehle chapter '+(PLAY_MODE?'ad dekh kar ya Premium se':'Premium se')+' unlock karen.');return}
+    if(q&&!questionUnlocked(q)){alert('🔒 Locked');return}
     if(q)picked.set(id,q);
   }
   boardSections=null;
@@ -1111,7 +1094,7 @@ function generate(){
     const lockedQs=qs.filter(q=>!questionUnlocked(q));
     if(lockedQs.length){
       lockedQs.forEach(q=>picked.delete(q.id));updateTray();
-      alert('🔒 '+lockedQs.length+' sawal locked chapters ke thay, woh paper se hata diye gaye hain. Chapter '+(PLAY_MODE?'ad dekh kar ya Premium se':'Premium se')+' unlock karen, phir dobara pick karen.');
+      alert('🔒 Locked');
       return false;
     }
   }
@@ -1468,13 +1451,13 @@ preloadAd();
 function startRewardAd(){
   if(isPremiumActive()){ // Premium: rewarded ad kabhi nahi
     if(pendingChapter!=null&&(pendingChapter<0||premiumFor(selClass)))unlockChapter(pendingChapter);
-    else alert('Ye class aapke Premium package mein shamil nahi hai. Package upgrade ke liye WhatsApp par rabta karen.');
+    else goPremium();
     return;
   }
   // Android app: real AdMob rewarded ad opens directly, no window
   if(window.AndroidAds){window.AndroidAds.showRewardedAd(String(pendingChapter));return}
   // Website: ad nahi — lock par Premium purchase option
-  if(confirm('🔒 Ye chapter locked hai.\n\nPremium lein to saare chapters unlock ho jayenge.\n\nOK = Premium plans dekhen\nCancel = Wapas'))goPremium();
+  goPremium();
   return;
   adReady=false;preloadAd();
   const ad=document.createElement('div');
@@ -1483,7 +1466,7 @@ function startRewardAd(){
   +'<span style="background:#fbbc04;color:#000;padding:3px 10px;border-radius:4px;font-weight:700">Ad • Google Test Ad</span>'
   +'<div style="font-size:80px;margin:18px">▶️</div><h2 style="margin:4px">Rewarded Video Ad</h2>'
   +'<p>'+esc(CFG.adRewarded)+'</p><div id="adCount" style="font-size:44px;font-weight:800"></div>'
-  +'<p>Ad khatam hone par unlock ho jayega</p></div>';
+  +'</div>';
   document.body.appendChild(ad);
   let t=5;ad.querySelector('#adCount').textContent=t;
   const iv=setInterval(()=>{t--;ad.querySelector('#adCount').textContent=t>0?t:'✓';
@@ -1646,7 +1629,7 @@ function paperFileName(){
 }
 function savedPapersList(){try{return JSON.parse(localStorage.getItem('savedPapers')||'[]')}catch(e){return[]}}
 function savePaper(){
-  if(!$('paper').innerHTML.trim()){alert('Pehle paper generate karen, phir Save Paper dabayen');return}
+  if(!$('paper').innerHTML.trim()){alert('Paper generate karen');return}
   const title=paperTitle();
   const entry={title,cls:selClass||'',subject:selSubject||'',medium:($('medium')||{}).value||'',
     savedAt:new Date().toISOString(),html:$('paper').innerHTML,
@@ -1657,10 +1640,10 @@ function savePaper(){
   // taake save khamoshi se fail na ho
   while(saved.length){
     try{localStorage.setItem('savedPapers',JSON.stringify(saved));break}
-    catch(e){if(saved.length<=1){alert('Paper save nahi ho saka — phone storage full hai. Kuch purane Saved Papers delete karke dobara try karen.');return}saved.pop()}
+    catch(e){if(saved.length<=1){alert('Storage full');return}saved.pop()}
   }
   renderSaved();
-  alert('✅ Paper save ho gaya:\n'+title+'\n\nNeeche Saved Papers mein milega.');
+  alert('✅ Saved');
 }
 function renderSaved(){
   const saved=savedPapersList();
@@ -1669,7 +1652,7 @@ function renderSaved(){
      <div><small>${esc(p.subject||'')}${p.medium?' • '+esc(p.medium)+' Medium':''}</small></div></div>
      <button class="pickbtn" onclick="openSaved(${i})">Open</button>
      <button class="pickbtn" onclick="deleteSaved(${i})">🗑</button></div>`).join(''))
-    :'<p style="color:#cfe0f2">Abhi koi paper save nahi. Paper generate karke Save Paper dabayen.</p>';
+    :'<p style="color:#cfe0f2">No saved papers.</p>';
 }
 function openSaved(i){
   const saved=savedPapersList();if(!saved[i])return;
@@ -1683,7 +1666,7 @@ function openSaved(i){
     const old=$('pageCount');if(old)old.remove();
     const info=document.createElement('div');info.id='pageCount';
     info.style.cssText='text-align:center;font-weight:700;color:#c9a227;margin:10px 0';
-    info.textContent='E-Sheet • Total Pages: '+n+' — Save PDF ya Print dabayen';
+    info.textContent='E-Sheet • '+n+' Pages';
     paper.parentNode.insertBefore(info,paper);esFitPages();requestAnimationFrame(esFitPages);
   }else paginatePaper(paper.className.includes('landscape')?'landscape':(paper.className.includes('boardStyle')?'board':'standard'));
 }
@@ -1762,17 +1745,17 @@ async function saveBlobToPhone(blob,filename,mime){
   return true;
 }
 async function savePaperPDF(btn){
-  if(!$('paper').innerHTML.trim()){alert('Pehle paper generate karen, phir Save PDF dabayen');return}
+  if(!$('paper').innerHTML.trim()){alert('Paper generate karen');return}
   const old=btn?btn.innerHTML:'';if(btn){btn.disabled=true;btn.innerHTML='⏳ PDF ban rahi hai…'}
   try{
     const blob=await makePaperPdfBlob();
     const name=paperFileName();
     const ok=await saveBlobToPhone(blob,name,'application/pdf');
-    if(btn)btn.innerHTML=ok?'✅ PDF Save Ho Gayi':'⬇ Save PDF (Phone Mein Download)';
-    alert(ok?('✅ PDF phone mein save ho gayi:\nDownloads / '+name):'PDF save nahi ho saki. Dobara try karen.');
+    if(btn)btn.innerHTML=ok?'✅ PDF Save Ho Gayi':'⬇ Save PDF';
+    alert(ok?'✅ PDF Saved':'PDF failed');
   }catch(e){
     if(btn)btn.innerHTML=old;
-    alert('PDF nahi ban saki. Internet check karke dobara try karen, ya Print Karen se PDF bana len.');
+    alert('PDF failed');
   }finally{if(btn)setTimeout(()=>{btn.disabled=false;btn.innerHTML=old},2500)}
 }
 function printPaper(){
@@ -1946,7 +1929,7 @@ document.addEventListener('cut',e=>e.preventDefault());
 let logoData='';
 function loadLogo(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{logoData=e.target.result;saveInstitute()};r.readAsDataURL(f)}
 function saveInstitute(){
-  try{localStorage.setItem('pgInstitute',JSON.stringify({name:$('inst').value,web:($('instWeb')||{}).value||'',logo:logoData}))}catch(e){alert('Logo bohat bara hai, save nahi ho saka. Chhota logo try karen.')}
+  try{localStorage.setItem('pgInstitute',JSON.stringify({name:$('inst').value,web:($('instWeb')||{}).value||'',logo:logoData}))}catch(e){alert('Logo too large')}
   showSavedInstitute();
 }
 function showSavedInstitute(){
@@ -2047,7 +2030,7 @@ function boardPortionInfo(){
   const el=document.getElementById('boardPortionInfo');if(!el)return;
   if(!selClass||!selSubject){el.textContent='Pehle class aur subject select karen.';return}
   const b=boardPortionChapters();
-  el.innerHTML='📚 <b>'+b.label+'</b> — Chapters <b>'+b.allowed[0]+' se '+b.allowed[b.allowed.length-1]+'</b> ('+b.allowed.length+' / '+b.order.length+' chapters). Paper board pattern ke marks par banega, sawal sirf inhi chapters se aayenge. '+(PLAY_MODE?'🔒 Ek rewarded ad se unlock hoga (locked chapters ke sawal bhi is paper mein aa sakte hain)':'🔒 Premium feature hai');
+  el.innerHTML='📚 <b>'+b.label+'</b> • Chapters <b>'+b.allowed[0]+'–'+b.allowed[b.allowed.length-1]+'</b>';
 }
 function boardPattern(){
   const pAll=mediumPool();
@@ -2124,27 +2107,26 @@ function enableNotifications(){
   toggleMenu(false);
   if(!('Notification' in window)){alert('Is device par notifications support nahi');return}
   Notification.requestPermission().then(r=>{
-    if(r=='granted')new Notification(BRAND,{body:'Notifications on ho gayi hain. Naye subjects ki khabar milegi.'});
-    else alert('Notifications allow nahi hui');
+    if(r=='granted')new Notification(BRAND,{body:'Notifications ON'});
+    else alert('Notifications OFF');
   });
 }
 PAGES.search=`<h2>🔎 Search Questions</h2>
-<input id="searchBox" placeholder="Lafz likhen, maslan: Light, Water, Python" style="background:#eef3fa;color:#111;border:1px solid #99b">
+<input id="searchBox" placeholder="Search" style="background:#eef3fa;color:#111;border:1px solid #99b">
 <button onclick="doSearch()">Search</button><div id="searchResults" style="margin-top:14px"></div>`;
 function searchIn(list,term){return list.filter(q=>q.question.toLowerCase().includes(term)).slice(0,30)}
 function showSearch(res,note){
   $('searchResults').innerHTML=(note?'<p><small>'+note+'</small></p>':'')+(res.length?res.map(q=>questionUnlocked(q)
     ?`<div style="border-bottom:1px solid #dde;padding:10px 0"><b>Class ${q.class} ${esc(q.subject)}</b> — ${esc(q.chapter)}<br>${esc(q.question)}</div>`
-    :`<div style="border-bottom:1px solid #dde;padding:10px 0"><b>Class ${q.class} ${esc(q.subject)}</b> — ${esc(q.chapter)}<br>🔒 Locked chapter ka sawal hai — ${PLAY_MODE?'ad dekh kar ya Premium se':'Premium se'} unlock karen.</div>`).join('')
+    :`<div style="border-bottom:1px solid #dde;padding:10px 0"><b>Class ${q.class} ${esc(q.subject)}</b> — ${esc(q.chapter)}<br>🔒 Locked</div>`).join('')
     :'<p>Koi sawal nahi mila.</p>');
 }
 function doSearch(){
   const term=$('searchBox').value.trim().toLowerCase();if(!term)return;
   const loaded=loadedSubjects.size;
   showSearch(searchIn(BANK,term),
-    loaded?('Search sirf load hue '+loaded+' subject(s) mein hua. Poori bank ke liye neeche wala button dabayen.')
-          :'Abhi koi subject load nahi hua. Poori bank search ke liye neeche wala button dabayen.');
-  $('searchResults').innerHTML+='<button onclick="searchAll()">🔎 Poori Bank Mein Search (sab subjects load honge)</button>';
+    '');
+  $('searchResults').innerHTML+='<button onclick="searchAll()">🔎 Search All</button>';
 }
 async function searchAll(){
   const term=$('searchBox').value.trim().toLowerCase();if(!term)return;
@@ -2156,7 +2138,7 @@ async function searchAll(){
     try{await loadSubject(c,s)}catch(e){}
     done++;if(done%5==0||done==jobs.length)$('searchResults').innerHTML='<p>⏳ Subjects load ho rahe hain… '+done+'/'+jobs.length+'</p>';
   }
-  showSearch(searchIn(BANK,term),'Poori bank ('+MANIFEST.total.toLocaleString()+' sawal) mein search hua.');
+  showSearch(searchIn(BANK,term),'');
 }
 const _gen=generate;
 generate=function(){if(_gen()===false)return;
@@ -2174,7 +2156,7 @@ function addOwnQuestion(){
   const type=$('ownType').value;
   let options=[];
   if(type=='mcq'){options=$('ownOpts').value.split('|').map(x=>x.trim()).filter(Boolean);
-    if(options.length<2){alert('MCQ ke liye kam az kam 2 options likhen, | se alag karen');return}}
+    if(options.length<2){alert('2+ MCQ options');return}}
   const q={id:'own-'+Date.now(),own:true,question:text,options,type,question_no:'★',section:'Apna Sawal (Own Question)',chapter:'',medium:$('medium').value};
   const all=ownQuestions(); all.unshift(q);
   try{localStorage.setItem('pgOwnQuestions',JSON.stringify(all.slice(0,200)))}catch(e){}
@@ -2197,7 +2179,7 @@ function deleteOwn(id){picked.delete(id);
   updateTray();renderOwnList()}
 // ---- WhatsApp share PDF ----
 async function sharePaperWhatsApp(){
-  if(!$('paper').innerHTML.trim()){alert('Pehle paper generate karen, phir WhatsApp par bhejen');return}
+  if(!$('paper').innerHTML.trim()){alert('Paper generate karen');return}
   const title='Class '+(selClass||'')+' '+(selSubject||'')+' Paper — '+BRAND;
   try{
     const blob=await makePaperPdfBlob();
@@ -2207,11 +2189,11 @@ async function sharePaperWhatsApp(){
       await navigator.share({files:[file],title,text:title});return;
     }
     await saveBlobToPhone(blob,name,'application/pdf');
-    alert('PDF phone mein save ho gayi hai (Downloads / '+name+'). Ab WhatsApp khul raha hai — wahan se ye PDF attach kar ke bhej den.');
+    alert('✅ PDF Saved');
     window.open('https://wa.me/?text='+encodeURIComponent(title),'_blank');
   }catch(e){
     if(e&&e.name=='AbortError')return;
-    alert('PDF share nahi ho saka. Save PDF se PDF bana kar WhatsApp par bhej den.');
+    alert('Share failed');
     window.open('https://wa.me/?text='+encodeURIComponent(title),'_blank');
   }
 }
@@ -2242,17 +2224,17 @@ async function renderPast(scrollTo){
   $('pastBoards').innerHTML=PAST_BOARDS.map(b=>{
     const n=entries.filter(p=>p.board==b).length;
     return `<div class="card ${pastBoard==b?'sel':''}" onclick="pastBoard=pastBoard=='${b}'?'':'${b}';renderPast(pastBoard?'list':'boards')">
-      <div style="font-size:32px">🏛️</div><div><b>${esc(b)}</b></div><small>${n?('2026 • '+n+' papers • FREE'):'2026 papers jald aa rahe hain'}</small></div>`}).join('');
+      <div style="font-size:32px">🏛️</div><div><b>${esc(b)}</b></div><small>${n?(n+' papers'):'Coming Soon'}</small></div>`}).join('');
   const q=(($('pastSearch')||{}).value||'').trim().toLowerCase();
   let list=pastBoard?entries.filter(p=>p.board==pastBoard):entries;
   if(q)list=list.filter(p=>(p.subject+' '+p.board).toLowerCase().includes(q));
-  if(!pastBoard&&!q){if(scrollTo=='boards')setTimeout(()=>$('pastBoards').scrollIntoView({behavior:'smooth',block:'start'}),60);$('pastList').innerHTML='<p style="color:#cfe0f2">Upar se apna board chunen — us board ke saare 2026 papers subject-wise aa jayenge. Ya subject search karen.</p>';return;}
-  if(!list.length){$('pastList').innerHTML='<p style="color:#cfe0f2">Is board ke 2026 papers abhi nahi mile — jald shamil kiye jayenge.</p>';return;}
+  if(!pastBoard&&!q){if(scrollTo=='boards')setTimeout(()=>$('pastBoards').scrollIntoView({behavior:'smooth',block:'start'}),60);$('pastList').innerHTML='';return;}
+  if(!list.length){$('pastList').innerHTML='<p style="color:#cfe0f2">Coming Soon</p>';return;}
   $('pastList').innerHTML='<p style="color:#f3d98a;font-weight:700">'+list.length+' papers • FREE Download</p>'+list.map(p=>
     `<div class="pastcard"><div class="ptitle">${esc(p.subject)}${p.group?' — '+esc(p.group):''}${p.type?' • '+esc(p.type):''}</div>
-     <div class="pmeta">${esc(p.board)} • Class ${p.class} • 2026 New Syllabus • ${p.kind=='pdf'?'PDF':'Image'} • ${Math.max(1,Math.round((p.size||0)/1024))} KB</div>
+     <div class="pmeta">${esc(p.board)} • Class ${p.class} • 2026 • ${p.kind=='pdf'?'PDF':'Image'} • ${Math.max(1,Math.round((p.size||0)/1024))} KB</div>
      <div class="pbtns"><button onclick="viewPast(${PAST_PAPERS.indexOf(p)})">👁 View</button>
-     <button onclick="downloadPast(${PAST_PAPERS.indexOf(p)},this)" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">⬇ Download FREE</button></div></div>`).join('');
+     <button onclick="downloadPast(${PAST_PAPERS.indexOf(p)},this)" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">⬇ Download</button></div></div>`).join('');
   if(scrollTo)setTimeout(()=>{const t=$(scrollTo=='list'?'pastList':'pastBoards');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60);
 }
 
@@ -2343,7 +2325,7 @@ async function viewPast(i){
       $('pvBody').innerHTML='<img alt="Past Paper" draggable="false" src="'+pvObjUrl+'" ondblclick="pvZoom(pvZoomPct>=200?-100:100)">';
     }
   }catch(e){
-    $('pvBody').innerHTML='<div id="pvMsg">Paper load nahi ho saka. Internet check karen.<br><br><button class="alt" style="width:auto;padding:10px 22px" onclick="'+(p.title?'viewDocRetry()':'viewPast('+i+')')+'">↻ Dobara Try Karen</button></div>';
+    $('pvBody').innerHTML='<div id="pvMsg">Load failed.<br><br><button class="alt" style="width:auto;padding:10px 22px" onclick="'+(p.title?'viewDocRetry()':'viewPast('+i+')')+'">↻ Retry</button></div>';
   }
 }
 function closePastViewerUI(){
@@ -2375,7 +2357,7 @@ async function downloadPast(i,btn){
     if(!ok)throw new Error('save-failed');
     if(btn)btn.innerHTML='✅ Downloaded';
   }catch(e){
-    alert('Download nahi ho saka. Internet check karke dobara try karen.');
+    alert('Download failed');
     if(btn)btn.innerHTML=old;
   }finally{
     if(btn)setTimeout(()=>{btn.disabled=false;btn.innerHTML=old},2500);
@@ -2398,16 +2380,14 @@ function esUpdateFreeInfo(){
   const info=document.getElementById('esFreeInfo'),gate=document.getElementById('esPremiumGate');
   if(!info)return;
   if(isPremiumActive()){
-    info.innerHTML='👑 <b>Premium active hai</b> — E-Sheets <b>unlimited</b> banayen'+(PLAY_MODE?', koi ad nahi':'')+'.';
+    info.style.display='block';info.innerHTML='👑 <b>Premium</b>';
     if(gate)gate.style.display='none';
   }else if(PLAY_MODE){
-    info.innerHTML='🫧 Har E-Sheet <b>ek rewarded ad</b> dekhne ke baad banegi. Premium login ho to unlimited E-Sheets, koi ad nahi.';
+    info.innerHTML='';info.style.display='none';
     if(gate)gate.style.display='none';
   }else{
-    const left=esFreeRemaining();
-    info.innerHTML=left>0
-      ? '🎁 Free E-Sheets: <b>'+left+' / '+ES_FREE_LIMIT+' baaki</b> hain. 5 free ke baad Premium lazmi hoga.'
-      : '🔒 <b>5 free E-Sheets mukammal</b> ho gayi hain — mazeed ke liye Premium khariden.';
+    const left=esFreeRemaining();info.style.display='block';
+    info.innerHTML=left>0?'🎁 Free: <b>'+left+' / '+ES_FREE_LIMIT+'</b>':'🔒 <b>Premium</b>';
     if(gate)gate.style.display=left>0?'none':'block';
   }
 }
@@ -2432,8 +2412,7 @@ function esAutoMcq(){
   $('esMcq').value=lay.mcqDefault;
   const info=document.getElementById('esLayoutInfo');
   if(info){const plan=esBuildPlan($('esClass').value,$('esSubject').value||'',lay.mcqDefault,true).plan;
-    info.innerHTML='📄 <b>'+esc(lay.name)+'</b> — Total '+lay.totalMarks+' marks, '+lay.mcqDefault+' MCQs, <b>'+plan.length+' pages</b><br><small>'
-      +lay.sections.map(x=>esc(x[0])+' ('+(x[2]*x[3])+')').join(' • ')+'</small>';}
+    info.innerHTML='📄 <b>'+esc(lay.name)+'</b> • '+lay.totalMarks+' marks • '+lay.mcqDefault+' MCQs • <b>'+plan.length+' pages</b>';}
 }
 function esBub(t){return '<span class="esBub">'+t+'</span>'}
 let esAddrLine='',esInstName='';
@@ -2597,16 +2576,14 @@ function esFoot(pn,total){
 function generateESheet(afterAd){
   if(PLAY_MODE&&!isPremiumActive()&&!afterAd){
     // Play app: 5 free nahi — har E-Sheet se pehle ek rewarded ad lazmi.
-    if(confirm('🫧 E-Sheet banane ke liye ek rewarded ad dekhna hoga.\n\nOK = Ad dekh kar E-Sheet banayen\nCancel = Premium Login')){
-      pendingChapter=-2;startRewardAd();
-    }else goPremium();
+pendingChapter=-2;startRewardAd();
     return;
   }
   if(!PLAY_MODE&&!isPremiumActive()&&esFreeRemaining()<=0){
     esUpdateFreeInfo();
     const gate=document.getElementById('esPremiumGate');
     if(gate){gate.style.display='block';gate.scrollIntoView({behavior:'smooth',block:'center'})}
-    alert('🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.\n\nMazeed E-Sheets banane ke liye Premium khariden — Premium mein E-Sheets unlimited hain.');
+    alert('🔒 Premium');
     return;
   }
   const inst=$('esInst').value.trim()||'Your Institute Name';
@@ -2695,10 +2672,7 @@ function generateESheet(afterAd){
 
 // ---- Pairing Scheme / Smart Syllabus / Model Papers (FREE, our hosting) ----
 let DOCS=[],docsLoaded=false,docsLoading=null,docsSection='pairing',docsClass='9';
-const DOC_META={pairing:{t:'🔗 Pairing Scheme',d:'Class 9–12 pairing scheme — kis chapter se kitne MCQ, short aur long sawal aayenge. <b style="color:#7CFC9A">Bilkul FREE</b>, yahin View ya Download karen.'},
-smart:{t:'📘 Smart Syllabus 2026-27',d:'Class 9–12 official Smart Syllabus — deleted topics aur pairing scheme ke saath. <b style="color:#7CFC9A">Bilkul FREE</b>.'},
-model:{t:'📝 Model Papers',d:'Model Papers — board pattern ke mutabiq namuna paper, har subject. <b style="color:#7CFC9A">Bilkul FREE</b>.'},
-test:{t:'🧪 PECTAA Provided Test Series',d:'Class 9–12 • Class 11 aur 12 ki test series jald aa rahi hai (Coming Soon). Chapter-wise, two-chapter, half-book, full-book aur mock / item-bank test papers, har subject ki mukammal file. <b style="color:#7CFC9A">Bilkul FREE</b>, yahin View ya Download karen.'}};
+const DOC_META={pairing:{t:'🔗 Pairing Scheme',d:''},smart:{t:'📘 Smart Syllabus 2026-27',d:''},model:{t:'📝 Model Papers',d:''},test:{t:'🧪 PECTAA Provided Test Series',d:''}};
 async function loadDocs(){
   if(docsLoaded)return DOCS; if(docsLoading)return docsLoading;
   docsLoading=(async()=>{for(const url of ['docs.json',RAW+'docs.json']){
@@ -2709,18 +2683,18 @@ function openDocs(sec){docsSection=sec;if(sec=='test')docsClass='9';navGo(null,'
 async function renderDocs(){
   $('docsTitle').textContent=DOC_META[docsSection].t;
   $('docsDesc').innerHTML=DOC_META[docsSection].d;
-  if(!docsLoaded){$('docsList').innerHTML='<p style="color:#cfe0f2">⏳ Load ho raha hai…</p>';await loadDocs()}
+  if(!docsLoaded){$('docsList').innerHTML='<p style="color:#cfe0f2">⏳ Loading…</p>';await loadDocs()}
   $('docsClassTabs').innerHTML=['9','10','11','12'].map(c=>
     `<button class="tab ${docsClass==c?'sel':''}" onclick="docsClass='${c}';renderDocs()">Class ${c}</button>`).join('');
   const q=(($('docsSearch')||{}).value||'').trim().toLowerCase();
   let list=DOCS.filter(d=>d.section==docsSection&&String(d.class)==docsClass);
   if(q)list=list.filter(d=>(d.title+' '+(d.subject||'')).toLowerCase().includes(q));
-  if(!list.length){$('docsList').innerHTML='<div class="card"><div class="big">🔜</div><div><b>Class '+docsClass+' — '+esc(DOC_META[docsSection].t.replace(/^[^ ]+ /,''))+'</b></div><small>Jald aa raha hai / Coming Soon</small></div>';return}
+  if(!list.length){$('docsList').innerHTML='<div class="card"><div class="big">🔜</div><div><b>Class '+docsClass+' — '+esc(DOC_META[docsSection].t.replace(/^[^ ]+ /,''))+'</b></div><small>Coming Soon</small></div>';return}
   $('docsList').innerHTML='<p style="color:#f3d98a;font-weight:700">'+list.length+' file(s) • FREE Download</p>'+list.map(d=>
     `<div class="pastcard"><div class="ptitle">${esc(d.title)}</div>
      <div class="pmeta">Class ${d.class}${d.year?' • '+esc(d.year):''} • PDF${d.pages?' • '+d.pages+' pages':''} • ${(d.size/1048576).toFixed(1)} MB</div>
      <div class="pbtns"><button onclick="viewDoc(${DOCS.indexOf(d)})">👁 View</button>
-     <button onclick="downloadDoc(${DOCS.indexOf(d)},this)" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">⬇ Download FREE</button></div></div>`).join('');
+     <button onclick="downloadDoc(${DOCS.indexOf(d)},this)" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">⬇ Download</button></div></div>`).join('');
 }
 async function viewDoc(i){
   pgLayers.viewer={kind:'doc',index:i};pgNavRecord();
@@ -2730,14 +2704,14 @@ async function viewDoc(i){
   const p=DOCS[i];if(!p){pgLayers.viewer=null;return}pvIndex=-1;pvCurrent=p;pvZoomPct=100;$('pvZoomLbl').textContent='100%';
   $('pvTitle').textContent=pvTitle(p);
   $('pastViewer').classList.add('open');document.body.style.overflow='hidden';
-  $('pvBody').innerHTML='<div id="pvMsg">⏳ File load ho rahi hai…</div>';
+  $('pvBody').innerHTML='<div id="pvMsg">⏳ Loading…</div>';
   try{const blob=await pvFetchBlob(p);
     if(session!=pvSession)return;
     if(pvObjUrl)URL.revokeObjectURL(pvObjUrl);
     pvObjUrl=URL.createObjectURL(blob);
     if(p.kind=='pdf'){await renderPdfInViewer(blob)}
     else{$('pvBody').innerHTML='<img alt="Document" draggable="false" src="'+pvObjUrl+'" ondblclick="pvZoom(pvZoomPct>=200?-100:100)">'}
-  }catch(e){$('pvBody').innerHTML='<div id="pvMsg">File load nahi ho saki. Internet check karen.<br><br><button class="alt" style="width:auto;padding:10px 22px" onclick="viewDocRetry()">↻ Dobara Try Karen</button></div>'}
+  }catch(e){$('pvBody').innerHTML='<div id="pvMsg">Load failed.<br><br><button class="alt" style="width:auto;padding:10px 22px" onclick="viewDocRetry()">↻ Retry</button></div>'}
 }
 function viewDocRetry(){if(pvCurrent)viewDoc(DOCS.indexOf(pvCurrent))}
 async function downloadDoc(i,btn){
@@ -2747,7 +2721,7 @@ async function downloadDoc(i,btn){
     const ok=await saveBlobToPhone(blob,pvFileName(p),blob.type);
     if(!ok)throw new Error('save-failed');
     if(btn)btn.innerHTML='✅ Downloaded';
-  }catch(e){alert('Download nahi ho saka. Internet check karke dobara try karen.');if(btn)btn.innerHTML=old}
+  }catch(e){alert('Download failed');if(btn)btn.innerHTML=old}
   finally{if(btn)setTimeout(()=>{btn.disabled=false;btn.innerHTML=old},2500)}
 }
 
