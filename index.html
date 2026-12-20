@@ -1,25 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<base href="https://ahtsham25.github.io/paper-generator/">
-<script>
-// Play Store app live preview: native bridge stub = Play Mode ON
-// (prices/Buy/WhatsApp purchase hints hidden, Premium login only).
-window.AndroidDevice={getDeviceId:function(){return ''}};
-window.AndroidAds={
- setPremium:function(){}, setAdUnitIds:function(){},
- showInterstitial:function(){},
- showRewardedAd:function(ch){
-   var ad=document.createElement('div');
-   ad.style.cssText='position:fixed;inset:0;z-index:999;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:system-ui,sans-serif';
-   ad.innerHTML='<div style="background:linear-gradient(160deg,#1a73e8,#34a853);width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="background:#fbbc04;color:#000;padding:3px 10px;border-radius:4px;font-weight:700">Ad</span><div style="font-size:80px;margin:18px">\u25b6\ufe0f</div><div id="pvAdCount" style="font-size:44px;font-weight:800">3</div></div>';
-   document.body.appendChild(ad);
-   var t=3,iv=setInterval(function(){t--;var c=document.getElementById('pvAdCount');if(c)c.textContent=t>0?t:'\u2713';
-     if(t<=0){clearInterval(iv);ad.remove();if(window.unlockChapter)unlockChapter(parseInt(ch,10))}},1000);
- }
-};
-</script>
-<title>APlusPaperGen by Shami Academy — Play Store App Preview</title>
+<title>APlusPaperGen by Shami Academy — Class 9–12 Paper Generator</title>
 <meta name="description" content="APlusPaperGen by Shami Academy: chapter-wise Urdu, English and bilingual test papers for Classes 9–12, board pattern papers, past papers, model papers and E-Sheets for teachers.">
 <link rel="canonical" href="https://apluspapergen.online/"><meta property="og:url" content="https://apluspapergen.online/"><meta property="og:title" content="APlusPaperGen by Shami Academy">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
@@ -308,6 +290,7 @@ body.playMode #siteFooter{display:none!important}
 <a onclick="showPage('search')">🔎 Search Questions</a>
 <a onclick="enableNotifications()">🔔 Notifications</a>
 <a id="shareLink" onclick="shareApp()">↗️ Share App</a>
+<a id="drawerAdmin" href="admin.html">🛠 Admin Panel</a>
 </nav>
 <div id="pageModal" onclick="if(event.target==this)closePage()">
 <div id="pageBox"><div id="pageContent"></div>
@@ -477,7 +460,7 @@ body.playMode #siteFooter{display:none!important}
 </div>
 <footer id="siteFooter"><div class="fBrand" id="footerBrand">APlusPaperGen by Shami Academy</div>
 <div id="footerTag">Classes 9–12</div>
-<div><a onclick="showPage('about')">About Us</a>•<a onclick="showPage('privacy')">Privacy Policy</a>•<a onclick="showPage('terms')">Terms and Conditions</a>•<a onclick="showPage('disclaimer')">Disclaimer</a>•<a onclick="showPage('contact')">Contact Us</a></div>
+<div><a onclick="showPage('about')">About Us</a>•<a onclick="showPage('privacy')">Privacy Policy</a>•<a onclick="showPage('terms')">Terms and Conditions</a>•<a onclick="showPage('disclaimer')">Disclaimer</a>•<a onclick="showPage('contact')">Contact Us</a>•<a href="admin.html">Admin Panel</a></div>
 <div><small>© 2026 <span id="footerCopy">APlusPaperGen by Shami Academy</span>.</small></div></footer>
 <nav id="bottomNav">
 <a class="sel" onclick="navGo(this,'home')"><span>🏠</span>Home</a>
@@ -512,7 +495,7 @@ function playClean(t){return String(t)
 if(PLAY_MODE){const _alert=window.alert;window.alert=m=>_alert(playClean(m));const _confirm=window.confirm;window.confirm=m=>_confirm(playClean(m))}
 function applyPlayMode(){
   if(!PLAY_MODE)return;
-  ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','webNav','siteFooter'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+  ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','drawerAdmin','webNav','siteFooter'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
   const t=document.getElementById('premTitle');if(t)t.textContent='👑 Premium Login';
   const i=document.getElementById('premIntro');if(i)i.innerHTML='';
   const n=document.getElementById('premNote');if(n)n.innerHTML='<span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><br><a href="'+ACADEMY_SITE+'" target="_blank" style="color:#f3d98a;font-weight:700">apluspapergen.online</a>';
