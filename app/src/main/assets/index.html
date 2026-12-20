@@ -2238,7 +2238,30 @@ async function renderPast(scrollTo){
 let pvIndex=-1,pvZoomPct=100,pvObjUrl='',pvCurrent=null;
 function pvTitle(p){return p.title?p.title+' • Class '+p.class:(p.subject+(p.group?' — '+p.group:'')+(p.type?' • '+p.type:'')+' • '+p.board+' • Class '+p.class+' • 2026')}
 function pvFileName(p){const ext=p.kind=='pdf'?'pdf':'jpg';if(p.title)return ('Class-'+p.class+'-'+p.title+'.'+ext).replace(/[^A-Za-z0-9.\-]+/g,'-');return ('Class-'+p.class+'-'+p.board.replace('BISE ','')+'-'+p.subject+(p.group?'-'+p.group:'')+(p.type?'-'+p.type:'')+'-2026.'+ext).replace(/[^A-Za-z0-9.\-]+/g,'-')}
-async function pvFetchBlob(p){const r=await fetch(p.url);if(!r.ok)throw new Error('HTTP '+r.status);return await r.blob()}
+function pvFileUrls(p){
+  // Files live in the website repo. Old JSON URLs pointed at
+  // ahtsham25.github.io/paper-generator/... which now 301-redirects to the
+  // custom domain; a cross-origin fetch following that redirect is blocked
+  // by CORS, so every viewer open showed "Load failed" on the website.
+  // Always derive the URL from p.path: same-origin on the website,
+  // the custom domain from the app/preview, raw GitHub as last fallback.
+  const path=String(p.path||'').replace(/^\/+/,'')||
+    String(p.url||'').replace(/^https?:\/\/[^/]+\/(paper-generator\/)?/,'');
+  if(!path)return[p.url];
+  const urls=[];
+  if(location.hostname=='apluspapergen.online'||location.hostname=='www.apluspapergen.online')urls.push('/'+path);
+  urls.push(ACADEMY_SITE+path);
+  urls.push('https://raw.githubusercontent.com/Ahtsham25/paper-generator/main/'+path);
+  return[...new Set(urls)];
+}
+async function pvFetchBlob(p){
+  let lastErr=null;
+  for(const url of pvFileUrls(p)){
+    try{const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return await r.blob()}
+    catch(e){lastErr=e}
+  }
+  throw lastErr||new Error('load failed');
+}
 let pdfJsPromise=null,pvPdfDoc=null,pvObserver=null,pvRenderToken=0;
 function loadPdfJs(){
   if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
