@@ -1432,7 +1432,18 @@ if(PLAY_MODE){Object.keys(PAGES).forEach(k=>{PAGES[k]=PAGES[k]
  .replace(/<b>Contact:<\/b> WhatsApp/g,'<b>Contact:</b> Website')
  .replace(/opening WhatsApp links you tap/g,'opening links you tap')
 })}
-function showPage(name){toggleMenu(false,true);trayVis(false);$('pageContent').innerHTML=(!PLAY_MODE&&WEB_PAGES[name])?WEB_PAGES[name]:PAGES[name];$('pageModal').style.display='flex';$('pageBox').scrollTop=0;
+// Play app ki Privacy/Terms/Disclaimer admin panel se editable hain
+// (Firestore config/app: privacyPolicy/terms/disclaimer, plain text).
+// Khaali ho to app ki built-in policy. Website ki legal pages alag rehti hain.
+const LEGAL_CFG={privacy:['privacyPolicy','Privacy Policy'],terms:['terms','Terms and Conditions'],disclaimer:['disclaimer','Disclaimer']};
+function legalHtml(name){
+  if(!PLAY_MODE||!LEGAL_CFG[name])return null;
+  let txt='';try{txt=String((typeof CFG!=='undefined'&&CFG[LEGAL_CFG[name][0]])||'')}catch(e){}
+  if(!txt.trim())return null;
+  const paras=txt.trim().split(/\n\s*\n/).map(x=>'<p>'+esc(x.trim()).replace(/\n/g,'<br>')+'</p>').join('');
+  return '<div class="legal"><h2>'+LEGAL_CFG[name][1]+'</h2>'+paras+'</div>';
+}
+function showPage(name){toggleMenu(false,true);trayVis(false);$('pageContent').innerHTML=legalHtml(name)||((!PLAY_MODE&&WEB_PAGES[name])?WEB_PAGES[name]:PAGES[name]);$('pageModal').style.display='flex';$('pageBox').scrollTop=0;
   pgLayers.page=name;pgNavRecord()}
 function closePage(){
   if(pgLayers.page&&pgNavReady&&!pgNavApplying&&pgNavIndex>0&&(pgNavStack[pgNavIndex]||{}).page){history.back();return}
@@ -1782,7 +1793,7 @@ function buyPlan(plan){
 // ===== Remote config (Admin Panel control) =====
 // Admin panel Firestore config/app mein save karta hai; app start par parhti hai.
 // Firestore na mile to GitHub app-config.json, woh bhi na mile to ye defaults.
-const CFG_DEFAULTS={adBanner:'ca-app-pub-3940256099942544/6300978111',adInterstitial:'ca-app-pub-3940256099942544/1033173712',adRewarded:'ca-app-pub-3940256099942544/5224354917',adAppOpen:'ca-app-pub-3940256099942544/9257395921',announcement:'',announcementOn:false,maintenance:false,maintenanceMsg:'',price1:500,price3:1000,price12:4000,oldPrice1:667,oldPrice3:1333,oldPrice12:5333,discountUr:'پہلے 100 اساتذہ کے لیے 25 فیصد رعایت',discountEn:'25% OFF — First 100 Teachers Only',whatsapp:'923087179003',freeChapters:1};
+const CFG_DEFAULTS={adBanner:'ca-app-pub-3940256099942544/6300978111',adInterstitial:'ca-app-pub-3940256099942544/1033173712',adRewarded:'ca-app-pub-3940256099942544/5224354917',adAppOpen:'ca-app-pub-3940256099942544/9257395921',announcement:'',announcementOn:false,maintenance:false,maintenanceMsg:'',price1:500,price3:1000,price12:4000,oldPrice1:667,oldPrice3:1333,oldPrice12:5333,discountUr:'پہلے 100 اساتذہ کے لیے 25 فیصد رعایت',discountEn:'25% OFF — First 100 Teachers Only',whatsapp:'923087179003',freeChapters:1,privacyPolicy:'',terms:'',disclaimer:''};
 let CFG={...CFG_DEFAULTS};
 // Cache sirf offline fallback hai, woh bhi short TTL ke saath.
 // Announcement/maintenance cache se startup par NAHI dikhate — pehle
@@ -1810,6 +1821,7 @@ function applyConfig(){
   document.querySelectorAll('a[href*="wa.me/"]').forEach(x=>{x.href=x.href.replace(/wa\.me\/\d+/,'wa.me/'+CFG.whatsapp)});
   if(window.AndroidAds&&AndroidAds.setAdUnitIds){try{AndroidAds.setAdUnitIds(CFG.adBanner,CFG.adInterstitial,CFG.adRewarded,CFG.adAppOpen)}catch(e){}}
   calcTotal();applyPlayMode();applyWebMode();
+  try{if(typeof pgLayers!=='undefined'&&pgLayers.page&&LEGAL_CFG[pgLayers.page]&&$('pageModal').style.display=='flex'){const lh=legalHtml(pgLayers.page);if(lh)$('pageContent').innerHTML=lh}}catch(e){}
   if(selSubject)refreshChapters();
 }
 function fsVal(v){if(!v)return undefined;if('stringValue' in v)return v.stringValue;if('booleanValue' in v)return v.booleanValue;if('integerValue' in v)return Number(v.integerValue);if('doubleValue' in v)return Number(v.doubleValue);return undefined}
