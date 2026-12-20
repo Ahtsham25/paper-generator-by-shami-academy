@@ -136,7 +136,21 @@ table.paperTable th{background:#e8e8e8;font-weight:800;text-align:center}
 .rtl .bsOpts{margin:3px 18px 5px 0}
 .bsFooter{text-align:right;font-size:.85em;margin-top:16px}
 #paper.pdfCapture .bsFooter,#paper.pdfCapture .pageBreak{display:none}
-@media print{.bsQ{page-break-inside:avoid}.bsPart,.bsSecHead{page-break-after:avoid}}
+@media print{.bsQ{page-break-inside:avoid}.bsPart,.bsSecHead{page-break-after:avoid}table.paperTable tr{page-break-inside:avoid}}
+/* Board Table (Compact): board structure, tight table rows, kam pages */
+#paper.a4.boardTableStyle{padding:10px 8px}
+@media(min-width:700px){#paper.a4.boardTableStyle{padding:7mm 8mm}}
+#paper.boardTableStyle .bsBar{margin:6px 0 4px;padding:4px 8px}
+#paper.boardTableStyle .bsStu{margin:2px 0 4px}
+#paper.boardTableStyle .bsPart{margin:8px 0 4px}
+#paper.boardTableStyle .bsSecHead{margin:6px 0 3px}
+#paper.boardTableStyle .bsOpts{margin:1px 0 2px 10px;gap:0 10px;line-height:1.25}
+.rtl.boardTableStyle .bsOpts{margin:1px 10px 2px 0}
+table.paperTable.compact{margin:0 0 4px}
+table.paperTable.compact+table.paperTable.compact{margin-top:-5px}
+table.paperTable.compact td,table.paperTable.compact th{border-width:1.2px;padding:1px 3px;line-height:1.18}
+table.paperTable.compact th{padding:2px 3px}
+table.paperTable.compact .bothUr{line-height:1.5}
 @media(max-width:560px){.bsLogo{width:48px;height:48px}.bsSpacer{width:48px}.bsInst{font-size:1.3em}.bsOpts{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
 /* E-Sheet (OMR bubble answer sheet, practice format) */
 #paper.esheetPaper{font-family:Arial,Helvetica,sans-serif;color:#000;background:transparent;box-shadow:none;padding:0;max-width:820px}
@@ -367,7 +381,8 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 <option value="table">Table Version</option>
 <option value="spacious">Spacious Version</option>
 <option value="landscape">Landscape Double</option>
-<option value="board">Board Style</option></select></div>
+<option value="board">Board Style</option>
+<option value="boardtable">Board Table (Compact)</option></select></div>
 <div><label>Font Size: <span id="fsVal">14</span>px</label><input id="fontsize" type="range" min="8" max="24" value="14" oninput="$('fsVal').textContent=this.value"></div></div>
 <div class="row"><div><label>Time</label><input id="time" value="1 Hour 30 Minutes"></div>
 <div><label>Date</label><input id="pdate" type="date"></div></div>
@@ -1084,7 +1099,33 @@ function bsHeadHtml(marks){
 function bsSecHead(label,attempt,each){
   return `<div class="bsSecHead"><span>${esc(label)}</span><span class="bsMarks">(${fmtMarks(attempt)} x ${fmtMarks(each)} = ${fmtMarks(attempt*each)})</span></div>`;
 }
-function boardBodyHtml(qs,rtl){
+// Board Table (Compact): wohi board sections, lekin sawal tight table
+// rows mein taake paper kam jagah/pages le. Rows 6-6 ke chunks mein
+// alag tables hain taake page markers/count aur print break theek rahen.
+function bsRenderItems(items,rtl,compact){
+  if(!compact)return items.map(x=>bsQuestion(x.q,x.label,x.marks,rtl)).join('');
+  let h='';
+  for(let s=0;s<items.length;s+=6){
+    const chunk=items.slice(s,s+6);
+    h+='<table class="paperTable compact"><colgroup><col style="width:76px"><col><col style="width:46px"></colgroup>'
+      +(s==0?'<tr><th>Q#</th><th>Question</th><th>Marks</th></tr>':'')
+      +chunk.map(x=>`<tr><td><b>${esc(x.label)}</b></td><td>${esc(x.q.question)}${x.q.questionUr?`<div class="bothUr rtl">${esc(x.q.questionUr)}</div>`:''}${bsOptsHtml(x.q,rtl)}</td><td style="text-align:center">${x.marks!=null?fmtMarks(x.marks):''}</td></tr>`).join('')
+      +'</table>';
+  }
+  return h;
+}
+function boardSectionItems(sec,list,type){
+  const noPer=/idiom|pair of words|narration|voice|word meanings|correction|proverb/i.test(sec.label);
+  return list.map((q,i)=>{
+    let label=(i+1)+'.',marks=null;
+    if(sec.prefixes&&sec.prefixes[i]){
+      label=sec.prefixes[i].replace(/\s*\(\d+(\.\d+)? marks\)$/,'');
+      if(sec.paired)marks=i%2?(sec.partB!=null?sec.partB:sec.each/2):(sec.partA!=null?sec.partA:sec.each/2);
+    }else if((type=='short'||type=='quick_check')&&!noPer)marks=sec.each;
+    return {q,label,marks};
+  });
+}
+function boardBodyHtml(qs,rtl,compact){
   let body='';
   if(boardSections){
     const byId={}; qs.forEach(q=>byId[q.id]=q);
@@ -1098,7 +1139,7 @@ function boardBodyHtml(qs,rtl){
       if(x.type=='mcq'){
         if(!objectiveDone){body+='<h3 class="bsPart">( OBJECTIVE PART )</h3>';objectiveDone=true}
         body+=bsSecHead(sec.label.replace(/\bMCQs?\b/i,'Choose the right option and fill up the bubbles.'),sec.attempt,sec.each);
-        body+=x.list.map((q,i)=>bsQuestion(q,(i+1)+'.',null,rtl)).join('');
+        body+=bsRenderItems(x.list.map((q,i)=>({q,label:(i+1)+'.',marks:compact?sec.each:null})),rtl,compact);
         return;
       }
       const idx=subj.indexOf(x);
@@ -1107,15 +1148,7 @@ function boardBodyHtml(qs,rtl){
         body+='<h3 class="bsPart">( SECTION - '+['I','II','III'][sectionNo-1]+' )</h3>';
       }
       body+=bsSecHead(sec.label,sec.attempt,sec.each);
-      const noPer=/idiom|pair of words|narration|voice|word meanings|correction|proverb/i.test(sec.label);
-      body+=x.list.map((q,i)=>{
-        let label=(i+1)+'.',marks=null;
-        if(sec.prefixes&&sec.prefixes[i]){
-          label=sec.prefixes[i].replace(/\s*\(\d+(\.\d+)? marks\)$/,'');
-          if(sec.paired)marks=i%2?(sec.partB!=null?sec.partB:sec.each/2):(sec.partA!=null?sec.partA:sec.each/2);
-        }else if((x.type=='short'||x.type=='quick_check')&&!noPer)marks=sec.each;
-        return bsQuestion(q,label,marks,rtl);
-      }).join('');
+      body+=bsRenderItems(boardSectionItems(sec,x.list,x.type),rtl,compact);
     });
     return body;
   }
@@ -1126,16 +1159,16 @@ function boardBodyHtml(qs,rtl){
   if(mcq.length){
     body+='<h3 class="bsPart">( OBJECTIVE PART )</h3>';
     body+=bsSecHead('Q.'+(qn++)+' Choose the right option and fill up the bubbles.',mcq.length,MARKS.mcq);
-    body+=mcq.map((q,i)=>bsQuestion(q,(i+1)+'.',null,rtl)).join('');
+    body+=bsRenderItems(mcq.map((q,i)=>({q,label:(i+1)+'.',marks:compact?MARKS.mcq:null})),rtl,compact);
   }
   if(short.length||quick.length)body+=part();
   if(short.length){
     body+=bsSecHead('Q.'+(qn++)+' Write short answers to the following questions.',short.length,MARKS.short);
-    body+=short.map((q,i)=>bsQuestion(q,(i+1)+'.',MARKS.short,rtl)).join('');
+    body+=bsRenderItems(short.map((q,i)=>({q,label:(i+1)+'.',marks:MARKS.short})),rtl,compact);
   }
   if(quick.length){
     body+=bsSecHead('Q.'+(qn++)+' Quick Check — write short answers to the following questions.',quick.length,MARKS.quick_check);
-    body+=quick.map((q,i)=>bsQuestion(q,(i+1)+'.',MARKS.quick_check,rtl)).join('');
+    body+=bsRenderItems(quick.map((q,i)=>({q,label:(i+1)+'.',marks:MARKS.quick_check})),rtl,compact);
   }
   if(long.length){
     body+=part();
@@ -1143,10 +1176,9 @@ function boardBodyHtml(qs,rtl){
     body+=(long.length%2==0)
       ? bsSecHead('Long Questions',long.length/2,full)
       : `<div class="bsSecHead"><span>Long Questions</span><span class="bsMarks">(${long.length} parts x ${fmtMarks(sp[0])} = ${fmtMarks(total)})</span></div>`;
-    body+=long.map((q,i)=>{
-      const label='Q.'+(qn+Math.floor(i/2))+' ('+(i%2?'b':'a')+')'+(q.chapter_no?' [Ch '+q.chapter_no+']':'');
-      return bsQuestion(q,label,sp[i%2],rtl);
-    }).join('');
+    body+=bsRenderItems(long.map((q,i)=>({q,
+      label:'Q.'+(qn+Math.floor(i/2))+' ('+(i%2?'b':'a')+')'+(q.chapter_no?' [Ch '+q.chapter_no+']':''),
+      marks:sp[i%2]})),rtl,compact);
   }
   return body;
 }
@@ -1169,15 +1201,23 @@ function generate(){
   const marks=boardSections?boardSections.reduce((s,sec)=>s+sec.attempt*sec.each,0):pickedMarks(qs);
   const titles={mcq:rtl?'معروضی سوالات':'MCQs',quick_check:rtl?'کوئک چیک':'Quick Check',short:rtl?'مختصر سوالات':'Short Questions',long:rtl?'طویل سوالات':'Long Questions'};
   let body='';
-  if(ver=='board'){
-    body=boardBodyHtml(qs,rtl);
+  if(ver=='board'||ver=='boardtable'){
+    body=boardBodyHtml(qs,rtl,ver=='boardtable');
   }else if(boardSections){
     const byId={}; qs.forEach(q=>byId[q.id]=q);
     boardSections.forEach(sec=>{
       const list=sec.ids.map(id=>byId[id]).filter(Boolean); if(!list.length)return;
       const partNote=sec.paired?` — har full long: (a) ${sec.partA} + (b) ${sec.partB} = ${sec.each} marks`:'';
       body+=`<h3>${sec.label} (Attempt ${sec.attempt} x ${sec.each} = ${sec.attempt*sec.each}${partNote})</h3>`;
-      body+=list.map((q,i)=>`<div class="q">${sec.prefixes&&sec.prefixes[i]?'<b>'+esc(sec.prefixes[i])+'</b> '+qHtml(q,i,rtl).replace(/^<b>\d+\.<\/b> /,''):qHtml(q,i,rtl)}</div>`).join('');
+      if(ver=='table'){
+        const type=sec.type||(/MCQ/i.test(sec.label)?'mcq':(/Short/i.test(sec.label)?'short':'long'));
+        const items=type=='mcq'
+          ? list.map((q,i)=>({q,label:(i+1)+'.',marks:sec.each}))
+          : boardSectionItems(sec,list,type);
+        body+=bsRenderItems(items,rtl,true);
+      }else{
+        body+=list.map((q,i)=>`<div class="q">${sec.prefixes&&sec.prefixes[i]?'<b>'+esc(sec.prefixes[i])+'</b> '+qHtml(q,i,rtl).replace(/^<b>\d+\.<\/b> /,''):qHtml(q,i,rtl)}</div>`).join('');
+      }
     });
   }else for(const [t] of TYPES){
     const list=qs.filter(q=>q.type==t);if(!list.length)continue;
@@ -1208,13 +1248,13 @@ function generate(){
     }
   }
   const paper=$('paper');
-  paper.className='a4'+(rtl?' rtl':'')+(ver=='landscape'?' landscape':'')+(ver=='board'?' boardStyle':'');
+  paper.className='a4'+(rtl?' rtl':'')+(ver=='landscape'?' landscape':'')+(ver=='board'?' boardStyle':'')+(ver=='boardtable'?' boardStyle boardTableStyle':'');
   paper.style.fontSize=fs+'px';
-  const head=ver=='board'?bsHeadHtml(marks):`<h2>${esc($('inst').value||BRAND)}</h2>
+  const head=(ver=='board'||ver=='boardtable')?bsHeadHtml(marks):`<h2>${esc($('inst').value||BRAND)}</h2>
   <h2>Class ${selClass} — ${esc(selSubject)} (${esc($('medium').value)} Medium)</h2>
   <div class="meta"><span>Total Marks: ${marks}</span><span>Time: ${esc($('time').value)}</span><span>Date: ${$('pdate').value||''}</span></div>
   <div class="meta" style="border-top:1px solid #999;padding-top:6px"><span>Name: ${esc($('stuName').value)||'________________'}</span><span>Class: ${esc($('stuClass').value)||'________'}</span><span>Roll No: ${esc($('stuRoll').value)||'________'}</span></div>`;
-  const full=head+body+(ver=='board'?'':'<div style="text-align:right;font-size:10px;color:#888;margin-top:14px">'+BRAND+'</div>');
+  const full=head+body+((ver=='board'||ver=='boardtable')?'':'<div style="text-align:right;font-size:10px;color:#888;margin-top:14px">'+BRAND+'</div>');
   paper.innerHTML=ver=='landscape'
     ? '<div class="twoCol">'+full+'</div><div class="cutLine"></div><div class="twoCol">'+full+'</div>'
     : full;
@@ -1358,7 +1398,7 @@ function toggleMenu(open,forNav){
 const PAGES={
 about:`<h2>About Us</h2>
 <p><b>APlusPaperGen by Shami Academy</b> is an educational app for teachers, students, schools and academies in Pakistan. It helps you create chapter-wise test papers for Classes 9, 10, 11 and 12 in Urdu medium, English medium, or bilingual format.</p>
-<p>Features: named chapters for every subject, Pick &amp; Drop question selection, separate MCQ / Short / Long / Quick Check sections, live marks counter, institute name on the paper, A4 paper in Standard, Table, Spacious, Landscape Double and Board Style versions, adjustable font size, print / save as PDF, free Past Papers, Pairing Scheme, Smart Syllabus and Model Papers, and an E-Sheet Maker for institute bubble (OMR) answer sheets.</p>
+<p>Features: named chapters for every subject, Pick &amp; Drop question selection, separate MCQ / Short / Long / Quick Check sections, live marks counter, institute name on the paper, A4 paper in Standard, Table, Spacious, Landscape Double, Board Style and Board Table (Compact) versions, adjustable font size, print / save as PDF, free Past Papers, Pairing Scheme, Smart Syllabus and Model Papers, and an E-Sheet Maker for institute bubble (OMR) answer sheets.</p>
 <p><b>WhatsApp:</b> <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p>
 <p>For questions, suggestions, or to unlock all chapters, contact us on WhatsApp.</p>`,
 how:`<h2>How to Use</h2>
@@ -1402,7 +1442,7 @@ contact:`<h2>Contact Us</h2>
 const WEB_PAGES={
 about:`<div class="legal"><p class="legalBrand">APlusPaperGen <span>by Shami Academy</span></p><h2>About Us</h2>
 <p><b>APlusPaperGen by Shami Academy</b> is a website for teachers, tutors, schools and academies in Pakistan. It helps you create chapter-wise test papers for Classes 9, 10, 11 and 12 in Urdu medium, English medium, or bilingual format — on mobile or computer.</p>
-<p>Features include named chapters for every subject, Pick &amp; Drop question selection, MCQ / Short / Long / Quick Check sections, live marks counter, institute name and logo, A4 paper versions including Board Style and Landscape Double, Board Pattern papers, free Past Papers, Pairing Scheme, Smart Syllabus, Model Papers, PECTAA Provided Test Series, and an E-Sheet Maker.</p>
+<p>Features include named chapters for every subject, Pick &amp; Drop question selection, MCQ / Short / Long / Quick Check sections, live marks counter, institute name and logo, A4 paper versions including Board Style, Board Table (Compact) and Landscape Double, Board Pattern papers, free Past Papers, Pairing Scheme, Smart Syllabus, Model Papers, PECTAA Provided Test Series, and an E-Sheet Maker.</p>
 <p>The first chapter of each subject is free. Premium packages unlock the remaining chapters of Matric (9+10) and/or Inter (11+12) and can be bought through WhatsApp.</p>
 <p><b>WhatsApp:</b> <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p></div>`,
 how:`<div class="legal"><p class="legalBrand">APlusPaperGen <span>by Shami Academy</span></p><h2>How to Use</h2>
