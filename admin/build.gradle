@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.papergenerator.admin'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.papergenerator.admin'
+        minSdk 24
+        targetSdk 36
+        versionCode 6
+        versionName "1.5"
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}
