@@ -1,77 +1,208 @@
 <!DOCTYPE html><html lang="ur"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>APlusPaperGen Admin Panel</title><meta name="robots" content="noindex,nofollow">
-<style>body{margin:0;font-family:Georgia,serif;background:#06162e;color:#fff}
-header{padding:18px;background:#04122a;border-bottom:2px solid #d4af37}
-h1{margin:0;color:#f2d98c}main{padding:18px;max-width:700px;margin:auto}
-.card{background:#0b2a52;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:14px 0}
-input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #d4af37;font-size:16px;box-sizing:border-box}
-button{background:linear-gradient(180deg,#f2d98c,#c9962e);font-weight:700;cursor:pointer}
-small{color:#bcd}
-.status{display:block;margin:10px 0;padding:12px;border-radius:10px;border:2px solid #d4af37;background:#04122a;color:#fff;font-size:17px;line-height:1.5;white-space:pre-line}
-.status.ok{border-color:#2ecc71;background:#06351f}
-.status.err{border-color:#e74c3c;background:#4a0f0f}
-.status.warn{border-color:#f39c12;background:#4a3205}
-button:disabled{opacity:.55}</style></head><body>
-<header><h1>🛠 APlusPaperGen Admin Panel</h1><small>صرف مالک کے لیے — APlusPaperGen • Premium، Ads اور پوری ایپ یہیں سے کنٹرول کریں</small><div style="margin-top:8px"><a href="https://apluspapergen.online/" style="color:#f2d98c">← Website</a></div></header>
-<main>
-<div class="card"><h2>🔐 Owner Login (Firebase)</h2>
-<label>Owner Gmail</label><input id="ogmail" placeholder="owner@gmail.com">
-<label>Password</label><input id="opass" type="password" placeholder="Password">
-<button id="loginBtn" onclick="ownerLogin()">Login</button>
-<button onclick="ownerForgot()" style="background:#0b2a52;color:#f2d98c">🔑 Password Bhool Gaye? (Forgot Password)</button>
-<div id="ostatus" class="status">Buyer register karne se pehle apne Firebase wale Gmail se login karen. Pehli dafa account ban jayega, verification email aayegi — link daba kar dobara login karen.</div></div>
-<div class="card"><h2>👑 Premium Buyer Register</h2>
-<label>Buyer Gmail</label><input id="gmail" placeholder="buyer@gmail.com">
-<label>Package</label><select id="pkg"><option>Matric (9+10)</option><option>Inter (11+12)</option><option>Both</option></select>
-<label>Plan</label><select id="plan"><option>1 Month — Rs 500</option><option>3 Months — Rs 1,000</option><option>1 Year — Rs 4,000</option></select>
-<button onclick="save()">Register Buyer</button>
-<div id="regStatus" class="status">Register دبانے سے buyer کا Premium Firebase پر فوراً فعال ہو جائے گا۔</div></div>
+<title>APlusPaperGen — Admin Panel</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#050f22;--bg2:#081a38;--card:rgba(13,38,76,.72);--card2:rgba(17,48,94,.55);--line:rgba(212,175,55,.35);--line2:rgba(212,175,55,.16);--gold:#d4af37;--gold2:#f2d98c;--txt:#f4f7ff;--mut:#a9bcd9;--ok:#2ecc71;--err:#ff6b5e;--warn:#f5b041;--r:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Nastaliq Urdu",sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#14407e 0%,transparent 55%),radial-gradient(900px 700px at -10% 110%,#3a2c07 0%,transparent 50%),linear-gradient(160deg,var(--bg2),var(--bg) 60%);color:var(--txt);min-height:100vh}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+body::before{width:420px;height:420px;background:#1b4f9c;top:-160px;right:-120px;animation:drift 14s ease-in-out infinite alternate}
+body::after{width:360px;height:360px;background:#8a6a14;bottom:-160px;left:180px;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-50px,40px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes shine{from{background-position:0% 50%}to{background-position:200% 50%}}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#274a7d;border-radius:8px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+/* ===== Sidebar ===== */
+.side{position:fixed;inset:0 auto 0 0;width:262px;z-index:20;padding:26px 18px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,rgba(6,20,44,.92),rgba(4,14,32,.94));backdrop-filter:blur(14px);border-right:1px solid var(--line2)}
+.brand{display:flex;align-items:center;gap:13px;padding:4px 6px 20px;border-bottom:1px solid var(--line2);margin-bottom:16px}
+.logo{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:21px;color:#231a02;background:linear-gradient(135deg,#f7e3a1,#d4af37 55%,#a87f1c);box-shadow:0 8px 24px rgba(212,175,55,.35),inset 0 1px 0 #fff8}
+.brand b{font-family:Georgia,serif;font-size:19px;color:var(--gold2);display:block;line-height:1.15}
+.brand small{color:var(--mut);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;color:#d7e3f7;text-decoration:none;font-size:15.5px;font-weight:600;transition:.22s;border:1px solid transparent}
+.nav a .ic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:rgba(212,175,55,.12);font-size:17px}
+.nav a:hover{background:rgba(212,175,55,.1);border-color:var(--line2);transform:translateX(4px);color:#fff}
+.side .sp{flex:1}
+.pill{display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid var(--line2);font-size:13.5px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:#7d8aa3;flex:none}
+.pill.on{color:#c9f5da;border-color:rgba(46,204,113,.4)} .pill.on .dot{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+/* ===== Main ===== */
+main{position:relative;z-index:1;margin-left:262px;padding:34px 38px 60px;max-width:1240px}
+.hero{animation:fadeUp .6s both}
+.hero h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,42px);margin:0;line-height:1.15;background:linear-gradient(90deg,#fff,#f2d98c,#d4af37,#f2d98c,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.hero p{color:var(--mut);margin:8px 0 0;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0 8px}
+.tile{background:linear-gradient(150deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:var(--r);padding:20px;backdrop-filter:blur(10px);transition:.25s;animation:fadeUp .6s both}
+.tile:nth-child(2){animation-delay:.07s}.tile:nth-child(3){animation-delay:.14s}.tile:nth-child(4){animation-delay:.21s}
+.tile:hover{transform:translateY(-5px);border-color:var(--line);box-shadow:0 18px 38px rgba(0,0,0,.45),0 0 0 1px rgba(212,175,55,.12)}
+.tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(212,175,55,.28),rgba(212,175,55,.08));border:1px solid var(--line2);margin-bottom:12px}
+.tile b{font-size:30px;font-family:Georgia,serif;color:#fff;display:block;line-height:1}
+.tile span{color:var(--mut);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:linear-gradient(155deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:var(--r);padding:26px;margin:20px 0;backdrop-filter:blur(12px);box-shadow:0 14px 36px rgba(0,0,0,.35);animation:fadeUp .65s both;scroll-margin-top:24px;transition:border-color .25s}
+.card:hover{border-color:var(--line)}
+.card h2{margin:0;font-family:Georgia,serif;font-size:23px;color:#fff;display:flex;align-items:center;gap:13px}
+.card h2 .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(212,175,55,.3),rgba(212,175,55,.07));border:1px solid var(--line)}
+.card .sub{color:var(--mut);font-size:14.5px;margin:10px 0 4px;line-height:1.65}
+label{display:block;color:#cfe0f7;font-size:14px;font-weight:600;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:13px 15px;border-radius:13px;border:1px solid rgba(150,180,225,.28);background:rgba(4,16,36,.65);color:#fff;font-size:16px;font-family:inherit;transition:.2s;outline:none}
+textarea{line-height:1.7;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.16);background:rgba(4,16,36,.9)}
+input[readonly]{opacity:.75}
+select option{background:#0b2a52}
+button{width:100%;padding:14px;margin-top:18px;border:none;border-radius:13px;font-size:16.5px;font-weight:700;font-family:inherit;cursor:pointer;color:#231a02;background:linear-gradient(135deg,#f7e3a1,#d4af37 55%,#b98c22);box-shadow:0 10px 26px rgba(212,175,55,.28);transition:.22s}
+button:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(212,175,55,.4)}
+button:active{transform:none}
+button:disabled{opacity:.55;transform:none}
+button.ghost{background:rgba(212,175,55,.08);color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+button.ghost:hover{background:rgba(212,175,55,.16)}
+small{color:var(--mut);line-height:1.65}
+.status{display:block;margin-top:16px;padding:14px 16px;border-radius:13px;border:1px solid var(--line);background:rgba(4,16,36,.7);color:#eaf1ff;font-size:15px;line-height:1.65;white-space:pre-line}
+.status:empty{display:none}
+.status.ok{border-color:rgba(46,204,113,.6);background:rgba(6,53,31,.75)}
+.status.err{border-color:rgba(255,107,94,.65);background:rgba(74,15,15,.75)}
+.status.warn{border-color:rgba(245,176,65,.6);background:rgba(74,50,5,.75)}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.switch{display:flex;align-items:center;gap:13px;margin:18px 0 2px;cursor:pointer;font-size:15.5px}
+.switch input{display:none}
+.switch .tr{width:54px;height:30px;flex:none;border-radius:99px;background:#22395e;border:1px solid rgba(150,180,225,.35);position:relative;transition:.25s}
+.switch .tr::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#c9d6ee;transition:.25s}
+.switch input:checked+.tr{background:linear-gradient(135deg,#d4af37,#a87f1c);border-color:var(--gold)}
+.switch input:checked+.tr::after{left:27px;background:#fff}
+.buyers{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:18px}
+.buyer{background:rgba(4,16,36,.6);border:1px solid var(--line2);border-radius:16px;padding:18px;transition:.22s}
+.buyer:hover{border-color:var(--line);transform:translateY(-3px)}
+.buyer .em{font-weight:700;font-size:16px;word-break:break-all;display:flex;gap:9px;align-items:center}
+.buyer .meta{color:var(--mut);font-size:14px;line-height:1.7;margin-top:8px}
+.badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(212,175,55,.16);color:var(--gold2);border:1px solid var(--line2)}
+.badge.act{background:rgba(46,204,113,.15);color:#8ff0b3;border-color:rgba(46,204,113,.4)}
+.badge.exp{background:rgba(255,107,94,.13);color:#ffb3ab;border-color:rgba(255,107,94,.4)}
+.buyer .acts{display:flex;gap:10px;margin-top:14px}
+.buyer .acts button{margin:0;padding:10px;font-size:14px}
+.buyer .acts .del{background:rgba(255,107,94,.12);color:#ffb3ab;border:1px solid rgba(255,107,94,.45);box-shadow:none}
+.buyer .acts .rst{background:rgba(212,175,55,.08);color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}
+.statgrid div{background:rgba(4,16,36,.6);border:1px solid var(--line2);border-radius:15px;padding:16px;text-align:center}
+.statgrid b{font-family:Georgia,serif;font-size:25px;color:var(--gold2);display:block}
+.statgrid span{color:var(--mut);font-size:13px}
+.foot{text-align:center;color:#7186a8;font-size:13px;margin-top:34px}
+@media(max-width:980px){
+ .side{position:sticky;top:0;width:auto;flex-direction:row;align-items:center;padding:12px 14px;gap:10px;border-right:none;border-bottom:1px solid var(--line2);overflow-x:auto}
+ .brand{border:none;margin:0;padding:0}.brand div{display:none}.logo{width:44px;height:44px}
+ .nav{display:flex;gap:6px}.nav a{padding:9px 11px;white-space:nowrap;font-size:14px}.nav a .ic{width:28px;height:28px;font-size:15px}
+ .side .sp{display:none}.pill{white-space:nowrap;padding:9px 12px}
+ main{margin:0;padding:24px 16px 50px}
+ .tiles{grid-template-columns:1fr 1fr}.grid2,.row3,.row2{grid-template-columns:1fr}
+ .card{padding:20px}
+}
+</style></head><body>
+<aside class="side">
+  <div class="brand"><div class="logo">A+</div><div><b>APlusPaperGen</b><small>Admin Panel</small></div></div>
+  <nav class="nav">
+    <a href="#top"><span class="ic">🏠</span>Dashboard</a>
+    <a href="#sec-login"><span class="ic">🔐</span>Owner Login</a>
+    <a href="#sec-register"><span class="ic">👑</span>Premium Register</a>
+    <a href="#sec-buyers"><span class="ic">📋</span>Registered Buyers</a>
+    <a href="#sec-ads"><span class="ic">📢</span>Ad Manager</a>
+    <a href="#sec-control"><span class="ic">🎛</span>App Control</a>
+    <a href="#sec-legal"><span class="ic">📜</span>Legal Pages</a>
+    <a href="#sec-status"><span class="ic">📊</span>App Status</a>
+    <a href="https://apluspapergen.online/"><span class="ic">🌐</span>Website</a>
+  </nav>
+  <div class="sp"></div>
+  <div class="pill" id="loginPill"><span class="dot"></span><span id="loginPillTxt">Login nahi hai</span></div>
+</aside>
+<main id="top">
+  <div class="hero">
+    <h1>Admin Dashboard</h1>
+    <p>صرف مالک کے لیے — Premium، Ads اور پوری ایپ یہیں سے کنٹرول کریں۔ تبدیلی ویب سائٹ اور موبائل ایپ دونوں پر دکھے گی۔</p>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="ic">👥</div><b id="statBuyers">—</b><span>Registered Buyers</span></div>
+    <div class="tile"><div class="ic">👑</div><b id="statActive">—</b><span>Active Premium</span></div>
+    <div class="tile"><div class="ic">📚</div><b id="statQuestions">—</b><span>Total Questions</span></div>
+    <div class="tile"><div class="ic">📢</div><b id="statAds">—</b><span>AdMob IDs</span></div>
+  </div>
 
-<div class="card"><h2>📢 Ad Manager (AdMob IDs)</h2>
-<p><small>ابھی Google کے <b>TEST IDs</b> لگے ہیں۔ اپنی AdMob IDs یہاں paste کر کے Save کریں — مین ایپ خود یہی IDs استعمال کرے گی، کوڈ میں جانے کی ضرورت نہیں۔</small></p>
-<label>Banner Ad Unit ID</label><input id="adBanner">
-<label>Interstitial Ad Unit ID</label><input id="adInterstitial">
-<label>Rewarded Ad Unit ID</label><input id="adRewarded">
-<label>App Open Ad Unit ID</label><input id="adAppOpen">
-<label>AdMob App ID (صرف معلومات کے لیے)</label>
-<input id="adAppId" value="ca-app-pub-3940256099942544~3347511713" readonly>
-<small>⚠️ App ID ایپ کے اندر (AndroidManifest) ہوتی ہے — یہ یہاں سے نہیں بدلتی۔ اپنی App ID لگانے کے لیے نئی APK بنانی پڑے گی۔ اوپر والی چار Unit IDs یہاں سے بدل جاتی ہیں۔</small>
-<button onclick="saveConfig('ads')">💾 Save Ad IDs</button>
-<button onclick="resetTestAds()" style="background:#0b2a52;color:#f2d98c">↩ Test IDs واپس لگائیں</button>
-<div id="adStatus" class="status"></div></div>
+  <div class="grid2">
+  <section class="card" id="sec-login"><h2><span class="ic">🔐</span>Owner Login</h2>
+    <p class="sub">Firebase والے Gmail سے لاگ اِن کریں۔</p>
+    <label>Owner Gmail</label><input id="ogmail" placeholder="owner@gmail.com" autocomplete="username">
+    <label>Password</label><input id="opass" type="password" placeholder="Password" autocomplete="current-password">
+    <button id="loginBtn" onclick="ownerLogin()">Login</button>
+    <button class="ghost" onclick="ownerForgot()">🔑 Password Bhool Gaye? (Forgot Password)</button>
+    <div id="ostatus" class="status">Buyer register karne se pehle apne Firebase wale Gmail se login karen. Pehli dafa account ban jayega, verification email aayegi — link daba kar dobara login karen.</div>
+  </section>
 
-<div class="card"><h2>🎛 App Control (مین ایپ کنٹرول)</h2>
-<label>Announcement (ایپ میں اوپر نظر آئے گا)</label>
-<textarea id="announcement" rows="2" placeholder="مثلاً: نئے Past Papers شامل ہو گئے ہیں!"></textarea>
-<label><input type="checkbox" id="announcementOn" style="width:auto"> Announcement دکھائیں</label>
-<label><input type="checkbox" id="maintenance" style="width:auto"> Maintenance Mode (ایپ عارضی بند)</label>
-<label>Maintenance پیغام</label>
-<textarea id="maintenanceMsg" rows="2" placeholder="App ki behtari ke liye kuch dair band hai..."></textarea>
-<label>Premium قیمت — 1 Month (Rs)</label><input id="price1" type="number">
-<label>اصل قیمت — 1 Month (Rs، لکیر والی)</label><input id="oldPrice1" type="number">
-<label>Premium قیمت — 3 Months (Rs)</label><input id="price3" type="number">
-<label>اصل قیمت — 3 Months (Rs)</label><input id="oldPrice3" type="number">
-<label>Premium قیمت — 1 Year (Rs)</label><input id="price12" type="number">
-<label>اصل قیمت — 1 Year (Rs)</label><input id="oldPrice12" type="number">
-<label>Discount Banner — اردو لائن</label><input id="discountUr">
-<label>Discount Banner — English line</label><input id="discountEn">
-<label>WhatsApp نمبر (ملکی کوڈ کے ساتھ، جیسے 923087179003)</label><input id="whatsapp">
-<label>Free Chapters فی مضمون (باقی ad/Premium سے کھلیں گے)</label><input id="freeChapters" type="number" min="0" max="30">
-<button onclick="saveConfig('app')">💾 Save App Control</button>
-<div id="cfgStatus" class="status"></div></div>
-<div class="card"><h2>📜 Legal Pages (Play App)</h2>
-<p><small>Play Store wali app ki <b>Privacy Policy, Terms aur Disclaimer</b> yahan se edit karen. Save karne par app dobara khulne/wapas aane par naya text le legi — nayi APK ki zaroorat nahi. Naya paragraph banane ke liye khaali line chhoren. Kisi box ko bilkul khaali karke Save karne se app ki built-in policy wapas aa jayegi. Note: ye sirf app ke andar wale pages hain; Play Console listing ke liye privacy policy ka alag web link phir bhi chahiye hoga.</small></p>
-<label>Privacy Policy</label><textarea id="privacyPolicy" rows="12"></textarea>
-<label>Terms and Conditions</label><textarea id="terms" rows="12"></textarea>
-<label>Disclaimer</label><textarea id="disclaimer" rows="10"></textarea>
-<button onclick="saveConfig('legal')">💾 Save Legal Pages</button>
-<button onclick="resetLegal()" style="background:#0b2a52;color:#f2d98c">↩ Default text wapas bharen</button>
-<div id="legalStatus" class="status"></div></div>
-<div class="card"><h2>📋 Registered Buyers</h2><div id="list"></div></div>
-<div class="card"><h2>📊 App Status</h2><div id="status">Loading…</div></div>
+  <section class="card" id="sec-register"><h2><span class="ic">👑</span>Premium Buyer Register</h2>
+    <p class="sub">Register دبانے سے buyer کا Premium فوراً فعال ہو جائے گا۔</p>
+    <label>Buyer Gmail</label><input id="gmail" placeholder="buyer@gmail.com">
+    <label>Package</label><select id="pkg"><option>Matric (9+10)</option><option>Inter (11+12)</option><option>Both</option></select>
+    <label>Plan</label><select id="plan"><option>1 Month — Rs 500</option><option>3 Months — Rs 1,000</option><option>1 Year — Rs 4,000</option></select>
+    <button onclick="save()">Register Buyer</button>
+    <div id="regStatus" class="status">Register دبانے سے buyer کا Premium Firebase پر فوراً فعال ہو جائے گا۔</div>
+  </section>
+  </div>
+
+  <section class="card" id="sec-buyers"><h2><span class="ic">📋</span>Registered Buyers</h2>
+    <label>Search</label><input id="buyerSearch" placeholder="Gmail likh kar dhunden…" oninput="filterBuyers()">
+    <div id="list"></div>
+  </section>
+
+  <section class="card" id="sec-ads"><h2><span class="ic">📢</span>Ad Manager</h2>
+    <p class="sub">ابھی Google کے <b>TEST IDs</b> لگے ہیں۔ اپنی AdMob IDs یہاں paste کر کے Save کریں — ایپ خود یہی IDs استعمال کرے گی۔</p>
+    <div class="row2">
+      <div><label>Banner Ad Unit ID</label><input id="adBanner"></div>
+      <div><label>Interstitial Ad Unit ID</label><input id="adInterstitial"></div>
+      <div><label>Rewarded Ad Unit ID</label><input id="adRewarded"></div>
+      <div><label>App Open Ad Unit ID</label><input id="adAppOpen"></div>
+    </div>
+    <label>AdMob App ID (صرف معلومات کے لیے)</label>
+    <input id="adAppId" value="ca-app-pub-3940256099942544~3347511713" readonly>
+    <p><small>⚠️ App ID ایپ کے اندر ہوتی ہے — یہ یہاں سے نہیں بدلتی، اس کے لیے نئی APK چاہیے۔ اوپر والی چار Unit IDs یہاں سے بدل جاتی ہیں۔</small></p>
+    <button onclick="saveConfig('ads')">💾 Save Ad IDs</button>
+    <button class="ghost" onclick="resetTestAds()">↩ Test IDs واپس لگائیں</button>
+    <div id="adStatus" class="status"></div>
+  </section>
+
+  <section class="card" id="sec-control"><h2><span class="ic">🎛</span>App Control</h2>
+    <label>Announcement (ایپ میں اوپر نظر آئے گا)</label>
+    <textarea id="announcement" rows="2" placeholder="مثلاً: نئے Past Papers شامل ہو گئے ہیں!"></textarea>
+    <label class="switch"><input type="checkbox" id="announcementOn"><span class="tr"></span>Announcement دکھائیں</label>
+    <label class="switch"><input type="checkbox" id="maintenance"><span class="tr"></span>Maintenance Mode (ایپ عارضی بند)</label>
+    <label>Maintenance پیغام</label>
+    <textarea id="maintenanceMsg" rows="2" placeholder="App ki behtari ke liye kuch dair band hai..."></textarea>
+    <div class="row3">
+      <div><label>قیمت — 1 Month (Rs)</label><input id="price1" type="number"><label>اصل قیمت — 1 Month</label><input id="oldPrice1" type="number"></div>
+      <div><label>قیمت — 3 Months (Rs)</label><input id="price3" type="number"><label>اصل قیمت — 3 Months</label><input id="oldPrice3" type="number"></div>
+      <div><label>قیمت — 1 Year (Rs)</label><input id="price12" type="number"><label>اصل قیمت — 1 Year</label><input id="oldPrice12" type="number"></div>
+    </div>
+    <div class="row2">
+      <div><label>Discount Banner — اردو لائن</label><input id="discountUr"></div>
+      <div><label>Discount Banner — English line</label><input id="discountEn"></div>
+      <div><label>WhatsApp نمبر (ملکی کوڈ کے ساتھ)</label><input id="whatsapp"></div>
+      <div><label>Free Chapters فی مضمون</label><input id="freeChapters" type="number" min="0" max="30"></div>
+    </div>
+    <button onclick="saveConfig('app')">💾 Save App Control</button>
+    <div id="cfgStatus" class="status"></div>
+  </section>
+
+  <section class="card" id="sec-legal"><h2><span class="ic">📜</span>Legal Pages <small style="font-size:14px">(Play App)</small></h2>
+    <p class="sub">Play Store والی ایپ کی Privacy Policy، Terms اور Disclaimer یہاں سے بدلیں۔ Save کرنے پر ایپ دوبارہ کھلنے پر نیا متن لے لے گی — نئی APK نہیں چاہیے۔ نیا paragraph خالی لائن سے بنتا ہے؛ box خالی کر کے Save کرنے سے built-in policy واپس آ جائے گی۔</p>
+    <label>Privacy Policy</label><textarea id="privacyPolicy" rows="12"></textarea>
+    <label>Terms and Conditions</label><textarea id="terms" rows="12"></textarea>
+    <label>Disclaimer</label><textarea id="disclaimer" rows="10"></textarea>
+    <button onclick="saveConfig('legal')">💾 Save Legal Pages</button>
+    <button class="ghost" onclick="resetLegal()">↩ Default text wapas bharen</button>
+    <div id="legalStatus" class="status"></div>
+  </section>
+
+  <section class="card" id="sec-status"><h2><span class="ic">📊</span>App Status</h2><div id="status">Loading…</div></section>
+  <div class="foot">APlusPaperGen by Shami Academy — Admin Panel</div>
 </main>
 <script>
+
 const FB_KEY='AIzaSyDPwJL1g4LDm2lINYUooTQ_HX7PlJ1Ytl8',FB_PROJ='paper-generator-c5975';
 let oToken=localStorage.getItem('pgOwnerToken')||'';
 const $=id=>document.getElementById(id);
@@ -126,7 +257,7 @@ async function ownerLogin(){
       oMsg('⚠️ Login ho gaya, lekin ye Gmail Firebase mein abhi VERIFY nahi hai.\nVerification email bhej di hai: '+email+'\nGmail inbox (aur Spam) mein link dabayen, phir yahan dobara Login karen.\nNote: Gmail account ka apna verified hona alag hai — Firebase wali verification email ka link dabana zaroori hai, warna naye Firestore Rules owner ko ijazat nahi denge.','warn');
       return;
     }
-    oToken=auth.idToken;localStorage.setItem('pgOwnerToken',oToken);localStorage.setItem('pgOwnerGmail',email);
+    oToken=auth.idToken;localStorage.setItem('pgOwnerToken',oToken);if(typeof setPill=='function')setTimeout(()=>setPill(true),0);localStorage.setItem('pgOwnerGmail',email);
     oMsg('✅ Login ho gaya: '+email+'\n⏳ Ab Firestore ijazat (Rules) check ho rahi hai…','ok');
     const code=await loadBuyers();loadConfig();
     if(code==403){
@@ -159,16 +290,26 @@ async function loadBuyers(){
   try{r=await fetch(fsUrl('')+'?pageSize=200',{headers:{Authorization:'Bearer '+oToken}})}
   catch(e){$('list').innerHTML='<small>List nahi aayi — Internet check karen</small>';return -1}
   if(!r.ok){
-    if(r.status==401){oToken='';localStorage.removeItem('pgOwnerToken')}
+    if(r.status==401){oToken='';localStorage.removeItem('pgOwnerToken');if(typeof setPill=='function')setPill(false)}
     $('list').innerHTML='<small>List nahi aayi ('+r.status+') — '+(r.status==403?'Firestore Rules mein owner Gmail check karen (oopar Login wala message parhen)':'dobara Owner Login karen')+'</small>';
     return r.status;
   }
   const d=await r.json(),docs=d.documents||[];
-  $('list').innerHTML=docs.length?docs.map(doc=>{
+  const today=new Date().toISOString().slice(0,10);
+  let active=0;
+  const cards=docs.map(doc=>{
     const g=decodeURIComponent(doc.name.split('/').pop()),f=doc.fields||{};
     const v=k=>f[k]&&f[k].stringValue||'';
-    return `<p><b>${g}</b><br>${v('package')} • ${v('plan')}<br><small>Expiry: ${v('expiry')} • Device: ${v('device')?'bandha hua':'abhi nahi'}</small> <button style="width:auto;padding:4px 12px" onclick="del('${g}')">Delete</button> <button style="width:auto;padding:4px 12px" onclick="resetDevice('${g}')">Device Reset</button></p>`;
-  }).join(''):'<small>ابھی کوئی buyer register نہیں</small>';
+    const exp=v('expiry'),isAct=exp&&exp>=today;if(isAct)active++;
+    return `<div class="buyer" data-gmail="${g.toLowerCase()}"><div class="em">👤 ${g}</div>
+    <div class="meta"><span class="badge">${v('package')}</span> <span class="badge">${v('plan')}</span>
+    <span class="badge ${isAct?'act':'exp'}">${isAct?'Active':'Expired'}</span><br>
+    Expiry: <b>${exp||'—'}</b><br>Device: ${v('device')?'bandha hua 🔒':'abhi nahi'}</div>
+    <div class="acts"><button class="rst" onclick="resetDevice('${g}')">Device Reset</button><button class="del" onclick="del('${g}')">Delete</button></div></div>`;
+  }).join('');
+  $('list').innerHTML=docs.length?'<div class="buyers">'+cards+'</div>':'<p><small>ابھی کوئی buyer register نہیں</small></p>';
+  $('statBuyers').textContent=docs.length;$('statActive').textContent=active;
+  if(typeof filterBuyers=='function')filterBuyers();
   return 200;
 }
 async function del(g){if(!confirm(g+' ka premium band kar dun?'))return;
@@ -196,6 +337,7 @@ function fillConfig(){
   $('announcementOn').checked=!!CFG.announcementOn;$('maintenance').checked=!!CFG.maintenance;
   const test=Object.keys(TEST_ADS).every(k=>CFG[k]==TEST_ADS[k]);
   $('adStatus').textContent=test?'ابھی Google TEST IDs لگے ہیں — ان سے کمائی نہیں ہوتی۔ اپنی IDs paste کر کے Save کریں۔':'آپ کی اپنی Ad IDs محفوظ ہیں۔';
+  const sa=document.getElementById('statAds');if(sa)sa.textContent=test?'TEST':'Live';
 }
 async function loadConfig(){
   fillConfig();
@@ -244,7 +386,21 @@ if(oToken)oMsg('ℹ️ Pehle se login token maujood hai ('+(localStorage.getItem
 loadBuyers();
 loadConfig();
 fetch('https://raw.githubusercontent.com/Ahtsham25/paper-generator/main/question-bank.json',{cache:'no-store'})
-.then(r=>r.json()).then(b=>{document.getElementById('status').innerHTML=
-`Total Questions: <b>${b.length.toLocaleString()}</b><br>Class 9: ${b.filter(q=>q.class=='9').length.toLocaleString()}<br>Class 10: ${b.filter(q=>q.class=='10').length.toLocaleString()}<br>Class 11: ${b.filter(q=>q.class=='11').length.toLocaleString()}<br>Class 12: ${b.filter(q=>q.class=='12').length.toLocaleString()}`})
+.then(r=>r.json()).then(b=>{
+  document.getElementById('statQuestions').textContent=b.length.toLocaleString();
+  document.getElementById('status').innerHTML='<div class="statgrid">'+
+  `<div><b>${b.length.toLocaleString()}</b><span>Total Questions</span></div>`+
+  ['9','10','11','12'].map(c=>`<div><b>${b.filter(q=>q.class==c).length.toLocaleString()}</b><span>Class ${c}</span></div>`).join('')+'</div>'})
 .catch(()=>document.getElementById('status').textContent='Internet nahi hai');
-</script></body></html>
+
+</script>
+<script>
+function filterBuyers(){const q=document.getElementById('buyerSearch').value.trim().toLowerCase();
+  document.querySelectorAll('.buyer').forEach(el=>{el.style.display=!q||el.dataset.gmail.includes(q)?'':'none'})}
+function setPill(on){const p=document.getElementById('loginPill');if(!p)return;
+  p.className='pill'+(on?' on':'');
+  document.getElementById('loginPillTxt').textContent=on?('Login: '+(localStorage.getItem('pgOwnerGmail')||'owner')):'Login nahi hai';}
+setPill(!!localStorage.getItem('pgOwnerToken'));
+document.getElementById('opass').addEventListener('keydown',e=>{if(e.key==='Enter')ownerLogin()});
+</script>
+</body></html>
