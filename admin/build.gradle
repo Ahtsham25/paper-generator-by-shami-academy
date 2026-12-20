@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 
 android {
     namespace 'com.papergenerator.admin'
-    compileSdk 36
+    compileSdk 37
     defaultConfig {
         applicationId 'com.papergenerator.admin'
         minSdk 24
