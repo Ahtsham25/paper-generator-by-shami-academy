@@ -60,3 +60,9 @@ jobs:
         with:
           name: paper-generator-aab
           path: app/build/outputs/bundle/release/*.aab
+
+      - name: Upload Admin APK (owner only, do not publish)
+        uses: actions/upload-artifact@v4
+        with:
+          name: pg-admin-apk
+          path: admin/build/outputs/apk/debug/*.apk
