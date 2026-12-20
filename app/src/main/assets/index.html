@@ -290,7 +290,6 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 <a onclick="showPage('search')">🔎 Search Questions</a>
 <a onclick="enableNotifications()">🔔 Notifications</a>
 <a id="shareLink" onclick="shareApp()">↗️ Share App</a>
-<a id="drawerAdmin" href="admin.html">🛠 Admin Panel</a>
 </nav>
 <div id="pageModal" onclick="if(event.target==this)closePage()">
 <div id="pageBox"><div id="pageContent"></div>
@@ -460,7 +459,7 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 </div>
 <footer id="siteFooter"><div class="fBrand" id="footerBrand">APlusPaperGen by Shami Academy</div>
 <div id="footerTag">Classes 9–12</div>
-<div><a onclick="showPage('about')">About Us</a>•<a onclick="showPage('privacy')">Privacy Policy</a>•<a onclick="showPage('terms')">Terms and Conditions</a>•<a onclick="showPage('disclaimer')">Disclaimer</a>•<a onclick="showPage('contact')">Contact Us</a>•<a href="admin.html">Admin Panel</a></div>
+<div><a onclick="showPage('about')">About Us</a>•<a onclick="showPage('privacy')">Privacy Policy</a>•<a onclick="showPage('terms')">Terms and Conditions</a>•<a onclick="showPage('disclaimer')">Disclaimer</a>•<a onclick="showPage('contact')">Contact Us</a></div>
 <div><small>© 2026 <span id="footerCopy">APlusPaperGen by Shami Academy</span>.</small></div></footer>
 <nav id="bottomNav">
 <a class="sel" onclick="navGo(this,'home')"><span>🏠</span>Home</a>
@@ -495,7 +494,7 @@ function playClean(t){return String(t)
 if(PLAY_MODE){const _alert=window.alert;window.alert=m=>_alert(playClean(m));const _confirm=window.confirm;window.confirm=m=>_confirm(playClean(m))}
 function applyPlayMode(){
   if(!PLAY_MODE)return;
-  ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','drawerAdmin','webNav'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+  ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','webNav'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
   ['siteFooter','esCardTag'].forEach(id=>{const e=document.getElementById(id);if(e)e.remove()});
   const t=document.getElementById('premTitle');if(t)t.textContent='👑 Premium Login';
   const i=document.getElementById('premIntro');if(i)i.innerHTML='';
