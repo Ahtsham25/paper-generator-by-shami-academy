@@ -5,7 +5,7 @@ def hasSigning = keystoreFile != null && file(keystoreFile).exists()
 
 android {
     namespace 'com.papergenerator.app'
-    compileSdk 36
+    compileSdk 37
     defaultConfig {
         applicationId 'com.papergenerator.app'
         minSdk 24
