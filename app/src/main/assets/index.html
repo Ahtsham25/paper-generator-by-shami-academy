@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Paper Generator — PG</title>
+<title>APlusPaperGen by Shami Academy — Class 9–12 Paper Generator</title>
+<meta name="description" content="APlusPaperGen by Shami Academy: chapter-wise Urdu, English and bilingual test papers for Classes 9–12, board pattern papers, past papers, model papers and E-Sheets for teachers.">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#071c3a">
 <style>
@@ -198,7 +199,7 @@ table.paperTable th{background:#e8e8e8;font-weight:800;text-align:center}
 #paper.pdfCapture .esPageMarker{display:none!important}
 #paper.pdfCapture .esPageWrap{height:1123px!important;margin:0;box-shadow:none}
 #paper.pdfCapture .esPage{transform:none!important}
-@page{size:A4;margin:10mm}@page landscape{size:A4 landscape;margin:8mm}@media print{header,#tray,main>.step,#splash,#bottomNav,#bannerAd{display:none!important}body{background:#fff}main{padding:0}#paperWrap{display:block!important;margin:0}#paper{box-shadow:none;width:auto!important;min-height:auto!important;height:auto!important;overflow:visible!important;padding:0}#paper .q{page-break-inside:avoid}#paper h3{page-break-after:avoid}#paper table{page-break-inside:auto}#paper tr{page-break-inside:avoid}}
+@page{size:A4;margin:10mm}@page landscape{size:A4 landscape;margin:8mm}@media print{header,#tray,main>.step,#splash,#bottomNav,#bannerAd,#siteFooter{display:none!important}body{background:#fff}main{padding:0}#paperWrap{display:block!important;margin:0}#paper{box-shadow:none;width:auto!important;min-height:auto!important;height:auto!important;overflow:visible!important;padding:0}#paper .q{page-break-inside:avoid}#paper h3{page-break-after:avoid}#paper table{page-break-inside:auto}#paper tr{page-break-inside:avoid}}
 @page{size:A4;margin:10mm}@page landscape{size:A4 landscape;margin:8mm}
 #bottomNav{position:fixed;bottom:0;left:0;right:0;height:62px;background:#04122a;border-top:2px solid #d4af37;display:flex;z-index:65}
 #bottomNav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#cfe0f2;text-decoration:none;font-size:12px;cursor:pointer}
@@ -228,6 +229,10 @@ body{padding-bottom:128px}
 #pageBox{background:#fff;color:#16233a;max-width:720px;width:100%;max-height:88vh;overflow:auto;border-radius:18px;padding:26px;line-height:1.75;animation:rise .4s both}
 #pageBox h2{font-family:Georgia,serif;color:#071c3a;margin-top:0}
 #pageBox a{color:#0b6e2f;font-weight:700}
+#pageBox h3{font-family:Georgia,serif;color:#071c3a;margin:22px 0 6px}#pageBox .legalBrand{font-family:Georgia,serif;font-weight:800;color:#8a6d1f;letter-spacing:.4px;margin:0 0 4px}#pageBox .legalBrand span{color:#445;font-weight:600}
+#webNav{display:none;gap:6px;align-items:center}#webNav a{color:#eaf2ff;text-decoration:none;font-weight:700;padding:9px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}#webNav a:hover{background:rgba(212,175,55,.18);color:#f3d98a}
+#siteFooter{max-width:1180px;margin:26px auto 92px;padding:24px 20px;border-top:1px solid rgba(212,175,55,.4);text-align:center;color:#cfe0f2;line-height:1.7}#siteFooter .fBrand{font-family:Georgia,serif;font-size:21px;color:#f3d98a;font-weight:800}#siteFooter a{color:#eaf2ff;font-weight:700;text-decoration:none;margin:0 7px;cursor:pointer}#siteFooter a:hover{color:#f3d98a;text-decoration:underline}
+@media(min-width:1024px){#webNav{display:flex}body.webMode #bottomNav{display:none}body.webMode #siteFooter{margin-bottom:28px}#pageBox{max-width:860px}}
 #pastViewer{position:fixed;inset:0;z-index:96;display:none;flex-direction:column;background:#04122a}
 #pastViewer.open{display:flex}
 #pvHead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid #d4af37;background:rgba(4,18,42,.97)}
@@ -253,9 +258,10 @@ body{padding-bottom:128px}
 </style><!-- KaTeX + html2pdf lazy-load hote hain, sirf zaroorat par -->
 </head><body>
 <div id="splash"><img src="logo.png" alt="PG">
-<h1>PAPER GENERATOR</h1><p>Question • Create • Print</p><p style="color:#d4af37;font-family:Georgia,serif;letter-spacing:1px;margin-top:8px">A Project by Shami Academy</p><div class="bar"><i></i></div></div>
+<h1 id="splashTitle">PAPER GENERATOR</h1><p>Question • Create • Print</p><p id="splashBrand" style="color:#d4af37;font-family:Georgia,serif;letter-spacing:1px;margin-top:8px">A Project by Shami Academy</p><div class="bar"><i></i></div></div>
 <header><img src="logo.png" alt="PG">
-<div><h1>Paper Generator</h1><small id="count"></small></div>
+<div><h1 id="headerTitle">Paper Generator</h1><small id="count"></small></div>
+<nav id="webNav"><a onclick="navGo(document.querySelectorAll('#bottomNav a')[0],'home')">Home</a><a onclick="navGo(document.querySelectorAll('#bottomNav a')[1],'past')">Past Papers</a><a onclick="navGo(document.querySelectorAll('#bottomNav a')[2],'saved')">Saved Papers</a><a onclick="navGo(document.querySelectorAll('#bottomNav a')[3],'premium')">Premium</a><a onclick="showPage('contact')">Contact</a></nav>
 <button id="menuBtn" onclick="toggleMenu(true)">☰</button></header>
 <div id="announce"></div>
 <div id="premiumBar"></div>
@@ -263,13 +269,14 @@ body{padding-bottom:128px}
 <div id="overlay" onclick="toggleMenu(false)"></div>
 <nav id="drawer">
 <img src="logo.png" alt="PG">
-<h2 style="font-family:Georgia,serif;color:#f3d98a;margin:12px 0 4px">Paper Generator</h2>
-<div style="color:#bcd;margin-bottom:12px">Classes 9–12 • Urdu + English</div>
+<h2 id="drawerTitle" style="font-family:Georgia,serif;color:#f3d98a;margin:12px 0 4px">Paper Generator</h2>
+<div id="drawerSub" style="color:#bcd;margin-bottom:12px">Classes 9–12 • Urdu + English</div>
 <a onclick="toggleMenu(false,true);navGo(document.querySelectorAll('#bottomNav a')[0],'home')">🏠 Home</a>
 <a onclick="showPage('about')">ℹ️ About Us</a>
 <a onclick="showPage('how')">📖 How to Use</a>
 <a onclick="showPage('privacy')">🔒 Privacy Policy</a>
-<a onclick="showPage('terms')">📜 Terms of Use</a>
+<a onclick="showPage('terms')">📜 Terms and Conditions</a>
+<a onclick="showPage('disclaimer')">⚖️ Disclaimer</a>
 <a onclick="showPage('contact')">📞 Contact Us</a>
 <a id="drawerWa" href="https://wa.me/923087179003" target="_blank">💬 WhatsApp Us</a>
 <a onclick="toggleMenu(false,true);navGo(document.querySelectorAll('#bottomNav a')[1],'past')">📄 Past Papers 2026</a>
@@ -280,7 +287,7 @@ body{padding-bottom:128px}
 <a onclick="toggleMenu(false,true);openESheet()">🫧 E-Sheet Maker</a>
 <a onclick="showPage('search')">🔎 Search Questions</a>
 <a onclick="enableNotifications()">🔔 Notifications On Karen</a>
-<a onclick="shareApp()">↗️ Share App</a>
+<a id="shareLink" onclick="shareApp()">↗️ Share App</a>
 </nav>
 <div id="pageModal" onclick="if(event.target==this)closePage()">
 <div id="pageBox"><div id="pageContent"></div>
@@ -448,6 +455,10 @@ body{padding-bottom:128px}
 <button onclick="sharePaperWhatsApp()" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">💬 WhatsApp Par Paper PDF Bhejen</button>
 <div id="paperWrap"><div id="paper" class="a4"></div></div>
 </div>
+<footer id="siteFooter"><div class="fBrand" id="footerBrand">Paper Generator by Shami Academy</div>
+<div id="footerTag">Chapter-wise papers for Classes 9–12 • Urdu + English</div>
+<div><a onclick="showPage('about')">About Us</a>•<a onclick="showPage('privacy')">Privacy Policy</a>•<a onclick="showPage('terms')">Terms and Conditions</a>•<a onclick="showPage('disclaimer')">Disclaimer</a>•<a onclick="showPage('contact')">Contact Us</a></div>
+<div><small>© 2026 <span id="footerCopy">Paper Generator by Shami Academy</span>. Independent educational service — not affiliated with any board or government authority.</small></div></footer>
 <nav id="bottomNav">
 <a class="sel" onclick="navGo(this,'home')"><span>🏠</span>Home</a>
 <a onclick="navGo(this,'past')"><span>📄</span>Past Papers</a>
@@ -474,6 +485,7 @@ const MANIFEST={"version": "e98d697dc606", "total": 63685, "classes": {"10": {"t
 // APK mein native bridge hota hai = Play Mode: qeematein/Buy/WhatsApp
 // purchase hints nahi, sirf Premium login + ads. Website par purchase.
 const PLAY_MODE=!!(window.AndroidAds||window.AndroidDevice);
+const BRAND=PLAY_MODE?'Paper Generator by Shami Academy':'APlusPaperGen by Shami Academy';
 const ACADEMY_SITE='https://ahtsham25.github.io/paper-generator/';
 function playClean(t){return String(t)
  .replace(/WhatsApp par rabta karen/g,'مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں')
@@ -488,12 +500,29 @@ function playClean(t){return String(t)
 if(PLAY_MODE){const _alert=window.alert;window.alert=m=>_alert(playClean(m))}
 function applyPlayMode(){
   if(!PLAY_MODE)return;
-  ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+  ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','webNav'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
   const t=document.getElementById('premTitle');if(t)t.textContent='👑 Premium Login';
   const i=document.getElementById('premIntro');if(i)i.innerHTML='Premium account ho to apne <b>Gmail aur password</b> se login karen — saare chapters unlock ho jayenge aur koi ad nahi aayega.';
   const n=document.getElementById('premNote');if(n)n.innerHTML='<small>Login ke baad aapka premium plan aapke Gmail account se juda rahega.</small><br><span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><br><a href="'+ACADEMY_SITE+'" target="_blank" style="color:#f3d98a;font-weight:700">Paper Generator by Shami Academy</a>';
   const g=document.getElementById('esPremiumGate');if(g)g.innerHTML='<b>🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.</b><br>Mazeed E-Sheets ke liye Premium login karen — Premium mein E-Sheets unlimited hain aur koi ad nahi.<br><button class="alt" style="margin-top:10px" onclick="navGo(document.querySelectorAll(\'#bottomNav a\')[3],\'premium\')">👑 Premium Login</button>';
   document.querySelectorAll('a[href*="wa.me/923"]').forEach(a=>{a.href=ACADEMY_SITE;a.textContent='🌐 ہماری ویب سائٹ'});
+}
+function applyWebMode(){
+  document.body.classList.toggle('webMode',!PLAY_MODE);
+  document.body.classList.toggle('playMode',PLAY_MODE);
+  if(PLAY_MODE)return;
+  document.title='APlusPaperGen by Shami Academy — Class 9–12 Paper Generator';
+  const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
+  set('splashTitle','APlusPaperGen');set('splashBrand','by Shami Academy');
+  set('headerTitle','APlusPaperGen');set('drawerTitle','APlusPaperGen');
+  set('drawerSub','by Shami Academy • Classes 9–12 • Urdu + English');
+  set('shareLink','↗️ Share Website');set('footerBrand','APlusPaperGen by Shami Academy');
+  set('footerCopy','APlusPaperGen by Shami Academy');
+  set('footerTag','Chapter-wise Urdu, English and bilingual papers for Classes 9–12 — for teachers, schools and academies.');
+  const mm=document.getElementById('maintMsg');if(mm)mm.textContent='Website ki behtari ke liye kuch dair band hai. Jald wapas aayegi, In Sha Allah.';
+  const pi=document.getElementById('premIntro');if(pi)pi.innerHTML='Har package ki qeemat alag hai. Premium mein us package ki classes ke <b>saare chapters unlock</b> ho jayenge. <b>Is website par koi ad nahi hai.</b> Package aur plan select karke apna Gmail likhen, phir <b>Buy</b> dabayen — payment aur activation WhatsApp par hoga.';
+  const pn=document.getElementById('premNote');if(pn)pn.innerHTML='<small>Buy dabane se WhatsApp khulega. Payment verify hone ke baad Premium aapke Gmail par activate kar diya jayega; phir isi Gmail aur password se login karen. Premium ek device/browser par chalta hai. Refund aur device-reset ki tafseel Terms and Conditions mein hai.</small>';
+  const g=document.getElementById('esPremiumGate');if(g)g.innerHTML='<b>🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.</b><br>Mazeed E-Sheets ke liye Premium khariden — Premium mein E-Sheets unlimited hain.<br><button class="alt" style="margin-top:10px" onclick="navGo(document.querySelectorAll(\'#bottomNav a\')[3],\'premium\')">👑 Premium Dekhen / Khariden</button>';
 }
 function goPremium(){navGo(document.querySelectorAll('#bottomNav a')[3],'premium')}
 let BANK=[];               // sirf loaded subjects ke sawal
@@ -793,11 +822,11 @@ function renderPremiumUI(){
     const html='👑 <b>Premium Active Hai!</b><br>Package: <b>'+esc(info.pkg)+'</b>'
       +(info.expLabel?' • Expiry: <b>'+esc(info.expLabel)+'</b>':'')
       +(info.days!=null?'<br><span class="days">⏳ '+info.days+' din baaki hain</span>':'')
-      +'<br><small>Saare chapters unlock hain • Koi ad nahi aayega</small>';
+      +'<br><small>Saare chapters unlock hain'+(PLAY_MODE?' • Koi ad nahi aayega':'')+'</small>';
     if(bar){bar.innerHTML=html;bar.style.display='block'}
     if(top){top.innerHTML=html;top.style.display='block'}
     const ls=$('loginStatus');
-    if(ls&&!ls.textContent.includes('doosre mobile'))ls.textContent='👑 Premium active hai! Package: '+info.pkg+(info.expLabel?' — Expiry: '+info.expLabel:'')+(info.days!=null?' — '+info.days+' din baaki hain':'')+'. Saare chapters unlock, aur koi ad nahi aayega.';
+    if(ls&&!ls.textContent.includes('doosre mobile'))ls.textContent='👑 Premium active hai! Package: '+info.pkg+(info.expLabel?' — Expiry: '+info.expLabel:'')+(info.days!=null?' — '+info.days+' din baaki hain':'')+'. Saare chapters unlock hain'+(PLAY_MODE?', aur koi ad nahi aayega':'')+'.';
   }else{
     if(bar)bar.style.display='none';
     if(top)top.style.display='none';
@@ -853,6 +882,7 @@ function requestBoardUnlock(){
     alert('Board Pattern Paper Premium feature hai aur ye class aapke Premium package mein shamil nahi hai. Is class ke liye Premium package upgrade karen — WhatsApp par rabta karen.');
     return;
   }
+  if(!PLAY_MODE){if(confirm('🔒 Board Pattern Paper poori book (saare chapters) se banta hai, is liye Premium feature hai.\n\nOK = Premium plans dekhen\nCancel = Wapas'))navGo(document.querySelectorAll('#bottomNav a')[3],'premium');return}
   if(confirm('🔒 Board Pattern Paper poori book (saare chapters) se banta hai, is liye free nahi hai.\n\nPremium lein to baghair ad ke saare chapters + Board Pattern unlock ho jayega. Ya ek rewarded ad dekh kar is subject ka Board Pattern is session ke liye unlock karen.\n\nOK = Ad dekh kar unlock karen\nCancel = Premium dekhen')){
     pendingChapter=-1;pendingBoardKey=selClass+'|'+selSubject;startRewardAd();
   }else{
@@ -870,7 +900,7 @@ function pickAllChapters(){
     else selChapters.add(q.chapter_no);
   });
   refreshChapters();
-  if(lockedCount)alert(lockedCount+' chapters locked hain — ad dekh kar ya Premium se unlock karen. Baaki select ho gaye hain.');
+  if(lockedCount)alert(lockedCount+' chapters locked hain — '+(PLAY_MODE?'ad dekh kar ya Premium se unlock karen.':'Premium se unlock karen.')+' Baaki select ho gaye hain.');
 }
 function continueChapters(){
   [...selChapters].forEach(no=>{if(!chapterUnlocked(selClass,selSubject,no))selChapters.delete(no)});
@@ -907,7 +937,7 @@ function togglePick(id){
   if(picked.has(id))picked.delete(id);
   else{
     const q=findQ(id);
-    if(q&&!questionUnlocked(q)){alert('🔒 Ye sawal locked chapter ka hai — pehle chapter ad dekh kar ya Premium se unlock karen.');return}
+    if(q&&!questionUnlocked(q)){alert('🔒 Ye sawal locked chapter ka hai — pehle chapter '+(PLAY_MODE?'ad dekh kar ya Premium se':'Premium se')+' unlock karen.');return}
     if(q)picked.set(id,q);
   }
   boardSections=null;
@@ -968,10 +998,10 @@ function bsQuestion(q,label,marks,rtl){
 }
 function bsHeadHtml(marks){
   const inst=($('inst').value||'').trim();
-  const web=(($('instWeb')||{}).value||'').trim()||(inst?'Paper Generator by Shami Academy':'A Project by Shami Academy');
+  const web=(($('instWeb')||{}).value||'').trim()||BRAND;
   const ord={'9':'9TH','10':'10TH','11':'11TH','12':'12TH'}[String(selClass)]||String(selClass||'');
   const logo=(typeof logoData!=='undefined'&&logoData)?`<img class="bsLogo" src="${logoData}" alt="">`:'';
-  let h=`<div class="bsHead">${logo}<div class="bsHeadMid"><div class="bsInst">${esc(inst||'Paper Generator')}</div><div class="bsWeb">${esc(web)}</div></div>${logo?'<div class="bsSpacer"></div>':''}</div>`;
+  let h=`<div class="bsHead">${logo}<div class="bsHeadMid"><div class="bsInst">${esc(inst||BRAND)}</div><div class="bsWeb">${esc(web)}</div></div>${logo?'<div class="bsSpacer"></div>':''}</div>`;
   h+=`<div class="bsBar"><span>CLASS: ${esc(ord)} CLASS</span><span>SUBJECT: ${esc((selSubject||'').toUpperCase())}</span><span>TIME: ${esc(($('time').value||'').toUpperCase())}</span><span>MARKS: ${fmtMarks(marks)}</span></div>`;
   const stu=[['Name',$('stuName').value],['Class',$('stuClass').value],['Roll No',$('stuRoll').value],['Date',$('pdate').value]].filter(x=>String(x[1]||'').trim());
   if(stu.length)h+='<div class="bsStu">'+stu.map(x=>`<span>${x[0]}: ${esc(x[1])}</span>`).join('')+'</div>';
@@ -1057,7 +1087,7 @@ function generate(){
     const lockedQs=qs.filter(q=>!questionUnlocked(q));
     if(lockedQs.length){
       lockedQs.forEach(q=>picked.delete(q.id));updateTray();
-      alert('🔒 '+lockedQs.length+' sawal locked chapters ke thay, woh paper se hata diye gaye hain. Chapter ad dekh kar ya Premium se unlock karen, phir dobara pick karen.');
+      alert('🔒 '+lockedQs.length+' sawal locked chapters ke thay, woh paper se hata diye gaye hain. Chapter '+(PLAY_MODE?'ad dekh kar ya Premium se':'Premium se')+' unlock karen, phir dobara pick karen.');
       return false;
     }
   }
@@ -1106,11 +1136,11 @@ function generate(){
   const paper=$('paper');
   paper.className='a4'+(rtl?' rtl':'')+(ver=='landscape'?' landscape':'')+(ver=='board'?' boardStyle':'');
   paper.style.fontSize=fs+'px';
-  const head=ver=='board'?bsHeadHtml(marks):`<h2>${esc($('inst').value||'Paper Generator')}</h2>
+  const head=ver=='board'?bsHeadHtml(marks):`<h2>${esc($('inst').value||BRAND)}</h2>
   <h2>Class ${selClass} — ${esc(selSubject)} (${esc($('medium').value)} Medium)</h2>
   <div class="meta"><span>Total Marks: ${marks}</span><span>Time: ${esc($('time').value)}</span><span>Date: ${$('pdate').value||''}</span></div>
   <div class="meta" style="border-top:1px solid #999;padding-top:6px"><span>Name: ${esc($('stuName').value)||'________________'}</span><span>Class: ${esc($('stuClass').value)||'________'}</span><span>Roll No: ${esc($('stuRoll').value)||'________'}</span></div>`;
-  const full=head+body+(ver=='board'?'':'<div style="text-align:right;font-size:10px;color:#888;margin-top:14px">Paper Generator by Shami Academy</div>');
+  const full=head+body+(ver=='board'?'':'<div style="text-align:right;font-size:10px;color:#888;margin-top:14px">'+BRAND+'</div>');
   paper.innerHTML=ver=='landscape'
     ? '<div class="twoCol">'+full+'</div><div class="cutLine"></div><div class="twoCol">'+full+'</div>'
     : full;
@@ -1284,10 +1314,99 @@ terms:`<h2>Terms of Use</h2>
 <p><b>Liability:</b> The app is provided as-is, without warranty. The developer is not responsible for printing errors, syllabus/pattern changes by boards, or losses from relying on generated papers.</p>
 <p><b>Changes:</b> We may update these terms, prices and features; continued use means you accept the updated terms.</p>
 <p><b>Contact:</b> WhatsApp <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p>`,
+disclaimer:`<div class="legal"><h2>Disclaimer</h2>
+<p><i>Last updated: 20 December 2026</i></p>
+<p><b>Paper Generator by Shami Academy</b> is an independent educational app for teachers and adult users. It is <b>not affiliated with, authorised by, sponsored by or endorsed by</b> PECTAA, the Punjab Curriculum and Textbook Board, any Board of Intermediate and Secondary Education (BISE), a government department, or any textbook publisher. Board, authority, book and subject names are used only to identify the relevant class, syllabus or examination pattern.</p>
+<p>Syllabus, pairing schemes, smart syllabus deletions and paper patterns can change through official notifications. Please verify current information from the relevant board or authority and prescribed textbook before official examination use.</p>
+<p>We try to keep questions and documents accurate, but do not guarantee that all content is complete, current or error-free. Teachers should review generated papers and E-Sheets before printing or giving them to students. Using the app does not guarantee examination marks or results.</p>
+<p>To the extent permitted by law, the developer is not responsible for losses arising from reliance on app content, syllabus or pattern changes, printing mistakes, or service interruptions.</p></div>`,
 contact:`<h2>Contact Us</h2>
 <p>We would love to hear from you — suggestions, new subjects, chapter requests, or Premium.</p>
 <p><b>WhatsApp:</b> <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p>
 <p>Tap the number to chat with us on WhatsApp.</p>`};
+const WEB_PAGES={
+about:`<div class="legal"><p class="legalBrand">APlusPaperGen <span>by Shami Academy</span></p><h2>About Us</h2>
+<p><b>APlusPaperGen by Shami Academy</b> is a website for teachers, tutors, schools and academies in Pakistan. It helps you create chapter-wise test papers for Classes 9, 10, 11 and 12 in Urdu medium, English medium, or bilingual format — on mobile or computer.</p>
+<p>Features include named chapters for every subject, Pick &amp; Drop question selection, MCQ / Short / Long / Quick Check sections, live marks counter, institute name and logo, A4 paper versions including Board Style and Landscape Double, Board Pattern papers, free Past Papers, Pairing Scheme, Smart Syllabus, Model Papers, PECTAA Provided Test Series, and an E-Sheet Maker.</p>
+<p>The first chapter of each subject is free. Premium packages unlock the remaining chapters of Matric (9+10) and/or Inter (11+12) and can be bought through WhatsApp.</p>
+<p><b>WhatsApp:</b> <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p></div>`,
+how:`<div class="legal"><p class="legalBrand">APlusPaperGen <span>by Shami Academy</span></p><h2>How to Use</h2>
+<ol><li>Select your <b>Class</b> (9, 10, 11 or 12).</li>
+<li>Select the <b>Subject</b>.</li>
+<li>Choose <b>Urdu, English or Bilingual</b> medium, then select chapters. The first chapter is free; locked chapters open with the relevant Premium package.</li>
+<li>Open the <b>MCQ, Short, Long or Quick Check</b> section and <b>Pick</b> questions, or use Auto Pick. Total marks update live.</li>
+<li>Write your institute name, choose the paper version and font size, then <b>Generate A4 Paper</b> and Print or Save PDF.</li>
+<li><b>Board Pattern Paper</b> is made from the full book and requires Premium for that class.</li>
+<li>To buy Premium, open the <b>Premium</b> page, select Matric and/or Inter and a plan, enter your Gmail, and tap <b>Buy</b> to complete payment and activation through WhatsApp.</li></ol></div>`,
+privacy:`<div class="legal"><p class="legalBrand">APlusPaperGen <span>by Shami Academy</span></p><h2>Privacy Policy</h2>
+<p><i>Last updated: 20 December 2026</i></p>
+<p>This Privacy Policy explains how <b>APlusPaperGen by Shami Academy</b> (the "Website", "we", "us") handles information when teachers and other adult users visit the Website, create papers, contact us, or buy and use a Premium package. The Website is made for <b>teachers, tutors, schools, academies and other adult users</b>; it is not directed at children.</p>
+<h3>1. Information we collect</h3>
+<p><b>Free use:</b> You can browse the Website and use the free first chapter of each subject without creating an account. We do not ask for your name or contact details for free use.</p>
+<p><b>Premium account:</b> When you buy Premium, we collect your <b>Gmail address</b> and create or use a login through <b>Google Firebase Authentication</b>. In <b>Google Firestore</b> we store your Premium package, plan, activation and expiry dates, account status, and a device/browser binding identifier so the subscription can be verified and used on one device at a time. Your password is handled by Firebase Authentication; we do not see or store your plain-text password.</p>
+<p><b>Purchase and support messages:</b> Premium is sold through WhatsApp. If you message us, you may voluntarily share your name, Gmail address, selected package, payment proof and other details needed to verify payment, activate Premium, reset a device, or provide support. Please do not send passwords or unnecessary sensitive documents.</p>
+<p><b>Technical information:</b> Our hosting and service providers may automatically process technical data such as IP address, browser/device type, pages or files requested, date/time and error logs for security, delivery and troubleshooting.</p>
+<h3>2. No advertising on this Website</h3>
+<p>The Website does <b>not</b> use Google AdMob and does not show banner, interstitial, rewarded or app-open ads. We do not collect an Android advertising ID through this Website and we do not sell personal information.</p>
+<h3>3. Cookies and storage on your device</h3>
+<p>The Website uses browser storage (such as local storage and IndexedDB) to remember institute name/logo, paper settings, saved papers, E-Sheet count, Premium login state and downloaded question/document data for faster and offline use. This information stays in your browser unless you choose to share a paper or contact us. You can clear it through your browser settings, but saved papers and preferences may be removed.</p>
+<h3>4. How we use information</h3>
+<p>We use information only to provide the Website and Premium service, verify and activate purchases, prevent account sharing and misuse, respond to support and device-reset requests, maintain security, improve content and features, and keep necessary purchase records.</p>
+<h3>5. Service providers and sharing</h3>
+<p>We use trusted providers to operate the Website, including <b>Google Firebase</b> for login and subscription records, website/file hosting providers for delivering pages and downloads, and <b>WhatsApp (Meta)</b> when you choose to contact or buy from us. These providers process information under their own privacy policies. We may disclose information if required by law or to protect our rights, users and service. We do not sell or rent personal information.</p>
+<h3>6. Retention</h3>
+<p>Premium account and purchase records are kept while the account is active and for a reasonable period afterwards for support, accounting, dispute handling and legal purposes. WhatsApp messages remain subject to your and our WhatsApp account settings. Browser-stored data remains until you clear it or it expires.</p>
+<h3>7. Your choices and data deletion</h3>
+<p>You may ask us to access, correct or delete your Premium account/purchase record by contacting us on WhatsApp at <a href="https://wa.me/923087179003" target="_blank">03087179003</a>. We may verify that the request comes from the account holder before acting. Deleting the account will end Premium access. You can clear Website data stored in your browser at any time through browser settings.</p>
+<h3>8. Children</h3>
+<p>The Website is intended for teachers and adults. It is not directed at children under 13, and a child should not buy Premium, create an account, or send payment information. A parent, guardian or teacher should supervise any educational use by a student.</p>
+<h3>9. Security</h3>
+<p>We use account-based access controls for Premium records and rely on established providers for authentication and hosting. No online service can guarantee complete security, so please use a strong, unique password and do not share your login.</p>
+<h3>10. Changes and contact</h3>
+<p>We may update this policy when the Website, Premium service or legal requirements change. The updated date will be shown above. For privacy questions or deletion requests, contact <b>APlusPaperGen by Shami Academy</b> on WhatsApp: <a href="https://wa.me/923087179003" target="_blank">03087179003</a>.</p></div>`,
+terms:`<div class="legal"><p class="legalBrand">APlusPaperGen <span>by Shami Academy</span></p><h2>Terms and Conditions</h2>
+<p><i>Last updated: 20 December 2026</i></p>
+<p>By accessing or using <b>APlusPaperGen by Shami Academy</b> (the "Website" or "Service"), you agree to these Terms and Conditions. The Service is provided for <b>teachers, tutors, schools, academies and other adult users</b> to prepare chapter-wise papers and related educational material for Classes 9 to 12.</p>
+<h3>1. Free access and locked content</h3>
+<p>The first chapter of each subject is available free where shown. Other chapters, Board Pattern papers and some features require an active Premium package for the relevant class. The Website does not unlock chapters through advertisements. We may change which material is free or Premium, but a paid package will not be reduced during its active period without a suitable alternative or remedy.</p>
+<h3>2. Premium packages and prices</h3>
+<p>Premium is offered in packages, currently <b>Matric (Classes 9+10)</b> and <b>Inter (Classes 11+12)</b>, which may be bought separately or together. Current prices shown on the Website are <b>Rs 500 for 1 month, Rs 1,000 for 3 months, or Rs 4,000 for 1 year per package</b>, unless a limited discount is displayed. Prices and offers may change for future purchases; the price confirmed with you on WhatsApp before payment is the price for that order.</p>
+<h3>3. Ordering, payment and activation</h3>
+<p>To buy, select your package and plan, enter the Gmail address to be activated, and use the Buy button to contact us on WhatsApp at <a href="https://wa.me/923087179003" target="_blank">03087179003</a>. We will confirm the total and the available payment method on WhatsApp. Premium is activated only after payment is received and verified. Please check your Gmail address carefully; activation on an incorrect address may delay the service. Keep your payment proof until activation is confirmed.</p>
+<h3>4. Account, device and expiry</h3>
+<p>Premium is linked to the buyer's Gmail account and may be used on <b>one device/browser at a time</b>. Do not share your login, sell access, or allow another institute or person to use your account. If you change your device, contact us for a device reset; we may verify the purchase before resetting. Access ends on the expiry date shown after login unless renewed. We may suspend or block an account used for sharing, fraud, chargeback abuse, or attempts to bypass locks.</p>
+<h3>5. Refunds and cancellations</h3>
+<p>If we cannot activate the package you paid for, you may choose activation as soon as reasonably possible or a refund of the amount paid for that unactivated package. Duplicate payments for the same order will be refunded or applied to renewal, as you choose. Once Premium has been activated and used, fees are generally <b>non-refundable</b>, including for change of mind, unused time, or buying the wrong package after activation. If a material Website failure prevents use of an active package for a substantial period and we cannot fix it, we may extend the period or refund the unused portion. Refund requests should be sent on WhatsApp with the Gmail address and payment proof; approved refunds are sent through a mutually workable method.</p>
+<h3>6. E-Sheets and Board Pattern</h3>
+<p>Free users may generate up to <b>5 E-Sheets in total</b> where this limit is shown; Premium users may generate E-Sheets without that limit during the active package. Board Pattern and Quarter/Half/75%/Full Book tests require the relevant Premium package. Generated papers and E-Sheets should be checked by the teacher before printing or examination use.</p>
+<h3>7. Acceptable use and intellectual property</h3>
+<p>You may use generated papers for your own teaching, institute tests, revision and examination preparation. You must not copy, extract, scrape, resell, publish or redistribute the question bank, Website content or downloads as a competing database or service, and you must not bypass locks, account checks or technical protections. Institute names and logos you upload remain yours; you are responsible for having the right to use them.</p>
+<h3>8. Educational content</h3>
+<p>We work to keep questions, pairing schemes, smart syllabus material, model papers, test series and past papers useful and up to date, but boards and authorities may change syllabus, patterns and notifications. Content may contain errors. Always verify important material against the current official board/PECTAA notification and textbook before official use. See our Disclaimer for more detail.</p>
+<h3>9. Availability and liability</h3>
+<p>The Service is provided on an "as available" basis. We may maintain, update, suspend or discontinue features, and internet, hosting, Firebase or WhatsApp interruptions may affect access. To the extent permitted by law, APlusPaperGen by Shami Academy is not liable for printing errors, examination decisions, lost profits, or indirect losses arising from use of the Website. Nothing in these Terms limits liability that cannot legally be limited.</p>
+<h3>10. Changes, law and contact</h3>
+<p>We may update these Terms, prices and features. Material changes will be shown on this page with a new date; continued use after an update means you accept the updated Terms. These Terms are governed by the laws of Pakistan. For questions, activation, device reset or refund requests, contact us on WhatsApp: <a href="https://wa.me/923087179003" target="_blank">03087179003</a>.</p></div>`,
+disclaimer:`<div class="legal"><p class="legalBrand">APlusPaperGen <span>by Shami Academy</span></p><h2>Disclaimer</h2>
+<p><i>Last updated: 20 December 2026</i></p>
+<h3>Independent educational service</h3>
+<p><b>APlusPaperGen by Shami Academy</b> is an independent educational Website for teachers and adult users. It is <b>not affiliated with, authorised by, sponsored by or endorsed by</b> PECTAA, the Punjab Curriculum and Textbook Board, any Board of Intermediate and Secondary Education (BISE), a government department, or any textbook publisher. Board, authority, book and subject names are used only to identify the relevant class, syllabus or examination pattern.</p>
+<h3>Verify official information</h3>
+<p>Syllabus, pairing schemes, smart syllabus deletions, paper patterns, dates and examination instructions can change through official notifications. Material on this Website is provided for teaching, practice and preparation and may not always match the latest official notification. Before an official examination or important test, verify the current syllabus, pairing scheme and pattern from the relevant board or authority and the prescribed textbook.</p>
+<h3>Accuracy of questions and documents</h3>
+<p>We try to provide accurate chapter-wise questions, past papers, model papers, test series and related documents, but we do not guarantee that every question, answer option, translation, formula, page or document is complete, current or error-free. Teachers should review generated papers, marks, medium, chapter selection and E-Sheets before printing or giving them to students. If you find an error, please report it on WhatsApp at <a href="https://wa.me/923087179003" target="_blank">03087179003</a> so it can be checked.</p>
+<h3>No guarantee of results</h3>
+<p>Using this Website, Premium packages, model papers or test series does not guarantee examination marks, board results, admission, employment or any other outcome. Results depend on teaching, preparation and the official examination.</p>
+<h3>External links and downloads</h3>
+<p>The Website may link to WhatsApp or other external services and may provide downloadable educational files. We are not responsible for the content, availability, privacy practices or terms of external services. Download and open files using your normal device security precautions.</p>
+<h3>Limitation</h3>
+<p>To the extent permitted by law, APlusPaperGen by Shami Academy is not responsible for losses arising from reliance on Website content, syllabus or pattern changes, printing mistakes, or interruptions to the Website or third-party services. This Disclaimer should be read with our Terms and Conditions and Privacy Policy.</p>
+<p><b>Contact:</b> WhatsApp <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p></div>`,
+contact:`<div class="legal"><p class="legalBrand">APlusPaperGen <span>by Shami Academy</span></p><h2>Contact Us</h2>
+<p>For Premium purchase or activation, device reset, refund requests, data deletion, content corrections, suggestions, or new subject/chapter requests, contact us on WhatsApp.</p>
+<p><b>WhatsApp:</b> <a href="https://wa.me/923087179003" target="_blank">03087179003</a></p>
+<p>Please include your Gmail address and package details for Premium support. Do not send your password.</p>
+<p><a href="privacy.html">Privacy Policy</a> • <a href="terms.html">Terms and Conditions</a> • <a href="disclaimer.html">Disclaimer</a></p></div>`};
 if(PLAY_MODE){Object.keys(PAGES).forEach(k=>{PAGES[k]=PAGES[k]
  .replace(/<a href="https:\/\/wa\.me\/[^"]*" target="_blank">[^<]*<\/a>/g,'<a href="'+ACADEMY_SITE+'" target="_blank">Paper Generator by Shami Academy</a>')
  .replace(/03087179003/g,'')
@@ -1304,14 +1423,12 @@ if(PLAY_MODE){Object.keys(PAGES).forEach(k=>{PAGES[k]=PAGES[k]
  .replace(/<b>Contact:<\/b> WhatsApp/g,'<b>Contact:</b> Website')
  .replace(/opening WhatsApp links you tap/g,'opening links you tap')
 })}
-function showPage(name){toggleMenu(false,true);trayVis(false);$('pageContent').innerHTML=PAGES[name];$('pageModal').style.display='flex';
-  pgLayers.page=name;pgNavRecord();
-  if(name=='privacy'&&!PLAY_MODE){fetch('https://raw.githubusercontent.com/Ahtsham25/paper-generator/main/privacy.html',{cache:'no-store'})
-    .then(r=>r.ok?r.text():'').then(t=>{if(t&&pgLayers.page=='privacy'){const d=new DOMParser().parseFromString(t,'text/html');$('pageContent').innerHTML=d.body.innerHTML}}).catch(()=>{})}}
+function showPage(name){toggleMenu(false,true);trayVis(false);$('pageContent').innerHTML=(!PLAY_MODE&&WEB_PAGES[name])?WEB_PAGES[name]:PAGES[name];$('pageModal').style.display='flex';$('pageBox').scrollTop=0;
+  pgLayers.page=name;pgNavRecord()}
 function closePage(){
   if(pgLayers.page&&pgNavReady&&!pgNavApplying&&pgNavIndex>0&&(pgNavStack[pgNavIndex]||{}).page){history.back();return}
   pgLayers.page=null;$('pageModal').style.display='none';trayVis(trayShouldShow())}
-function shareApp(){toggleMenu(false);const data={title:'Paper Generator',text:'Paper Generator app — chapter-wise papers for Classes 9-12, Urdu + English',url:location.href};
+function shareApp(){toggleMenu(false);const data={title:BRAND,text:BRAND+(PLAY_MODE?' app':' website')+' — chapter-wise papers for Classes 9-12, Urdu + English',url:location.href};
 if(navigator.share)navigator.share(data);else alert('Copy this link to share: '+location.href)}
 let adReady=false,adLoading=false;
 function preloadAd(){
@@ -1331,7 +1448,7 @@ function startRewardAd(){
   // Android app: real AdMob rewarded ad opens directly, no window
   if(window.AndroidAds){window.AndroidAds.showRewardedAd(String(pendingChapter));return}
   // Website: ad nahi — lock par Premium purchase option
-  if(confirm('🔒 Ye chapter locked hai.\n\nPremium lein to saare chapters unlock ho jayenge, koi ad nahi.\n\nOK = Premium plans dekhen\nCancel = Wapas'))goPremium();
+  if(confirm('🔒 Ye chapter locked hai.\n\nPremium lein to saare chapters unlock ho jayenge.\n\nOK = Premium plans dekhen\nCancel = Wapas'))goPremium();
   return;
   adReady=false;preloadAd();
   const ad=document.createElement('div');
@@ -1646,7 +1763,7 @@ function buyPlan(plan){
   const pkgs=selectedPkgs();
   if(!pkgs.length){alert('Pehle Matric ya Inter package select karen');return}
   const total=price*pkgs.length;
-  const msg=encodeURIComponent(`Assalam o Alaikum! Main Paper Generator Premium kharidna chahta hun.\nPackage: ${pkgs.join(' + ')}\nPlan: ${plan}\nTotal: Rs ${total}\nMera Gmail: ${gmail}`);
+  const msg=encodeURIComponent(`Assalam o Alaikum! Main APlusPaperGen Premium kharidna chahta hun.\nPackage: ${pkgs.join(' + ')}\nPlan: ${plan}\nTotal: Rs ${total}\nMera Gmail: ${gmail}`);
   window.open('https://wa.me/'+CFG.whatsapp+'?text='+msg,'_blank');
 }
 
@@ -1680,7 +1797,7 @@ function applyConfig(){
   if(CFG.discountUr||CFG.discountEn){ob.innerHTML='<div class="ur" dir="rtl" lang="ur">'+esc(CFG.discountUr||'')+'</div><div class="en" dir="ltr" lang="en">'+esc(CFG.discountEn||'')+'</div>';ob.style.display='block'}else ob.style.display='none';
   document.querySelectorAll('a[href*="wa.me/"]').forEach(x=>{x.href=x.href.replace(/wa\.me\/\d+/,'wa.me/'+CFG.whatsapp)});
   if(window.AndroidAds&&AndroidAds.setAdUnitIds){try{AndroidAds.setAdUnitIds(CFG.adBanner,CFG.adInterstitial,CFG.adRewarded,CFG.adAppOpen)}catch(e){}}
-  calcTotal();applyPlayMode();
+  calcTotal();applyPlayMode();applyWebMode();
   if(selSubject)refreshChapters();
 }
 function fsVal(v){if(!v)return undefined;if('stringValue' in v)return v.stringValue;if('booleanValue' in v)return v.booleanValue;if('integerValue' in v)return Number(v.integerValue);if('doubleValue' in v)return Number(v.doubleValue);return undefined}
@@ -1978,7 +2095,7 @@ function enableNotifications(){
   toggleMenu(false);
   if(!('Notification' in window)){alert('Is device par notifications support nahi');return}
   Notification.requestPermission().then(r=>{
-    if(r=='granted')new Notification('Paper Generator',{body:'Notifications on ho gayi hain. Naye subjects ki khabar milegi.'});
+    if(r=='granted')new Notification(BRAND,{body:'Notifications on ho gayi hain. Naye subjects ki khabar milegi.'});
     else alert('Notifications allow nahi hui');
   });
 }
@@ -1989,7 +2106,7 @@ function searchIn(list,term){return list.filter(q=>q.question.toLowerCase().incl
 function showSearch(res,note){
   $('searchResults').innerHTML=(note?'<p><small>'+note+'</small></p>':'')+(res.length?res.map(q=>questionUnlocked(q)
     ?`<div style="border-bottom:1px solid #dde;padding:10px 0"><b>Class ${q.class} ${esc(q.subject)}</b> — ${esc(q.chapter)}<br>${esc(q.question)}</div>`
-    :`<div style="border-bottom:1px solid #dde;padding:10px 0"><b>Class ${q.class} ${esc(q.subject)}</b> — ${esc(q.chapter)}<br>🔒 Locked chapter ka sawal hai — ad dekh kar ya Premium se unlock karen.</div>`).join('')
+    :`<div style="border-bottom:1px solid #dde;padding:10px 0"><b>Class ${q.class} ${esc(q.subject)}</b> — ${esc(q.chapter)}<br>🔒 Locked chapter ka sawal hai — ${PLAY_MODE?'ad dekh kar ya Premium se':'Premium se'} unlock karen.</div>`).join('')
     :'<p>Koi sawal nahi mila.</p>');
 }
 function doSearch(){
@@ -2052,7 +2169,7 @@ function deleteOwn(id){picked.delete(id);
 // ---- WhatsApp share PDF ----
 async function sharePaperWhatsApp(){
   if(!$('paper').innerHTML.trim()){alert('Pehle paper generate karen, phir WhatsApp par bhejen');return}
-  const title='Class '+(selClass||'')+' '+(selSubject||'')+' Paper — Paper Generator by Shami Academy';
+  const title='Class '+(selClass||'')+' '+(selSubject||'')+' Paper — '+BRAND;
   try{
     const blob=await makePaperPdfBlob();
     const name=paperFileName();
@@ -2251,7 +2368,7 @@ function esUpdateFreeInfo(){
   const info=document.getElementById('esFreeInfo'),gate=document.getElementById('esPremiumGate');
   if(!info)return;
   if(isPremiumActive()){
-    info.innerHTML='👑 <b>Premium active hai</b> — E-Sheets <b>unlimited</b> banayen, koi ad nahi.';
+    info.innerHTML='👑 <b>Premium active hai</b> — E-Sheets <b>unlimited</b> banayen'+(PLAY_MODE?', koi ad nahi':'')+'.';
     if(gate)gate.style.display='none';
   }else{
     const left=esFreeRemaining();
@@ -2288,7 +2405,7 @@ function esAutoMcq(){
 function esBub(t){return '<span class="esBub">'+t+'</span>'}
 let esAddrLine='',esInstName='';
 function esHead(inst,board){
-  return (logoData?'<img class="esWatermark" src="'+logoData+'" alt="">':'')+'<span class="esEdge">Paper Generator by Shami Academy • ahtsham25.github.io/paper-generator</span><div class="esHead">'+(logoData?'<img class="esLogo" src="'+logoData+'" alt="">':'<div class="esLogo"></div>')
+  return (logoData?'<img class="esWatermark" src="'+logoData+'" alt="">':'')+'<span class="esEdge">'+BRAND+'</span><div class="esHead">'+(logoData?'<img class="esLogo" src="'+logoData+'" alt="">':'<div class="esLogo"></div>')
     +'<div class="esHeadMid"><div class="esInst">'+esc(inst)+'</div>'
     +(esAddrLine?'<div class="esAddr">'+esc(esAddrLine)+'</div>':'')
     +'<div class="esBoard">Board of Intermediate &amp; Secondary Education, '+esc(board.replace(/^BISE /,''))+'</div></div>'
@@ -2449,7 +2566,7 @@ function generateESheet(){
     esUpdateFreeInfo();
     const gate=document.getElementById('esPremiumGate');
     if(gate){gate.style.display='block';gate.scrollIntoView({behavior:'smooth',block:'center'})}
-    alert('🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.\n\nMazeed E-Sheets banane ke liye Premium khariden — Premium mein E-Sheets unlimited hain aur koi ad nahi.');
+    alert('🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.\n\nMazeed E-Sheets banane ke liye Premium '+(PLAY_MODE?'login karen':'khariden')+' — Premium mein E-Sheets unlimited hain'+(PLAY_MODE?' aur koi ad nahi':'')+'.');
     return;
   }
   const inst=$('esInst').value.trim()||'Your Institute Name';
@@ -2598,5 +2715,5 @@ $('inst').addEventListener('input',saveInstitute);
 if($('instWeb'))$('instWeb').addEventListener('input',saveInstitute);
 
 loadInstitute();renderOwnList();
-classCards();updateTray();applyPlayMode();applyConfig();loadRemoteConfig();showFlowStep('class',false);syncAdsPremium();renderPremiumUI();pgNavInit();syncSmartUI();syncMarksBox();if(smartOn)loadSmart().then(()=>syncSmartUI());
+classCards();updateTray();applyPlayMode();applyWebMode();applyConfig();loadRemoteConfig();showFlowStep('class',false);syncAdsPremium();renderPremiumUI();pgNavInit();syncSmartUI();syncMarksBox();if(smartOn)loadSmart().then(()=>syncSmartUI());
 </script></body></html>
