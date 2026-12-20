@@ -232,6 +232,7 @@ body{padding-bottom:128px}
 #pageBox a{color:#0b6e2f;font-weight:700}
 #pageBox h3{font-family:Georgia,serif;color:#071c3a;margin:22px 0 6px}#pageBox .legalBrand{font-family:Georgia,serif;font-weight:800;color:#8a6d1f;letter-spacing:.4px;margin:0 0 4px}#pageBox .legalBrand span{color:#445;font-weight:600}
 #webNav{display:none;gap:6px;align-items:center}#webNav a{color:#eaf2ff;text-decoration:none;font-weight:700;padding:9px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}#webNav a:hover{background:rgba(212,175,55,.18);color:#f3d98a}
+body.playMode #siteFooter{display:none!important}
 #siteFooter{max-width:1180px;margin:26px auto 92px;padding:24px 20px;border-top:1px solid rgba(212,175,55,.4);text-align:center;color:#cfe0f2;line-height:1.7}#siteFooter .fBrand{font-family:Georgia,serif;font-size:21px;color:#f3d98a;font-weight:800}#siteFooter a{color:#eaf2ff;font-weight:700;text-decoration:none;margin:0 7px;cursor:pointer}#siteFooter a:hover{color:#f3d98a;text-decoration:underline}
 @media(min-width:1024px){#webNav{display:flex}body.webMode #bottomNav{display:none}body.webMode #siteFooter{margin-bottom:28px}#pageBox{max-width:860px}}
 #pastViewer{position:fixed;inset:0;z-index:96;display:none;flex-direction:column;background:#04122a}
@@ -493,7 +494,7 @@ function playClean(t){return String(t)
 if(PLAY_MODE){const _alert=window.alert;window.alert=m=>_alert(playClean(m));const _confirm=window.confirm;window.confirm=m=>_confirm(playClean(m))}
 function applyPlayMode(){
   if(!PLAY_MODE)return;
-  ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','webNav'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+  ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','webNav','siteFooter'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
   const t=document.getElementById('premTitle');if(t)t.textContent='👑 Premium Login';
   const i=document.getElementById('premIntro');if(i)i.innerHTML='';
   const n=document.getElementById('premNote');if(n)n.innerHTML='<span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><br><a href="'+ACADEMY_SITE+'" target="_blank" style="color:#f3d98a;font-weight:700">apluspapergen.online</a>';
