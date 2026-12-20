@@ -307,7 +307,7 @@ body{padding-bottom:128px}
 <div class="docCard" onclick="openDocs('smart')"><span class="dic">📘</span><b>Smart Syllabus</b><small>Class 9–12 • 2026-27 Official</small><span class="freeTag">FREE Download</span></div>
 <div class="docCard" onclick="openDocs('model')"><span class="dic">📝</span><b>Model Papers</b><small>Board Pattern • Class 9–12</small><span class="freeTag">FREE Download</span></div>
 <div class="docCard" onclick="openDocs('test')"><span class="dic">🧪</span><b>PECTAA Provided Test Series</b><small>Class 9–12 • Chapter-wise, Half, Full Book &amp; Mock Tests</small><span class="freeTag">FREE Download</span></div>
-<div class="docCard" onclick="openESheet()"><span class="dic">🫧</span><b>E-Sheet Maker</b><small>Apne institute ki bubble sheet banayen • 5 FREE, phir Premium</small><span class="freeTag">5 FREE Sheets</span></div>
+<div class="docCard" onclick="openESheet()"><span class="dic">🫧</span><b>E-Sheet Maker</b><small id="esCardSub">Apne institute ki bubble sheet banayen • 5 FREE, phir Premium</small><span class="freeTag" id="esCardTag">5 FREE Sheets</span></div>
 </div></div>
 <div class="step" id="subjectStep" style="display:none"><button class="alt" onclick="appBack('class')">← Back — Class Badlen</button><h2 class="sec">2. Select Subject</h2><div class="grid" id="subjects"></div></div>
 <div class="step" id="chapterStep" style="display:none"><button class="alt" onclick="appBack('subject')">← Back — Subject Badlen</button><h2 class="sec">3. Select Chapter</h2>
@@ -356,7 +356,7 @@ body{padding-bottom:128px}
 <option value="75">75% Book Test (75% Chapters)</option>
 <option value="100" selected>Full Book Test (100% Chapters)</option></select>
 <div id="boardPortionInfo" style="background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:9px 12px;margin:8px 0;color:#ffe9a3;font-size:.92em"></div>
-<button class="alt" id="boardBtn" onclick="boardPattern()">📋 Board Pattern Test Banayen (Auto) 🔒 Premium / Ad Unlock</button>
+<button class="alt" id="boardBtn" onclick="boardPattern()">📋 Board Pattern Test Banayen (Auto) 🔒 Premium</button>
 <button class="alt" onclick="pairingInfo()">🔗 Pairing Scheme 2027 Dekhen</button>
 <div class="row"><div><label>Long Question Marks — Ek Part (a ya b) Ke Marks</label><input id="setupLongMarks" type="number" min="0.5" step="0.5" value="4" oninput="setTypeMarksValue('long',this.value)">
 <small style="color:#bcd">Long ke marks har book mein alag hote hain, is liye khud likhen. Har picked long sawal ek <b>part</b> hai; do parts (a) aur (b) mil kar full long banta hai (maslan 4 likhen to (a) 4 + (b) 4 = 8, 5 likhen to 5 + 5 = 10). Board Pattern mein marks pairing scheme ke mutabiq rehte hain.</small></div></div>
@@ -390,7 +390,7 @@ body{padding-bottom:128px}
 <div id="docsList"></div>
 </div>
 <div class="step panel" id="esheetStep" style="display:none">
-<h2 class="sec" style="margin-top:0">🫧 E-Sheet Maker — 5 FREE, Phir Premium</h2>
+<h2 class="sec" style="margin-top:0" id="esTitle">🫧 E-Sheet Maker — 5 FREE, Phir Premium</h2>
 <div id="esFreeInfo" style="background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:10px 12px;margin:8px 0;color:#ffe9a3;font-weight:700"></div>
 <div id="esPremiumGate" style="display:none;background:rgba(123,30,43,.25);border:1px solid #e0a3ad;border-radius:12px;padding:12px;margin:8px 0;color:#ffd7dc"><b>🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.</b><br>Mazeed E-Sheets banane ke liye Premium khariden — Premium mein E-Sheets unlimited hain aur koi ad nahi.<br><button class="alt" style="margin-top:10px" onclick="navGo(document.querySelectorAll('#bottomNav a')[3],'premium')">👑 Premium Dekhen / Khariden</button></div>
 <p style="color:#cfe0f2">Apne <b>institute ke naam</b> ki board-style <b>bubble (OMR) E-Sheet</b> banayen — board select karen, class/subject chunen — <b>pages khud ban jayenge</b> har subject ki sheet us ke apne paper pattern ke mutabiq alag banti hai — English, Urdu, Islamiyat, Pakistan Studies, Tarjuma, Biology, Chemistry, Physics, Maths, Computer, General Science sab ki sections, sawal number, parts aur jagah alag: title page, MCQ bubbles, har sawal ke har part ke liye alag khaali jagah, rough work aur page number. Phir <b>Print / PDF</b> karen. Ye practice sheet hai, official board document nahi.</p>
@@ -420,7 +420,7 @@ body{padding-bottom:128px}
 <div><label>Group</label><select id="esGroup"><option>Group I</option><option>Group II</option></select></div></div>
 <div class="row"><div></div>
 <div><label>Shift / Session</label><select id="esShift"><option>Morning</option><option>Evening</option></select></div></div>
-<button onclick="generateESheet()">🫧 E-Sheet Banayen (Preview)</button>
+<button id="esGenBtn" onclick="generateESheet()">🫧 E-Sheet Banayen (Preview)</button>
 <p style="color:#bcd"><small>Preview ke baad oopar <b>Save PDF</b> ya <b>Print</b> dabayen. Institute ka saved logo ho to woh bhi sheet par lagega.</small></p>
 </div>
 <div class="step panel" id="savedStep" style="display:none">
@@ -497,14 +497,20 @@ function playClean(t){return String(t)
  .replace(/Premium khariden/g,'Premium login karen')
  .replace(/Premium Dekhen \/ Khariden/g,'Premium Login')
  .replace(/Premium lein to/g,'Premium login ho to')}
-if(PLAY_MODE){const _alert=window.alert;window.alert=m=>_alert(playClean(m))}
+if(PLAY_MODE){const _alert=window.alert;window.alert=m=>_alert(playClean(m));const _confirm=window.confirm;window.confirm=m=>_confirm(playClean(m))}
 function applyPlayMode(){
   if(!PLAY_MODE)return;
   ['offBanner','pkgLabel','pkgGrid','priceGrid','planTotal','drawerWa','webNav'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
   const t=document.getElementById('premTitle');if(t)t.textContent='👑 Premium Login';
   const i=document.getElementById('premIntro');if(i)i.innerHTML='Premium account ho to apne <b>Gmail aur password</b> se login karen — saare chapters unlock ho jayenge aur koi ad nahi aayega.';
   const n=document.getElementById('premNote');if(n)n.innerHTML='<small>Login ke baad aapka premium plan aapke Gmail account se juda rahega.</small><br><span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><br><a href="'+ACADEMY_SITE+'" target="_blank" style="color:#f3d98a;font-weight:700">Paper Generator by Shami Academy</a>';
-  const g=document.getElementById('esPremiumGate');if(g)g.innerHTML='<b>🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.</b><br>Mazeed E-Sheets ke liye Premium login karen — Premium mein E-Sheets unlimited hain aur koi ad nahi.<br><button class="alt" style="margin-top:10px" onclick="navGo(document.querySelectorAll(\'#bottomNav a\')[3],\'premium\')">👑 Premium Login</button>';
+  const g=document.getElementById('esPremiumGate');if(g){g.style.display='none';g.innerHTML=''}
+  const setT=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
+  setT('esCardSub','Apne institute ki bubble sheet banayen • Har sheet ek rewarded ad ke baad');
+  setT('esCardTag','Rewarded Ad');
+  setT('esTitle','🫧 E-Sheet Maker — Har Sheet Rewarded Ad Ke Baad');
+  setT('esGenBtn','🫧 Ad Dekh Kar E-Sheet Banayen');
+  setT('boardBtn','📋 Board Pattern Test Banayen (Auto) 🔒 Ek Rewarded Ad Se Unlock');
   document.querySelectorAll('a[href*="wa.me/923"]').forEach(a=>{a.href=ACADEMY_SITE;a.textContent='🌐 ہماری ویب سائٹ'});
 }
 function applyWebMode(){
@@ -840,7 +846,7 @@ function renderPremiumUI(){
   const bb=$('boardBtn');
   if(bb)bb.textContent=(selClass&&premiumFor(selClass))
     ?'📋 Board Pattern Test Banayen (Auto) 👑 Premium Unlocked'
-    :'📋 Board Pattern Test Banayen (Auto) 🔒 Premium / Ad Unlock';
+    :(PLAY_MODE?'📋 Board Pattern Test Banayen (Auto) 🔒 Ek Rewarded Ad Se Unlock':'📋 Board Pattern Test Banayen (Auto) 🔒 Premium');
   if(typeof classCards=='function')classCards();
   if(selSubject&&BANK.some(q=>q.class==selClass&&q.subject==selSubject))refreshChapters();
   if(typeof esUpdateFreeInfo=='function')esUpdateFreeInfo();
@@ -883,7 +889,7 @@ function requestBoardUnlock(){
     return;
   }
   if(!PLAY_MODE){if(confirm('🔒 Board Pattern Paper poori book (saare chapters) se banta hai, is liye Premium feature hai.\n\nOK = Premium plans dekhen\nCancel = Wapas'))navGo(document.querySelectorAll('#bottomNav a')[3],'premium');return}
-  if(confirm('🔒 Board Pattern Paper poori book (saare chapters) se banta hai, is liye free nahi hai.\n\nPremium lein to baghair ad ke saare chapters + Board Pattern unlock ho jayega. Ya ek rewarded ad dekh kar is subject ka Board Pattern is session ke liye unlock karen.\n\nOK = Ad dekh kar unlock karen\nCancel = Premium dekhen')){
+  if(confirm('🔒 Board Pattern Paper (Quarter / Half / 75% / Full Book) ek rewarded ad dekhne par khul jayega. Is paper ke sawal locked chapters se bhi aa sakte hain — manual pick ke liye chapters locked hi rahenge.\n\nOK = Ek ad dekh kar Board Pattern banayen\nCancel = Premium Login')){
     pendingChapter=-1;pendingBoardKey=selClass+'|'+selSubject;startRewardAd();
   }else{
     navGo(document.querySelectorAll('#bottomNav a')[3],'premium');
@@ -1244,8 +1250,9 @@ function paginatePaper(ver){
   info.style.cssText='text-align:center;font-weight:700;color:#c9a227;margin:10px 0';
   info.textContent='Total Pages: '+count;
   paper.parentNode.insertBefore(info,paper);
-  // Kamyab generation hi count hoti hai (free user ke liye).
-  if(!isPremiumActive()){
+  // Website par kamyab E-Sheet generation hi 5-free count mein aati hai.
+  // Play app mein har sheet rewarded ad ke baad banti hai, free count nahi.
+  if(!PLAY_MODE&&paper.classList.contains('esheetPaper')&&!isPremiumActive()){
     try{localStorage.setItem('pgEsFreeUsed',String(esFreeUsed()+1))}catch(e){}
     esUpdateFreeInfo();
   }
@@ -1307,7 +1314,7 @@ terms:`<h2>Terms of Use</h2>
 <p><i>Last updated: 19 December 2026</i></p>
 <p>By using <b>Paper Generator</b> (A Project by Shami Academy), you agree to these terms. The app is made for <b>teachers and adult users</b>; it is not directed at children.</p>
 <p><b>Educational use:</b> Papers generated with this app are for educational purposes — class tests, revision and exam preparation. Please verify questions against your board syllabus before use in official examinations; boards may change syllabus, pairing schemes and patterns.</p>
-<p><b>Free version and ads:</b> The first chapter of each subject is free. Other chapters can be unlocked for a session by watching a rewarded ad, and the free version shows Google AdMob ads. Unlocked chapters re-lock when the app restarts. The <b>Board Pattern Paper</b> is generated from the full book, so it requires Premium or a rewarded-ad unlock for that subject in the current session. Board Pattern Tests can be made for a Quarter Book (25% chapters), Half Book (50%), 75% Book or Full Book (100%), with the same Premium or rewarded-ad gating. The <b>E-Sheet Maker</b> allows 5 free e-sheets in total for free users; after that, Premium is required, and Premium users can generate unlimited e-sheets.</p>
+<p><b>Free version and ads:</b> The first chapter of each subject is free. Other chapters can be unlocked for a session by watching a rewarded ad, and the free version shows Google AdMob ads. Unlocked chapters re-lock when the app restarts. The <b>Board Pattern Paper</b> is generated from the full book, so it requires Premium or a rewarded-ad unlock for that subject in the current session. Board Pattern Tests can be made for a Quarter Book (25% chapters), Half Book (50%), 75% Book or Full Book (100%), with the same Premium or rewarded-ad gating. In the app, each <b>E-Sheet</b> is generated after watching one rewarded ad (there are no free e-sheets); Premium users can generate unlimited e-sheets with no ads.</p>
 <p><b>Premium subscription:</b> Premium packages (Matric Classes 9+10 and Inter Classes 11+12) are bought by contacting us on WhatsApp <a href="https://wa.me/923087179003" target="_blank">03087179003</a> and paying the stated price (currently Rs 500/month, Rs 1,000/3 months or Rs 4,000/year per package; prices may change and any discount offer is limited as stated in the app). After payment, Premium is activated on your Gmail address; you log in with that Gmail and password. Premium works on <b>one device</b> at a time, unlocks the chapters of your package classes, and removes all ads until expiry. Do not share your login; sharing may cause the account to be blocked. Premium is not transferable and fees are generally non-refundable once activated, except where we cannot provide the service.</p>
 <p><b>Acceptable use:</b> Do not copy, extract, resell or redistribute the question bank or app content, and do not attempt to bypass ads, locks or Premium checks.</p>
 <p><b>Content:</b> Questions, past papers, pairing schemes, smart syllabus and model papers are provided for study and teaching. We try to keep them accurate but do not guarantee they are error-free or identical to official board papers.</p>
@@ -1418,6 +1425,7 @@ if(PLAY_MODE){Object.keys(PAGES).forEach(k=>{PAGES[k]=PAGES[k]
  .replace(/WhatsApp us and we will delete it/g,'contact us through our website and we will delete it')
  .replace(/<p>For questions, suggestions, or to unlock all chapters, contact us on WhatsApp\.<\/p>/g,'<p dir="rtl" lang="ur">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</p>')
  .replace(/<p>Tap the number to chat with us on WhatsApp\.<\/p>/g,'<p dir="rtl" lang="ur">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</p>')
+ .replace(/<p>For Premium purchase or activation[^<]*<\/p>/g,'<p dir="rtl" lang="ur">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</p>')
  .replace(/or Premium\./g,'.')
  .replace(/<b>WhatsApp:<\/b>/g,'<b>Website:</b>')
  .replace(/<b>Contact:<\/b> WhatsApp/g,'<b>Contact:</b> Website')
@@ -1441,7 +1449,7 @@ setInterval(()=>{if(!adReady)preloadAd()},5000);
 preloadAd();
 function startRewardAd(){
   if(isPremiumActive()){ // Premium: rewarded ad kabhi nahi
-    if(premiumFor(selClass)&&pendingChapter!=null)unlockChapter(pendingChapter);
+    if(pendingChapter!=null&&(pendingChapter<0||premiumFor(selClass)))unlockChapter(pendingChapter);
     else alert('Ye class aapke Premium package mein shamil nahi hai. Package upgrade ke liye WhatsApp par rabta karen.');
     return;
   }
@@ -1464,6 +1472,9 @@ function startRewardAd(){
     if(t<=0){clearInterval(iv);ad.remove();unlockChapter(pendingChapter)}},1000);
 }
 function unlockChapter(no){
+  if(no==-2){ // Play app: ek rewarded ad = ek E-Sheet (koi session unlock nahi)
+    pendingChapter=null;generateESheet(true);return;
+  }
   if(no==-1){ // Board Pattern ka rewarded-ad unlock (is subject, is session)
     const key=pendingBoardKey||(selClass+'|'+selSubject);
     boardUnlocked.add(key);pendingBoardKey=null;
@@ -2018,7 +2029,7 @@ function boardPortionInfo(){
   const el=document.getElementById('boardPortionInfo');if(!el)return;
   if(!selClass||!selSubject){el.textContent='Pehle class aur subject select karen.';return}
   const b=boardPortionChapters();
-  el.innerHTML='📚 <b>'+b.label+'</b> — Chapters <b>'+b.allowed[0]+' se '+b.allowed[b.allowed.length-1]+'</b> ('+b.allowed.length+' / '+b.order.length+' chapters). Paper board pattern ke marks par banega, sawal sirf inhi chapters se aayenge. 🔒 Premium / Ad Unlock';
+  el.innerHTML='📚 <b>'+b.label+'</b> — Chapters <b>'+b.allowed[0]+' se '+b.allowed[b.allowed.length-1]+'</b> ('+b.allowed.length+' / '+b.order.length+' chapters). Paper board pattern ke marks par banega, sawal sirf inhi chapters se aayenge. '+(PLAY_MODE?'🔒 Ek rewarded ad se unlock hoga (locked chapters ke sawal bhi is paper mein aa sakte hain)':'🔒 Premium feature hai');
 }
 function boardPattern(){
   const pAll=mediumPool();
@@ -2358,7 +2369,8 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('pastViewer').clas
 // Format PECTAA/Punjab boards ke E-Sheet pattern jaisa: title page par
 // roll number bubbles, MCQ response grid, award sheet, short/long answer
 // blocks aur rough work. Ye practice sheet hai, official board document nahi.
-// Freemium: free user ko kul 5 E-Sheets free; us ke baad Premium lazmi.
+// Website: kul 5 E-Sheets free, us ke baad Premium. Play app: har
+// E-Sheet ek rewarded ad ke baad (5 free nahi).
 // Premium (koi bhi active package) = unlimited, koi ad nahi. Count sirf
 // kamyab generation par barhta hai aur isi device par save rehta hai.
 const ES_FREE_LIMIT=5;
@@ -2369,6 +2381,9 @@ function esUpdateFreeInfo(){
   if(!info)return;
   if(isPremiumActive()){
     info.innerHTML='👑 <b>Premium active hai</b> — E-Sheets <b>unlimited</b> banayen'+(PLAY_MODE?', koi ad nahi':'')+'.';
+    if(gate)gate.style.display='none';
+  }else if(PLAY_MODE){
+    info.innerHTML='🫧 Har E-Sheet <b>ek rewarded ad</b> dekhne ke baad banegi. Premium login ho to unlimited E-Sheets, koi ad nahi.';
     if(gate)gate.style.display='none';
   }else{
     const left=esFreeRemaining();
@@ -2561,12 +2576,19 @@ function esFoot(pn,total){
   return '<div class="esFoot"><span>'+esc(esInstName||'Practice E-Sheet')+'</span>'
     +'<span>Page '+pn+' of '+total+'</span></div></div>';
 }
-function generateESheet(){
-  if(!isPremiumActive()&&esFreeRemaining()<=0){
+function generateESheet(afterAd){
+  if(PLAY_MODE&&!isPremiumActive()&&!afterAd){
+    // Play app: 5 free nahi — har E-Sheet se pehle ek rewarded ad lazmi.
+    if(confirm('🫧 E-Sheet banane ke liye ek rewarded ad dekhna hoga.\n\nOK = Ad dekh kar E-Sheet banayen\nCancel = Premium Login')){
+      pendingChapter=-2;startRewardAd();
+    }else goPremium();
+    return;
+  }
+  if(!PLAY_MODE&&!isPremiumActive()&&esFreeRemaining()<=0){
     esUpdateFreeInfo();
     const gate=document.getElementById('esPremiumGate');
     if(gate){gate.style.display='block';gate.scrollIntoView({behavior:'smooth',block:'center'})}
-    alert('🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.\n\nMazeed E-Sheets banane ke liye Premium '+(PLAY_MODE?'login karen':'khariden')+' — Premium mein E-Sheets unlimited hain'+(PLAY_MODE?' aur koi ad nahi':'')+'.');
+    alert('🔒 Aapki 5 free E-Sheets mukammal ho gayi hain.\n\nMazeed E-Sheets banane ke liye Premium khariden — Premium mein E-Sheets unlimited hain.');
     return;
   }
   const inst=$('esInst').value.trim()||'Your Institute Name';
