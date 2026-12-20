@@ -524,7 +524,7 @@ function applyWebMode(){
   const pn=document.getElementById('premNote');if(pn)pn.innerHTML='';
   const g=document.getElementById('esPremiumGate');if(g)g.innerHTML='<b>🔒 Premium</b><br><button class="alt" style="margin-top:10px" onclick="navGo(document.querySelectorAll(\'#bottomNav a\')[3],\'premium\')">👑 Premium</button>';
 }
-function goPremium(){navGo(document.querySelectorAll('#bottomNav a')[3],'premium')}
+function goPremium(){navGo(document.querySelectorAll('#bottomNav a')[3],'premium');if(typeof autoPremiumCheck=='function')autoPremiumCheck(true)}
 let BANK=[];               // sirf loaded subjects ke sawal
 const loadedSubjects=new Map(); // "class|subject" -> questions[]
 const RAW='https://raw.githubusercontent.com/Ahtsham25/paper-generator/main/';
@@ -1875,7 +1875,7 @@ async function gmailLogin(){
       $('loginStatus').textContent='⚠️ Verification email bhej di hai: '+gmail+' — Apne Gmail inbox (aur Spam) mein link dabayen, phir yahan dobara Login karen. Us ke baad premium active ho jayega.';
       return;
     }
-    localStorage.setItem('pgGmail',gmail);localStorage.setItem('pgToken',auth.idToken);
+    localStorage.setItem('pgGmail',gmail);localStorage.setItem('pgToken',auth.idToken);localStorage.setItem('pgRefresh',auth.refreshToken||'');localStorage.setItem('pgTokenTs',String(Date.now()));
     await checkPremium(gmail,auth.idToken);
   }catch(e){$('loginStatus').textContent='Login nahi hua: '+e.message}
 }
@@ -1894,13 +1894,21 @@ async function forgotPassword(){
     $('loginStatus').textContent='❌ '+m;
   }
 }
-async function checkPremium(gmail,token){
+async function checkPremium(gmail,token,silent){
   const url='https://firestore.googleapis.com/v1/projects/'+FB_PROJ+'/databases/(default)/documents/users/'+encodeURIComponent(gmail);
-  const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});
-  if(!r.ok){localStorage.removeItem('pgPremium');localStorage.removeItem('pgPremiumExpiry');syncAdsPremium();renderPremiumUI();$('loginStatus').textContent=r.status==404?('Login ho gaya: '+gmail+' — Abhi premium active nahi hai. Premium kharidne ke liye WhatsApp karen.'):('Login ho gaya: '+gmail+' — lekin premium record parha nahi ja saka ('+r.status+'). Internet check karke dobara Login karen; masla rahe to owner ko WhatsApp karen.');return}
+  let r;
+  try{r=await fetch(url,{headers:{Authorization:'Bearer '+token},cache:'no-store'})}
+  catch(e){if(silent)return 'offline';throw e}
+  if(!r.ok){
+    // Silent (auto) check mein token expire (401/403) ya server masla par
+    // maujooda premium NAHI hatana — sirf record delete (404) par hatana hai.
+    if(silent&&r.status!=404)return (r.status==401||r.status==403)?'auth':'error';
+    localStorage.removeItem('pgPremium');localStorage.removeItem('pgPremiumExpiry');syncAdsPremium();renderPremiumUI();
+    if(!silent)$('loginStatus').textContent=r.status==404?('Login ho gaya: '+gmail+' — Abhi premium active nahi hai. Premium kharidne ke liye WhatsApp karen.'):('Login ho gaya: '+gmail+' — lekin premium record parha nahi ja saka ('+r.status+'). Internet check karke dobara Login karen; masla rahe to owner ko WhatsApp karen.');
+    return false}
   const d=await r.json(),f=d.fields||{};
   const pkg=f.package&&f.package.stringValue||'',expiry=f.expiry&&f.expiry.stringValue||'',dev=f.device&&f.device.stringValue||'';
-  if(expiry&&new Date(expiry)<new Date()){localStorage.removeItem('pgPremium');localStorage.removeItem('pgPremiumExpiry');syncAdsPremium();renderPremiumUI();$('loginStatus').textContent='❌ Premium khatam ho gaya hai ('+expiry+'). Renew karne ke liye WhatsApp karen.';renderPremiumUI();return}
+  if(expiry&&new Date(expiry)<new Date()){localStorage.removeItem('pgPremium');localStorage.removeItem('pgPremiumExpiry');syncAdsPremium();renderPremiumUI();if(!silent)$('loginStatus').textContent='❌ Premium khatam ho gaya hai ('+expiry+'). Renew karne ke liye WhatsApp karen.';renderPremiumUI();return false}
   const curDev=deviceId();
   if(dev&&dev!=curDev){
     // Graceful migration: purani random binding (dev-...) isi phone par
@@ -1909,15 +1917,60 @@ async function checkPremium(gmail,token){
     const canMigrate=curDev.startsWith('and-')&&dev.startsWith('dev-')&&dev===legacyDeviceId();
     if(!(canMigrate&&await bindDevice(url,token,curDev))){
       localStorage.removeItem('pgPremium');localStorage.removeItem('pgPremiumExpiry');syncAdsPremium();renderPremiumUI();
-      $('loginStatus').textContent='❌ Ye account doosre mobile par active hai. Ek account sirf ek mobile par chalta hai. Agar mobile badla hai ya app dobara install ki hai to owner se WhatsApp par Device Reset karwayen, phir isi mobile par login karen — us ke baad isi mobile par reinstall karne se ye masla nahi aayega.';
-      return;
+      if(!silent)$('loginStatus').textContent='❌ Ye account doosre mobile par active hai. Ek account sirf ek mobile par chalta hai. Agar mobile badla hai ya app dobara install ki hai to owner se WhatsApp par Device Reset karwayen, phir isi mobile par login karen — us ke baad isi mobile par reinstall karne se ye masla nahi aayega.';
+      return false;
     }
   }
   if(!dev){await bindDevice(url,token,curDev)}
   unlocked=true;localStorage.setItem('pgPremium',pkg);localStorage.setItem('pgPremiumExpiry',expiry);
   syncAdsPremium(); // banner/interstitial/rewarded/app-open — saare ads band
   renderPremiumUI(); // top banner (package/expiry/din) + chapter locks hat jayenge
+  return true;
 }
+// ===== Auto Premium check =====
+// Buyer pehle se login ho aur owner admin panel se Premium de de, to
+// dobara login kiye baghair Premium khud active ho jaye: app/website par
+// wapas aane (focus/visibility/online/pageshow), khulne par, Premium tab
+// khulne par aur har 2 minute baad silent check chalta hai. ID token
+// expire ho to refresh token se naya token ban jata hai.
+let premCheckBusy=false,premCheckLast=0;
+async function refreshAuthToken(){
+  const rt=localStorage.getItem('pgRefresh')||'';
+  if(!rt)return '';
+  try{
+    const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(rt)});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.id_token){if(r.status==400){localStorage.removeItem('pgRefresh');localStorage.removeItem('pgToken')}return ''}
+    localStorage.setItem('pgToken',d.id_token);
+    if(d.refresh_token)localStorage.setItem('pgRefresh',d.refresh_token);
+    localStorage.setItem('pgTokenTs',String(Date.now()));
+    return d.id_token;
+  }catch(e){return ''}
+}
+async function autoPremiumCheck(force){
+  const gmail=(localStorage.getItem('pgGmail')||'').trim().toLowerCase();
+  if(!gmail||premCheckBusy)return;
+  if(!force&&Date.now()-premCheckLast<30000)return;
+  premCheckBusy=true;premCheckLast=Date.now();
+  try{
+    let token=localStorage.getItem('pgToken')||'';
+    const ts=Number(localStorage.getItem('pgTokenTs')||0);
+    if((!token||Date.now()-ts>50*60*1000)&&localStorage.getItem('pgRefresh')){
+      const nt=await refreshAuthToken();if(nt)token=nt;
+    }
+    if(!token)return;
+    let res=await checkPremium(gmail,token,true);
+    if(res=='auth'){
+      const nt=await refreshAuthToken();
+      if(nt&&nt!=token)res=await checkPremium(gmail,nt,true);
+    }
+  }catch(e){}finally{premCheckBusy=false}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoPremiumCheck()});
+window.addEventListener('focus',()=>autoPremiumCheck());
+window.addEventListener('online',()=>autoPremiumCheck(true));
+window.addEventListener('pageshow',()=>autoPremiumCheck());
+setInterval(()=>{if(!document.hidden)autoPremiumCheck()},120000);
 // Anti-leak: block copy, right-click, long-press save
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('copy',e=>e.preventDefault());
@@ -2748,5 +2801,5 @@ $('inst').addEventListener('input',saveInstitute);
 if($('instWeb'))$('instWeb').addEventListener('input',saveInstitute);
 
 loadInstitute();renderOwnList();
-classCards();updateTray();applyPlayMode();applyWebMode();applyConfig();loadRemoteConfig();showFlowStep('class',false);syncAdsPremium();renderPremiumUI();pgNavInit();syncSmartUI();syncMarksBox();if(smartOn)loadSmart().then(()=>syncSmartUI());
+classCards();updateTray();applyPlayMode();applyWebMode();applyConfig();loadRemoteConfig();showFlowStep('class',false);syncAdsPremium();renderPremiumUI();autoPremiumCheck(true);pgNavInit();syncSmartUI();syncMarksBox();if(smartOn)loadSmart().then(()=>syncSmartUI());
 </script></body></html>
