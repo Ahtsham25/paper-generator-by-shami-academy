@@ -45,15 +45,15 @@ import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 import com.google.android.gms.ads.appopen.AppOpenAd;
 import android.content.SharedPreferences;
 
-// Ad unit IDs: Google TEST IDs by default. Owner changes them from the
+// Ad unit IDs: owner ke real AdMob IDs by default. Owner changes them from the
 // Admin Panel (Ad Manager) -> Firestore config -> web app passes them here
 // via AndroidAds.setAdUnitIds(); saved in SharedPreferences for next launch.
 // NOTE: AdMob App ID lives in AndroidManifest and can only change with a new APK.
 public class MainActivity extends Activity {
-    private static final String DEF_BANNER = "ca-app-pub-3940256099942544/6300978111";
-    private static final String DEF_INTERSTITIAL = "ca-app-pub-3940256099942544/1033173712";
-    private static final String DEF_REWARDED = "ca-app-pub-3940256099942544/5224354917";
-    private static final String DEF_APP_OPEN = "ca-app-pub-3940256099942544/9257395921";
+    private static final String DEF_BANNER = "ca-app-pub-9508264963334654/2259257709";
+    private static final String DEF_INTERSTITIAL = "ca-app-pub-9508264963334654/4613958303";
+    private static final String DEF_REWARDED = "ca-app-pub-9508264963334654/1680352406";
+    private static final String DEF_APP_OPEN = "ca-app-pub-9508264963334654/4244449334";
     private String bannerId = DEF_BANNER, interstitialId = DEF_INTERSTITIAL;
     private String rewardedId = DEF_REWARDED, appOpenId = DEF_APP_OPEN;
     private LinearLayout rootLayout;
@@ -372,7 +372,7 @@ public class MainActivity extends Activity {
     }
 
     private boolean validAdId(String id) {
-        return id != null && id.matches("ca-app-pub-\\d+/\\d+");
+        return id != null && id.matches("ca-app-pub-\\d+/\\d+") && !id.startsWith("ca-app-pub-3940256099942544/"); // purani saved TEST IDs ignore
     }
 
     private void loadAppOpen() {
@@ -453,6 +453,10 @@ public class MainActivity extends Activity {
         interstitialId = sp.getString("interstitial", DEF_INTERSTITIAL);
         rewardedId = sp.getString("rewarded", DEF_REWARDED);
         appOpenId = sp.getString("appOpen", DEF_APP_OPEN);
+        if (!validAdId(bannerId)) bannerId = DEF_BANNER;
+        if (!validAdId(interstitialId)) interstitialId = DEF_INTERSTITIAL;
+        if (!validAdId(rewardedId)) rewardedId = DEF_REWARDED;
+        if (!validAdId(appOpenId)) appOpenId = DEF_APP_OPEN;
         long premiumExpiry = sp.getLong("premiumExpiry", 0);
         premiumActive = sp.getBoolean("premium", false)
                 && (premiumExpiry <= 0 || System.currentTimeMillis() < premiumExpiry);
