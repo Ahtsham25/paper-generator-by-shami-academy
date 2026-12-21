@@ -33,6 +33,11 @@ import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.FullScreenContentCallback;
+import com.google.android.ump.ConsentInformation;
+import com.google.android.ump.ConsentRequestParameters;
+import com.google.android.ump.UserMessagingPlatform;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.google.android.gms.ads.rewarded.RewardedAd;
@@ -81,6 +86,34 @@ public class MainActivity extends Activity {
     private boolean interstitialLoading = false;
     private boolean rewardedLoading = false;
     private boolean appOpenLoading = false;
+    // Fill/revenue behtar karne ke liye: har ad ki load time (purana cached
+    // ad show nahi hota), retry backoff counters, aur rewarded ka pending
+    // tap (ad ready na ho to load hote hi khud show ho jaye).
+    private long rewardedLoadedAt = 0, interstitialLoadedAt = 0;
+    private int bannerRetryCount = 0, interstitialRetryCount = 0;
+    private int rewardedRetryCount = 0, appOpenRetryCount = 0;
+    private String pendingRewardChapter = null;
+    private long pendingRewardAt = 0;
+    private boolean adsStarted = false, consentGathered = false;
+    private static final long FULLSCREEN_AD_MAX_AGE_MS = 50L * 60L * 1000L;
+
+    // Har request ke saath app ka asal mauzu bhejo taake AdMob ko sahi
+    // (education) ads match karne mein asani ho. Koi zaati data nahi.
+    private AdRequest adRequest() {
+        return new AdRequest.Builder()
+                .setContentUrl("https://apluspapergen.online/")
+                .addKeyword("education").addKeyword("school")
+                .addKeyword("teacher").addKeyword("exam paper")
+                .addKeyword("board exam").build();
+    }
+    // Fail par foran bar bar request bhejna fill girata hai aur policy ke
+    // khilaf bhi ja sakta hai: 5s, 10s, 20s, 40s, phir 60s par ruk jao.
+    private long retryDelayMs(int attempt) {
+        return Math.min(60000L, 5000L << Math.min(attempt, 4));
+    }
+    private boolean isStale(long loadedAt) {
+        return loadedAt > 0 && System.currentTimeMillis() - loadedAt > FULLSCREEN_AD_MAX_AGE_MS;
+    }
     private final Runnable bannerRetry = () -> loadBannerAd();
     private final Runnable interstitialRetry = () -> loadInterstitial();
     private final Runnable rewardedRetry = () -> loadRewarded();
@@ -91,10 +124,38 @@ public class MainActivity extends Activity {
     // load wese bhi async hai, is liye chaaron parallel chalte hain.
     private void startAdsIndependently() {
         if (premiumActive) return;
+        adsStarted = true;
         bannerHandler.post(() -> { try { setupBanner(false); } catch (Exception ignored) {} });
         interstitialHandler.post(() -> { try { loadInterstitial(); } catch (Exception ignored) {} });
         rewardedHandler.post(() -> { try { loadRewarded(); } catch (Exception ignored) {} });
         appOpenHandler.post(() -> { try { loadAppOpen(); } catch (Exception ignored) {} });
+    }
+
+    // Pehle UMP consent (EEA/UK users ke liye lazmi; Pakistan mein form
+    // nahi aata), phir MobileAds init, phir chaaron ads preload. Consent
+    // fail ho jaye to bhi ads chalte hain (SDK khud non-personalized
+    // ads de deta hai jahan consent na mila ho).
+    private void gatherConsentThenStartAds() {
+        if (premiumActive) return;
+        if (consentGathered) { initAdsAndStart(); return; }
+        consentGathered = true;
+        try {
+            ConsentInformation consentInfo = UserMessagingPlatform.getConsentInformation(this);
+            consentInfo.requestConsentInfoUpdate(this,
+                    new ConsentRequestParameters.Builder().build(),
+                    () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(this,
+                            formError -> initAdsAndStart()),
+                    requestError -> initAdsAndStart());
+        } catch (Exception e) { initAdsAndStart(); }
+        // Safety: consent/init callback kabhi na aaye to 6s baad ads shuru
+        appOpenHandler.postDelayed(() -> { if (!adsStarted) initAdsAndStart(); }, 6000);
+    }
+    private void initAdsAndStart() {
+        if (premiumActive) return;
+        try {
+            MobileAds.initialize(this, status -> startAdsIndependently());
+        } catch (Exception e) { startAdsIndependently(); }
+        appOpenHandler.postDelayed(() -> { if (!adsStarted) startAdsIndependently(); }, 4000);
     }
 
     private void cancelAllAdRetries() {
@@ -186,23 +247,26 @@ public class MainActivity extends Activity {
                     if (bannerView != null) { rootLayout.removeView(bannerView); bannerView.destroy(); bannerView = null; }
                     rewardedAd = null; interstitialAd = null; appOpenAd = null;
                 } else {
-                    startAdsIndependently();
+                    gatherConsentThenStartAds();
                 }
             });
         }
         @JavascriptInterface public void showRewardedAd(String chapterNo) {
             if (premiumActive) return;
             runOnUiThread(() -> {
+                if (rewardedAd != null && isStale(rewardedLoadedAt)) {
+                    rewardedAd = null; // purana cached ad show nahi hota
+                }
                 if (rewardedAd != null) {
-                    RewardedAd adToShow = rewardedAd;
-                    rewardedAd = null; // guard clear: next rewarded alag load ho
-                    adToShow.show(MainActivity.this, reward -> {
-                        webView.evaluateJavascript("unlockChapter(" + chapterNo + ")", null);
-                        loadRewarded();
-                    });
+                    showRewardedNow(chapterNo);
                 } else {
-                    // Ad not ready: load and let user retry
-                    loadRewarded(); // retry loop keeps loading every 5s in background
+                    // Ad ready nahi: tap yaad rakho, load hote hi (12s ke
+                    // andar) khud show ho jayega — user ko dobara tap nahi
+                    // karna padega aur show rate barhega.
+                    pendingRewardChapter = chapterNo;
+                    pendingRewardAt = System.currentTimeMillis();
+                    rewardedRetryCount = 0;
+                    loadRewarded();
                 }
             });
         }
@@ -233,27 +297,61 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void showInterstitial() {
             if (premiumActive) return;
             runOnUiThread(() -> {
+                if (interstitialAd != null && isStale(interstitialLoadedAt)) {
+                    interstitialAd = null; loadInterstitial(); return;
+                }
                 if (interstitialAd != null) {
                     InterstitialAd adToShow = interstitialAd;
                     interstitialAd = null; // guard clear: next interstitial alag load ho
+                    adToShow.setFullScreenContentCallback(new FullScreenContentCallback() {
+                        @Override public void onAdDismissedFullScreenContent() { loadInterstitial(); }
+                        @Override public void onAdFailedToShowFullScreenContent(AdError e) { loadInterstitial(); }
+                    });
                     adToShow.show(MainActivity.this);
+                    loadInterstitial(); // agla pehle se preload
+                } else {
                     loadInterstitial();
                 }
             });
         }
     }
 
+    private void showRewardedNow(String chapterNo) {
+        RewardedAd adToShow = rewardedAd;
+        rewardedAd = null;
+        pendingRewardChapter = null;
+        adToShow.setFullScreenContentCallback(new FullScreenContentCallback() {
+            @Override public void onAdDismissedFullScreenContent() { loadRewarded(); }
+            @Override public void onAdFailedToShowFullScreenContent(AdError e) { loadRewarded(); }
+        });
+        adToShow.show(this, reward -> {
+            webView.evaluateJavascript("unlockChapter(" + chapterNo + ")", null);
+            loadRewarded();
+        });
+        loadRewarded(); // agla pehle se preload
+    }
+
     private void loadRewarded() {
         if (premiumActive || rewardedLoading || rewardedAd != null) return;
         rewardedLoading = true;
-        RewardedAd.load(this, rewardedId, new AdRequest.Builder().build(),
+        RewardedAd.load(this, rewardedId, adRequest(),
             new RewardedAdLoadCallback() {
-                @Override public void onAdLoaded(RewardedAd ad) { rewardedLoading = false; rewardedAd = ad; }
+                @Override public void onAdLoaded(RewardedAd ad) {
+                    rewardedLoading = false; rewardedAd = ad;
+                    rewardedLoadedAt = System.currentTimeMillis();
+                    rewardedRetryCount = 0;
+                    if (!premiumActive && pendingRewardChapter != null
+                            && System.currentTimeMillis() - pendingRewardAt <= 12000) {
+                        showRewardedNow(pendingRewardChapter);
+                    } else {
+                        pendingRewardChapter = null;
+                    }
+                }
                 @Override public void onAdFailedToLoad(LoadAdError e) {
                     rewardedLoading = false; rewardedAd = null;
-                    // Sirf rewarded apni retry schedule karta hai
                     rewardedHandler.removeCallbacks(rewardedRetry);
-                    if (!premiumActive) rewardedHandler.postDelayed(rewardedRetry, 5000);
+                    if (!premiumActive) rewardedHandler.postDelayed(
+                            rewardedRetry, retryDelayMs(rewardedRetryCount++));
                 }
             });
     }
@@ -261,13 +359,14 @@ public class MainActivity extends Activity {
     private void loadInterstitial() {
         if (premiumActive || interstitialLoading || interstitialAd != null) return;
         interstitialLoading = true;
-        InterstitialAd.load(this, interstitialId, new AdRequest.Builder().build(),
+        InterstitialAd.load(this, interstitialId, adRequest(),
             new InterstitialAdLoadCallback() {
-                @Override public void onAdLoaded(InterstitialAd ad) { interstitialLoading = false; interstitialAd = ad; }
+                @Override public void onAdLoaded(InterstitialAd ad) { interstitialLoading = false; interstitialAd = ad; interstitialLoadedAt = System.currentTimeMillis(); interstitialRetryCount = 0; }
                 @Override public void onAdFailedToLoad(LoadAdError e) {
                     interstitialLoading = false; interstitialAd = null;
                     interstitialHandler.removeCallbacks(interstitialRetry);
-                    if (!premiumActive) interstitialHandler.postDelayed(interstitialRetry, 5000);
+                    if (!premiumActive) interstitialHandler.postDelayed(
+                            interstitialRetry, retryDelayMs(interstitialRetryCount++));
                 }
             });
     }
@@ -282,11 +381,16 @@ public class MainActivity extends Activity {
         // retry band, taake der se load hokar beech istemal mein na aaye.
         if (System.currentTimeMillis() - appStartMs > 60000) return;
         appOpenLoading = true;
-        AppOpenAd.load(this, appOpenId, new AdRequest.Builder().build(),
+        AppOpenAd.load(this, appOpenId, adRequest(),
             new AppOpenAd.AppOpenAdLoadCallback() {
                 @Override public void onAdLoaded(AppOpenAd ad) {
                     appOpenLoading = false;
                     appOpenAd = ad;
+                    appOpenRetryCount = 0;
+                    ad.setFullScreenContentCallback(new FullScreenContentCallback() {
+                        @Override public void onAdDismissedFullScreenContent() { appOpenAd = null; }
+                        @Override public void onAdFailedToShowFullScreenContent(AdError e) { appOpenAd = null; }
+                    });
                     if (!appOpenShown) {
                         appOpenShown = true;
                         // Show once, after the 5s splash has passed (ads
@@ -302,7 +406,7 @@ public class MainActivity extends Activity {
                     appOpenHandler.removeCallbacks(appOpenRetry);
                     if (!premiumActive && !appOpenShown
                             && System.currentTimeMillis() - appStartMs <= 60000) {
-                        appOpenHandler.postDelayed(appOpenRetry, 5000);
+                        appOpenHandler.postDelayed(appOpenRetry, retryDelayMs(appOpenRetryCount++));
                     }
                 }
             });
@@ -315,15 +419,19 @@ public class MainActivity extends Activity {
         bannerLoading = false;
         if (bannerView != null) { rootLayout.removeView(bannerView); bannerView.destroy(); }
         bannerView = new AdView(this);
-        bannerView.setAdSize(AdSize.BANNER);
+        // Anchored adaptive banner: screen ki poori chaudai ke hisab se
+        // size — fixed 320x50 se zyada fill aur behtar qeemat milti hai.
+        int adWidthDp = (int) (getResources().getDisplayMetrics().widthPixels
+                / getResources().getDisplayMetrics().density);
+        bannerView.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidthDp));
         bannerView.setAdUnitId(bannerId);
         bannerView.setAdListener(new AdListener() {
-            @Override public void onAdLoaded() { bannerLoading = false; }
+            @Override public void onAdLoaded() { bannerLoading = false; bannerRetryCount = 0; }
             @Override public void onAdFailedToLoad(LoadAdError e) {
                 bannerLoading = false;
                 // Banner bhi apni alag retry rakhta hai (pehle nahi thi)
                 bannerHandler.removeCallbacks(bannerRetry);
-                if (!premiumActive) bannerHandler.postDelayed(bannerRetry, 5000);
+                if (!premiumActive) bannerHandler.postDelayed(bannerRetry, retryDelayMs(bannerRetryCount++));
             }
         });
         rootLayout.addView(bannerView, new LinearLayout.LayoutParams(
@@ -334,7 +442,7 @@ public class MainActivity extends Activity {
     private void loadBannerAd() {
         if (premiumActive || bannerView == null || bannerLoading) return;
         bannerLoading = true;
-        bannerView.loadAd(new AdRequest.Builder().build());
+        bannerView.loadAd(adRequest());
     }
 
     @Override protected void onCreate(Bundle savedInstanceState) {
@@ -348,7 +456,6 @@ public class MainActivity extends Activity {
         long premiumExpiry = sp.getLong("premiumExpiry", 0);
         premiumActive = sp.getBoolean("premium", false)
                 && (premiumExpiry <= 0 || System.currentTimeMillis() < premiumExpiry);
-        MobileAds.initialize(this, status -> {});
 
         LinearLayout root = new LinearLayout(this);
         rootLayout = root;
@@ -412,7 +519,20 @@ public class MainActivity extends Activity {
         // Ads preload app start par hi shuru: 5s splash ke doran banner,
         // interstitial, rewarded aur app-open load ho jate hain.
         // Premium user ke liye chaaron band (har load premiumActive check karta hai).
-        startAdsIndependently();
+        gatherConsentThenStartAds();
+    }
+
+    @Override protected void onPause() {
+        if (bannerView != null) bannerView.pause();
+        super.onPause();
+    }
+    @Override protected void onResume() {
+        super.onResume();
+        if (bannerView != null) bannerView.resume();
+    }
+    @Override protected void onDestroy() {
+        if (bannerView != null) { bannerView.destroy(); bannerView = null; }
+        super.onDestroy();
     }
 
     @Override public void onBackPressed() {
