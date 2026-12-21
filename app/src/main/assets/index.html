@@ -513,7 +513,7 @@ function applyPlayMode(){
   ['siteFooter','esCardTag'].forEach(id=>{const e=document.getElementById(id);if(e)e.remove()});
   const t=document.getElementById('premTitle');if(t)t.textContent='👑 Premium Login';
   const i=document.getElementById('premIntro');if(i)i.innerHTML='';
-  const n=document.getElementById('premNote');if(n)n.innerHTML='<span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><br><a href="'+ACADEMY_SITE+'" target="_blank" style="color:#f3d98a;font-weight:700">apluspapergen.online</a>';
+  const n=document.getElementById('premNote');if(n)n.innerHTML='<span dir="rtl" lang="ur" style="font-size:16px">مزید معلومات کے لیے ہماری ویب سائٹ سرچ کریں</span><a href="'+ACADEMY_SITE+'" target="_blank" rel="noopener" style="display:block;margin-top:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#ffe9a3,#d4af37 55%,#b8860b);color:#071c3a;text-decoration:none;font-weight:800;box-shadow:0 10px 24px rgba(212,175,55,.35),inset 0 1px 0 rgba(255,255,255,.65);text-align:center"><span dir="rtl" lang="ur" style="font-size:19px">🌐 ہماری ویب سائٹ</span><br><span style="font-size:14px;letter-spacing:.4px">apluspapergen.online</span></a>';
   const g=document.getElementById('esPremiumGate');if(g){g.style.display='none';g.innerHTML=''}
   const setT=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
   setT('esCardSub','Bubble Sheet');
