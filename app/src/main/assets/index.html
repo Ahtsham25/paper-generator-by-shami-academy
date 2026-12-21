@@ -1903,7 +1903,7 @@ function buyPlan(plan){
 // ===== Remote config (Admin Panel control) =====
 // Admin panel Firestore config/app mein save karta hai; app start par parhti hai.
 // Firestore na mile to GitHub app-config.json, woh bhi na mile to ye defaults.
-const CFG_DEFAULTS={adBanner:'ca-app-pub-3940256099942544/6300978111',adInterstitial:'ca-app-pub-3940256099942544/1033173712',adRewarded:'ca-app-pub-3940256099942544/5224354917',adAppOpen:'ca-app-pub-3940256099942544/9257395921',announcement:'',announcementOn:false,maintenance:false,maintenanceMsg:'',price1:500,price3:1000,price12:4000,oldPrice1:667,oldPrice3:1333,oldPrice12:5333,discountUr:'پہلے 100 اساتذہ کے لیے 25 فیصد رعایت',discountEn:'25% OFF — First 100 Teachers Only',whatsapp:'923087179003',freeChapters:1,privacyPolicy:'',terms:'',disclaimer:''};
+const CFG_DEFAULTS={adBanner:'ca-app-pub-9508264963334654/2259257709',adInterstitial:'ca-app-pub-9508264963334654/4613958303',adRewarded:'ca-app-pub-9508264963334654/1680352406',adAppOpen:'ca-app-pub-9508264963334654/4244449334',announcement:'',announcementOn:false,maintenance:false,maintenanceMsg:'',price1:500,price3:1000,price12:4000,oldPrice1:667,oldPrice3:1333,oldPrice12:5333,discountUr:'پہلے 100 اساتذہ کے لیے 25 فیصد رعایت',discountEn:'25% OFF — First 100 Teachers Only',whatsapp:'923087179003',freeChapters:1,privacyPolicy:'',terms:'',disclaimer:''};
 let CFG={...CFG_DEFAULTS};
 // Cache sirf offline fallback hai, woh bhi short TTL ke saath.
 // Announcement/maintenance cache se startup par NAHI dikhate — pehle
@@ -1918,6 +1918,7 @@ try{const c=JSON.parse(localStorage.getItem('pgConfig')||'null');
 function saveCfgCache(){cfgCache={...CFG};cfgCacheTs=Date.now();try{localStorage.setItem('pgConfig',JSON.stringify({ts:cfgCacheTs,cfg:CFG}))}catch(e){}}
 function fmtRs(n){return 'Rs '+Number(n||0).toLocaleString()}
 function applyConfig(){
+  ['adBanner','adInterstitial','adRewarded','adAppOpen'].forEach(k=>{if(!CFG[k]||String(CFG[k]).startsWith('ca-app-pub-3940256099942544/'))CFG[k]=CFG_DEFAULTS[k]}); // purani saved TEST IDs real IDs ko na roken
   const a=$('announce');
   if(CFG.announcementOn&&String(CFG.announcement||'').trim()){a.textContent=CFG.announcement;a.style.display='block'}else{a.textContent='';a.style.display='none'}
   const m=$('maint');
