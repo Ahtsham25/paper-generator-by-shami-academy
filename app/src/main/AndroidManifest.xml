@@ -10,7 +10,7 @@
         android:usesCleartextTraffic="true">
         <!-- TODO: replace with your AdMob App ID -->
         <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713"/>
+            android:value="ca-app-pub-9508264963334654~1193588043"/>
         <activity android:name=".MainActivity" android:exported="true"
             android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
