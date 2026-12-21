@@ -481,12 +481,17 @@ public class MainActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
                 if (url.startsWith("http://") || url.startsWith("https://")) {
-                    // wa.me and other external links open in their app/browser
-                    if (url.contains("wa.me") || url.contains("whatsapp")) {
-                        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); return true; }
-                        catch (Exception e) { return false; }
-                    }
-                    return false;
+                    // App khud file:///android_asset se chalti hai, is liye
+                    // har http(s) main-frame navigation aik BAHAR ka link hai
+                    // (hamari website apluspapergen.online, wa.me waghera).
+                    // Pehle website link isi WebView mein khul jata tha aur
+                    // website bilkul app jaisi lagne par user ko lagta tha
+                    // ke wapis yehi app khul gayi hai. Ab har aisa link
+                    // phone ke asal browser / mutaliqa app mein khulega.
+                    // (Data/past-paper PDF fetch() se aate hain, navigation
+                    // se nahi, is liye un par koi asar nahi padta.)
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); return true; }
+                    catch (Exception e) { return false; }
                 }
                 // whatsapp://, tel:, mailto: etc. open in the right app
                 try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
