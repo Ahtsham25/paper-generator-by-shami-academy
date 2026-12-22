@@ -68,7 +68,7 @@ button.alt{background:transparent;color:#f3d98a;border:2px solid #d4af37}
 .qitem .opts{opacity:.85;font-size:.92em}
 .pickbtn{width:auto;margin:0;padding:9px 16px;font-size:14px;border-radius:99px;flex-shrink:0}
 .pickbtn.on{background:#1d9d55;color:#fff}
-.pastcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;margin-top:10px;text-align:left}
+.subCatTitle{margin:20px 0 2px;font-size:19px;color:#f3d98a;text-align:left}.unitTitle{margin:14px 0 0;font-size:16px;color:#9fd8cb;text-align:left}.pastcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;margin-top:10px;text-align:left}
 .pastcard .ptitle{font-size:18px;font-weight:700;line-height:1.35;word-break:break-word}
 .pastcard .pmeta{color:#bcd;font-size:13px;line-height:1.5;margin-top:4px;word-break:break-word}
 .pastcard .pbtns{display:flex;gap:10px;margin-top:12px}
@@ -2930,7 +2930,7 @@ pendingChapter=-2;startRewardAd();
 
 // ---- Pairing Scheme / Smart Syllabus / Model Papers (FREE, our hosting) ----
 let DOCS=[],docsLoaded=false,docsLoading=null,docsSection='pairing',docsClass='9',docsMedium='English';
-const DOC_META={notes:{t:'📚 Notes — Shami Academy',d:'Chapter-wise notes with content questions and solved exercise (Smart Syllabus 2026-27). Class 11 and 12 notes are Coming Soon.'},pairing:{t:'🔗 Pairing Scheme',d:''},smart:{t:'📘 Smart Syllabus 2026-27',d:''},model:{t:'📝 Model Papers',d:''},test:{t:'🧪 PECTAA Provided Test Series',d:''}};
+const DOC_META={notes:{t:'📚 Notes — Shami Academy',d:'Chapter-wise notes with content questions and solved exercise (Smart Syllabus 2026-27). Class 11 and 12 notes are Coming Soon.'},pairing:{t:'🔗 Pairing Scheme',d:''},smart:{t:'📘 Smart Syllabus 2026-27',d:''},model:{t:'📝 Model Papers',d:'Board Model Papers aur Ghazali Model Papers (Unit wise) — FREE.'},test:{t:'🧪 PECTAA Provided Test Series',d:''}};
 async function loadDocs(){
   if(docsLoaded)return DOCS; if(docsLoading)return docsLoading;
   docsLoading=(async()=>{for(const url of ['docs.json',RAW+'docs.json']){
@@ -2947,13 +2947,22 @@ async function renderDocs(){
     ;
   const q=(($('docsSearch')||{}).value||'').trim().toLowerCase();
   let list=DOCS.filter(d=>d.section==docsSection&&String(d.class)==docsClass&&(docsSection!='notes'||(d.medium||'English')=='English'));
-  if(q)list=list.filter(d=>(d.title+' '+(d.subject||'')).toLowerCase().includes(q));
+  if(q)list=list.filter(d=>(d.title+' '+(d.subject||'')+' '+(d.subcategory||'')+' '+(d.unit||'')+' '+(d.medium||'')+' '+(d.source||'')).toLowerCase().includes(q));
   if(!list.length){$('docsList').innerHTML='<div class="card"><div class="big">🔜</div><div><b>Class '+docsClass+' — '+esc(DOC_META[docsSection].t.replace(/^[^ ]+ /,''))+'</b></div><small>Coming Soon</small></div>';return}
-  $('docsList').innerHTML='<p style="color:#f3d98a;font-weight:700">'+list.length+' file(s) • FREE Download</p>'+list.map(d=>
+  const docCard=d=>
     `<div class="pastcard"><div class="ptitle">${esc(d.title)}</div>
-     <div class="pmeta">Class ${d.class}${d.year?' • '+esc(d.year):''} • PDF${d.pages?' • '+d.pages+' pages':''} • ${(d.size/1048576).toFixed(1)} MB</div>
+     <div class="pmeta">Class ${d.class}${d.medium?' • '+esc(d.medium)+' Medium':''}${d.unit?' • '+esc(d.unit):''}${d.year?' • '+esc(d.year):''} • PDF${d.pages?' • '+d.pages+' pages':''} • ${(d.size/1048576).toFixed(1)} MB</div>
      <div class="pbtns"><button onclick="viewDoc(${DOCS.indexOf(d)})">👁 View</button>
-     <button onclick="downloadDoc(${DOCS.indexOf(d)},this)" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">⬇ Download</button></div></div>`).join('');
+     <button onclick="downloadDoc(${DOCS.indexOf(d)},this)" style="background:linear-gradient(90deg,#25D366,#128C7E);color:#fff">⬇ Download</button></div></div>`;
+  let html='<p style="color:#f3d98a;font-weight:700">'+list.length+' file(s) • FREE Download</p>';
+  if(docsSection=='model'){
+    const board=list.filter(d=>!d.subcategory), ghazali=list.filter(d=>d.subcategory=='Ghazali Model Papers');
+    if(board.length)html+='<h3 class="subCatTitle">Board Model Papers</h3>'+board.map(docCard).join('');
+    if(ghazali.length){html+='<h3 class="subCatTitle">Ghazali Model Papers</h3>';
+      [...new Set(ghazali.map(d=>d.unit||'Unit 1'))].forEach(u=>{
+        html+='<h4 class="unitTitle">'+esc(u)+'</h4>'+ghazali.filter(d=>(d.unit||'Unit 1')==u).map(docCard).join('');});}
+  }else html+=list.map(docCard).join('');
+  $('docsList').innerHTML=html;
 }
 async function viewDoc(i){
   pgLayers.viewer={kind:'doc',index:i};pgNavRecord();
