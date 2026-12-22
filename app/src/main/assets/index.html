@@ -281,6 +281,26 @@ display:flex;align-items:center;justify-content:center;font-size:27px}
 .makeHero .mhText b{display:block;font-size:27px;font-weight:900;line-height:1.1}
 .makeHero .mhText small{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:3px}
 .makeHero .mhArrow{font-size:26px;font-weight:900}
+.subjMarquee{position:relative;overflow:hidden;border-radius:999px;margin:-4px 0 16px;padding:8px 0;
+background:linear-gradient(115deg,#030d20,#0b3d5c 38%,#14507a 55%,#0b3d5c 78%,#030d20);
+border:1.5px solid rgba(212,175,55,.6);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -10px 22px rgba(0,0,0,.35);
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.subjMarquee::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 48%,transparent 62%);
+background-size:220% 100%;animation:subjShine 5.5s ease-in-out infinite}
+@keyframes subjShine{0%{background-position:130% 0}55%,100%{background-position:-90% 0}}
+.subjMarqueeTrack{display:flex;width:max-content;animation:subjScroll 32s linear infinite}
+.subjMarqueeSet{display:flex;gap:9px;padding-right:9px}
+.subjPill{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:6px 14px 6px 8px;
+color:#fbeecb;font-weight:800;font-size:13.5px;letter-spacing:.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.3)}
+.subjPill i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;
+border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffe9a3,#d4af37 72%);font-size:13.5px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.subjMarquee:hover .subjMarqueeTrack{animation-play-state:paused}
+@keyframes subjScroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.subjMarqueeTrack,.subjMarquee::after{animation:none}}
 h2.sec.moreSec{font-size:19px;color:#cfe0f2;margin-top:34px}
 .docCards .docCard{padding:16px 10px 13px;border-width:1.5px}
 .docCards .docCard .dic{font-size:32px}
@@ -341,6 +361,7 @@ border-radius:15px;padding:15px 8px;font-weight:900;font-size:15.5px;cursor:poin
 <main>
 <div class="step" id="classStep">
 <button class="makeHero" onclick="document.getElementById('patternTabs').scrollIntoView({behavior:'smooth',block:'start'})"><span class="mhIcon">✎</span><span class="mhText"><b>Make Paper</b><small>Classes 9–12 · Board Pattern · Own Pattern</small></span><span class="mhArrow">→</span></button>
+<div class="subjMarquee" aria-hidden="true"><div class="subjMarqueeTrack"><div class="subjMarqueeSet"><span class="subjPill"><i>🧬</i>Biology</span><span class="subjPill"><i>🧪</i>Chemistry</span><span class="subjPill"><i>⚛️</i>Physics</span><span class="subjPill"><i>📐</i>Mathematics</span><span class="subjPill"><i>🔤</i>English</span><span class="subjPill"><i>✒️</i>Urdu</span><span class="subjPill"><i>☪️</i>Islamiyat</span><span class="subjPill"><i>💻</i>Computer Science</span><span class="subjPill"><i>🌙</i>Pakistan Studies</span><span class="subjPill"><i>📖</i>Tarjuma-tul-Quran</span></div><div class="subjMarqueeSet"><span class="subjPill"><i>🧬</i>Biology</span><span class="subjPill"><i>🧪</i>Chemistry</span><span class="subjPill"><i>⚛️</i>Physics</span><span class="subjPill"><i>📐</i>Mathematics</span><span class="subjPill"><i>🔤</i>English</span><span class="subjPill"><i>✒️</i>Urdu</span><span class="subjPill"><i>☪️</i>Islamiyat</span><span class="subjPill"><i>💻</i>Computer Science</span><span class="subjPill"><i>🌙</i>Pakistan Studies</span><span class="subjPill"><i>📖</i>Tarjuma-tul-Quran</span></div></div></div>
 <div class="tabs" id="patternTabs" style="margin-bottom:14px;scroll-margin-top:90px"><button class="tab" id="patternBoardBtn" onclick="setPatternMode('board')">📋 Board Pattern</button><button class="tab sel" id="patternOwnBtn" onclick="setPatternMode('own')">✍️ Own Pattern</button><button class="tab" id="patternPastBtn" onclick="setPatternMode('past')">📄 Past / Model Paper</button></div><h2 class="sec">1. Select a Class to Make a Paper</h2><div class="grid" id="classes"></div>
 <h2 class="sec moreSec">Free Downloads &amp; More</h2>
 <div class="docCards">
