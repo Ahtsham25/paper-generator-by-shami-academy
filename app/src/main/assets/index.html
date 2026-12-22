@@ -271,6 +271,20 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 #maint h1{font-family:Georgia,serif;color:#f3d98a}
 #maint p{color:#cfe0f2;line-height:1.8;font-size:17px}
 
+.makeHero{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;cursor:pointer;
+background:linear-gradient(120deg,#f2b33d,#e4572e);color:#241300;border-radius:20px;padding:20px 18px;margin:4px 0 18px;
+box-shadow:0 16px 34px rgba(228,87,46,.45);font-family:inherit}
+.makeHero:active{transform:scale(.985)}
+.makeHero .mhIcon{flex:0 0 auto;width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.35);
+display:flex;align-items:center;justify-content:center;font-size:27px}
+.makeHero .mhText{flex:1;min-width:0}
+.makeHero .mhText b{display:block;font-size:27px;font-weight:900;line-height:1.1}
+.makeHero .mhText small{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:3px}
+.makeHero .mhArrow{font-size:26px;font-weight:900}
+h2.sec.moreSec{font-size:19px;color:#cfe0f2;margin-top:34px}
+.docCards .docCard{padding:16px 10px 13px;border-width:1.5px}
+.docCards .docCard .dic{font-size:32px}
+.docCards .docCard b{font-size:16px;min-height:40px}
 </style><!-- KaTeX + html2pdf lazy-load hote hain, sirf zaroorat par -->
 </head><body>
 <div id="splash"><img src="logo.png" alt="PG">
@@ -317,8 +331,10 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 <span class="chip" id="trayCount">0 Questions</span><span class="chip" id="trayDetail">MCQ 0 • Short 0 • Long 0 • Quick 0</span>
 <button class="alt" style="width:auto;margin:0;padding:8px 16px" onclick="clearPicks()">Clear</button></div>
 <main>
-<div class="step" id="classStep"><div class="tabs" style="margin-bottom:14px"><button class="tab" id="patternBoardBtn" onclick="setPatternMode('board')">📋 Board Pattern</button><button class="tab sel" id="patternOwnBtn" onclick="setPatternMode('own')">✍️ Own Pattern</button><button class="tab" id="patternPastBtn" onclick="setPatternMode('past')">📄 Past / Model Paper</button></div><h2 class="sec">1. Select Class</h2><div class="grid" id="classes"></div>
-<h2 class="sec">📚 Board Material — FREE</h2>
+<div class="step" id="classStep">
+<button class="makeHero" onclick="document.getElementById('patternTabs').scrollIntoView({behavior:'smooth',block:'start'})"><span class="mhIcon">✎</span><span class="mhText"><b>Make Paper</b><small>Classes 9–12 · Board Pattern · Own Pattern</small></span><span class="mhArrow">→</span></button>
+<div class="tabs" id="patternTabs" style="margin-bottom:14px;scroll-margin-top:90px"><button class="tab" id="patternBoardBtn" onclick="setPatternMode('board')">📋 Board Pattern</button><button class="tab sel" id="patternOwnBtn" onclick="setPatternMode('own')">✍️ Own Pattern</button><button class="tab" id="patternPastBtn" onclick="setPatternMode('past')">📄 Past / Model Paper</button></div><h2 class="sec">1. Select a Class to Make a Paper</h2><div class="grid" id="classes"></div>
+<h2 class="sec moreSec">Free Downloads &amp; More</h2>
 <div class="docCards">
 <div class="docCard" onclick="openDocs('notes')"><span class="dic">📚</span><b>Notes</b><small>Class 9–10 • 11–12 Coming Soon</small><span class="freeTag">FREE Download</span></div>
 <div class="docCard" onclick="openDocs('pairing')"><span class="dic">🔗</span><b>Pairing Scheme</b><small>Class 9–12</small><span class="freeTag">FREE Download</span></div>
@@ -397,7 +413,7 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 <h2 class="sec" style="margin-top:0">📄 Past Papers 2026</h2>
 
 <input id="pastSearch" placeholder="🔍 Search" oninput="renderPast()" style="margin-bottom:12px">
-<div class="tabs" id="pastClassTabs"></div>
+<div style="font-size:11.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#9fb8cc;margin:4px 0 7px">Filter by Class</div><div class="tabs" id="pastClassTabs"></div>
 <div class="grid" id="pastBoards"></div>
 <div id="pastList" style="margin-top:16px"></div>
 </div>
@@ -405,7 +421,7 @@ body.playMode #siteFooter,body.playMode #esCardTag{display:none!important}
 <h2 class="sec" id="docsTitle" style="margin-top:0">Pairing Scheme</h2>
 <p style="color:#cfe0f2" id="docsDesc"></p>
 <input id="docsSearch" placeholder="🔍 Search" oninput="renderDocs()" style="margin-bottom:12px">
-<div class="tabs" id="docsClassTabs"></div>
+<div style="font-size:11.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#9fb8cc;margin:4px 0 7px">Filter by Class</div><div class="tabs" id="docsClassTabs"></div>
 <div id="docsList"></div>
 </div>
 <div class="step panel" id="esheetStep" style="display:none">
